@@ -51,9 +51,9 @@ Done when yesterday's commit shows up without touching the code.
 
 ## Phase 5: Polish
 
-- [ ] Impeccable audit and fixes
-- [ ] Speed, accessibility and link preview image
-- [ ] Evaluate prerendering so each project page has its own link preview
+- [x] Impeccable audit and fixes
+- [x] Speed, accessibility and link preview image
+- [x] Evaluate prerendering so each project page has its own link preview
 - [ ] Tested by three people who had not seen it
 
 > Haz la fase 5. Pasa la auditoría de Impeccable, enséñame los hallazgos por importancia y corrige solo los que yo apruebe.
