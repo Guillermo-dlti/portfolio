@@ -1,0 +1,50 @@
+# Brief
+
+## Idea
+
+The night before the game: an empty stadium, realistic and calm. Each part of the stadium has one job.
+
+| Order | Section | Place | What it does |
+| --- | --- | --- | --- |
+| 1 | Home | The stadium at night | Says who Guillermo is and what he is looking for |
+| 2 | Experience | The tunnel | AUMOVIO first, in four cases: need, work, outcome |
+| 3 | Projects | The field and the big screen | The Smart Mirror assembles, then seven projects to choose from |
+| 4 | Awards | A hall of display cases | Opens each certificate for a closer look |
+| 5 | GitHub | The stands | Lights a block of seats for each day with commits |
+| 6 | About | None | Photo, skills and contact |
+
+## Project pages
+
+Each project has its own address, `/projects/<id>`, with the same parts: what it is, main video or image, result, what Guillermo did, how it works, gallery and code link.
+Adding a project means adding one entry to the content file. It needs no new render.
+
+## Copy to confirm
+
+These lines were written to complete the story and need Guillermo's check:
+
+- The "need" in each AUMOVIO case
+- The "how it works" steps of Smart Mirror, VoluntApp, Stack, Intelligent Logistics System and Ruta Consciente
+- That `ZeusTucZ/CourierAI` is the HackMTY 2026 repository
+
+## Material to add
+
+- [ ] VoluntApp: recording and screenshots with made-up data
+- [ ] Stack: recording and screenshots with made-up data
+- [ ] Investment Research Assistant: recording of a question being answered
+- [ ] Smart Mirror: photo and video of the real prototype
+- [ ] HackMTY 2025 and 2026: demo images
+- [ ] Certificates: scholarship, English, German, AWS, Udemy
+- [ ] Resume PDF without a phone number
+- [ ] AUMOVIO: confirm what can be public, including the number of locations
+
+## Scenes
+
+| File in `prototype/f` | Scene | Made by |
+| --- | --- | --- |
+| `start.webp`, `00` to `39`, `end.webp` | Flight to the Smart Mirror and its assembly | `blender/seq.py` |
+| `tunnel1`, `tunnel2`, `screen` | Tunnel and big screen | `blender/views.py` |
+| `hall` | Display case, tiles sideways | `blender/hall.py` |
+
+`public/scenes/stands-dark.webp` is the stands with every seat off. Draw the lit seats over it, using the `days` positions from `VIEW` in `prototype/data.js`: 371 points, one per day, from the oldest week to the newest, as fractions of the image measured from its bottom left corner.
+
+To render again, install `bpy` and OpenCV for Python 3.13 and run a script from the root of the repo, such as `python blender/hall.py`. `blender/post.py` adds the glow around the lights.

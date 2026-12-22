@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio structure draft</title>
+<meta name="claude:search" content="Structure draft of a software engineering student's portfolio set in a photorealistic football stadium at night. Visitors walk a tunnel through work experience, watch projects on the stadium's big screen, browse lit display cases of awards, and hover seats that light up for each day of commits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0a121c;--ink:#eef2ee;--soft:#b9c4c6;--brass:#e0b377}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Besley,Rockwell,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(34px,4.6vw,64px)}h3{font-size:23px;line-height:1.2}p{margin:0 0 14px;max-width:62ch}a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}ul,ol,dl{margin:0;padding:0;list-style:none}dd{margin:0}img{max-width:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:0;border-radius:3px;background:var(--ink);color:#0a121c;font-weight:700;text-decoration:none}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn:hover{background:#fff;color:#0a121c}
+.row{display:flex;flex-wrap:wrap;gap:12px}:focus-visible{outline:3px solid #fff;outline-offset:3px}.pad{padding-inline:max(5vw,20px)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot{display:grid;place-content:center;gap:4px;text-align:center;width:100%;height:100%;padding:20px;background:#101b28;box-shadow:inset 0 0 0 2px #34475a;color:var(--soft);font-size:15px}.slot b{color:var(--ink);font:700 clamp(18px,2vw,26px)/1.2 Besley,Georgia,serif}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:24px;padding-block:10px;background:rgb(6 11 18/.9)}
+header>a{font:700 19px Besley,Georgia,serif;text-decoration:none;white-space:nowrap}header nav{display:flex;gap:22px;margin-left:auto}header nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}header nav a:hover,header nav a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:820px){header>a{display:none}header nav{margin:0;gap:18px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;font-size:15px}}
+#home{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(84px,13vh,130px) clamp(28px,5vh,56px);background:radial-gradient(75% 60% at 22% 24%,rgb(6 11 18/.72),transparent),linear-gradient(transparent 56%,rgb(6 11 18/.86)),url(f/start.webp) center/cover}
+h1{font-size:clamp(46px,8.6vw,136px);font-weight:800;letter-spacing:-.03em;line-height:.92}#home p{font-size:clamp(18px,1.6vw,22px);line-height:1.42;max-width:34em}
+</style>
+<header class="pad"><a href="#home">Guillermo de la Torre</a><nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#github">GitHub</a><a href="#about">About</a></nav></header>
+<main>
+<section id="home" class="pad"><h1>Guillermo<br>de la Torre</h1><div><p>Software engineering intern at AUMOVIO and computer science student at Tec de Monterrey. Looking for a summer 2027 internship.</p><div class="row"><a class="btn" href="#experience">See my experience</a><a class="btn line" href="#projects">Projects</a></div></div></section>
+
+<style>
+#experience{position:relative}#tun{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05080c}#tun img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50.5%}#tun::after{content:"";position:absolute;inset:0;background:rgb(6 11 18/.34)}
+.walk{position:relative;margin-top:-100vh;margin-top:-100svh;padding-bottom:40vh}
+.lead{min-height:100vh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end;padding-block:120px 12vh}.lead p{font-size:21px;line-height:1.45;margin-top:20px}.num{font:800 clamp(110px,19vw,280px)/.8 Besley,Georgia,serif;letter-spacing:-.05em}.lead div+div p{margin-top:26px;max-width:18em}
+.case{width:min(660px,100%);margin:0 0 34vh;padding:clamp(24px,3vw,42px);background:rgb(8 14 22/.93)}.case:nth-of-type(even){margin-left:auto}.case h3{font-size:clamp(27px,2.7vw,40px);margin-bottom:22px}
+.case dl{display:grid;gap:16px}.case dt{font-weight:700;color:var(--brass)}.case dd{font-size:18px;line-height:1.5}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 24px;font-size:15px;font-weight:500}.flow li{position:relative;padding:14px 8px 0 0;border-top:3px solid var(--brass)}.flow li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--brass)}.flow li:last-child{border-color:transparent}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;padding:36px clamp(24px,3vw,42px);background:rgb(8 14 22/.93)}.also p{margin:8px 0 0}
+@media(max-width:820px){.lead,.also{grid-template-columns:minmax(0,1fr)}.flow{font-size:13px}}
+</style>
+<section id="experience">
+  <div id="tun" aria-hidden="true"><img src="f/tunnel2.webp" alt=""><img src="f/tunnel1.webp" alt=""></div>
+  <div class="walk pad">
+    <div class="lead"><div><h2>Software Engineering Intern at AUMOVIO</h2><p>Guadalajara, March 2026 to today. I build web and desktop applications with C#, .NET, Angular and SQL Server, from the first requirement to release.</p></div><div><div class="num">30+</div><p>company locations use the shipping platform I work on</p></div></div>
+    <article class="case"><h3>One workflow for every shipment</h3><ol class="flow"><li>Request</li><li>Validation</li><li>Invoicing</li><li>Shipment</li></ol><dl><div><dt>The need</dt><dd>Domestic and international shipments had to run through one combined workflow.</dd></div><div><dt>What I did</dt><dd>Designed and built it end to end: database, backend logic, invoicing and validation rules.</dd></div><div><dt>Where it stands</dt><dd>Tested and approved for production release.</dd></div></dl></article>
+    <article class="case"><h3>Quarterly reports, automated</h3><dl><div><dt>The need</dt><dd>Reports on employee-reported cases across Mexican operations were pulled and prepared by hand.</dd></div><div><dt>What I am doing</dt><dd>Building the automated version, from data extraction to the finished report.</dd></div><div><dt>Where it stands</dt><dd>In development.</dd></div></dl></article>
+    <article class="case"><h3>Tooling status that updates itself</h3><dl><div><dt>The need</dt><dd>Keeping tooling status current was a manual task.</dd></div><div><dt>What I did</dt><dd>Moved the updates into scheduled database processes.</dd></div><div><dt>What changed</dt><dd>Status changes now happen on schedule, without anyone stepping in.</dd></div></dl></article>
+    <article class="case"><h3>Fewer tickets for routine work</h3><dl><div><dt>The need</dt><dd>Everyday operations depended on a developer.</dd></div><div><dt>What I did</dt><dd>Built self-service features and refined them with key users in weekly meetings.</dd></div><div><dt>What changed</dt><dd>Users handle more routine operations on their own.</dd></div></dl></article>
+    <div class="also"><div><h3>Co-founder, Nivostech</h3><p>Summer 2025. Put together a technical team, defined the web services we offered and led the outreach to local businesses.</p></div><div><h3>Club de Algoritmia GDA</h3><p>Since August 2024. Weekly competitive programming, and explaining strategies and complexity to other members.</p></div></div>
+  </div>
+</section>
+
+<style>
+#entrance{height:420vh}#entrance .pin{background:var(--night)}#c{position:absolute;inset:0;width:100%;height:100%}
+#mt{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgb(6 11 18/.88),rgb(6 11 18/.5) 30%,transparent 50%)}#mt div{width:min(400px,36vw)}#mt h2{font-size:clamp(34px,4vw,56px);margin-bottom:16px}
+@media(max-width:820px){#mt{align-items:flex-end;padding-bottom:32px;background:linear-gradient(transparent 36%,rgb(6 11 18/.95) 56%)}#mt div{width:100%}}
+</style>
+<div id="projects">
+<section id="entrance"><div class="pin"><canvas id="c" aria-hidden="true"></canvas><div id="mt" class="pad"><div><h2>Smart Mirror</h2><p>A mirror that recognizes who is using it and shows their day. First place at Expo Ingenierías 2025.</p><div class="row"><a class="btn" href="#project-smart-mirror">Open project</a><a class="btn line" href="#screen">All projects</a></div></div></div></div></section>
+
+<style>
+#screen{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--night)}
+.stage{position:absolute;top:0;left:50%;translate:-50% 0;aspect-ratio:16/9;width:max(100%,177.78vh);width:max(100%,177.78svh)}.stage>img{width:100%;height:100%}
+#tv{position:absolute;overflow:hidden;background:#05080c;border:0;padding:0;display:block;text-align:left}#tv img{width:100%;height:100%;object-fit:cover;object-position:0 0}#tv .cap{position:absolute;inset:auto 0 0;padding:34px 20px 14px;background:linear-gradient(transparent,rgb(3 6 10/.92));font:700 clamp(17px,1.7vw,27px)/1.2 Besley,Georgia,serif}
+#panel{position:absolute;z-index:2;inset:auto 0 0;padding-block:70px 26px;background:linear-gradient(transparent,rgb(6 11 18/.94) 34%)}
+#panel .now{display:flex;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:18px}#panel .now p{margin:0;font-size:18px}#panel .row{flex:none}
+#pick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 14px}#pick button{min-height:64px;padding:10px 0;background:none;border:0;border-top:3px solid #4a5b6b;text-align:left;font-weight:500;font-size:15px;line-height:1.25;color:var(--soft)}#pick button:hover{color:#fff}#pick [aria-pressed=true]{border-color:var(--brass);color:#fff;font-weight:700}
+@media(max-width:820px){#screen{height:auto;min-height:0;padding:76px 0 32px}.stage{position:static;translate:none;width:100%;aspect-ratio:auto}.stage>img{display:none}#tv{position:relative;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/9}#panel{position:static;background:none;padding-block:20px 0}#panel .now{display:block}#panel .now p{margin-bottom:16px}#pick{display:flex;overflow-x:auto;gap:18px;margin-top:20px}#pick button{flex:none;width:130px}}
+</style>
+<section id="screen" aria-label="All projects"><div class="stage"><img src="f/screen.webp" alt=""><button id="tv"></button></div>
+  <div id="panel" class="pad"><div class="now"><p id="line" aria-live="polite"></p><div class="row"><a class="btn" id="open" href="#">Open project</a><a class="btn line" id="code" href="#">View code</a></div></div><div id="pick" role="group" aria-label="Choose a project"></div></div>
+</section>
+</div>
+
+<style>
+#awards{background:#04070c;padding-top:clamp(84px,10vh,120px)}#awards .top{position:relative;z-index:1;display:flex;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:10px}#awards .top p{margin:14px 0 0}
+#hall{margin-top:-13vh;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6b5638 #0b1017}
+.bay{flex:none;scroll-snap-align:center;position:relative;height:min(92vh,980px);aspect-ratio:4/5;padding:0;border:0;background:url(f/hall.webp) center/100% 100%;text-align:center}
+.bay .in{position:absolute;display:grid;place-items:center;left:19%;right:19%;top:29.5%;height:34.5%}.bay .in img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 14px rgb(0 0 0/.55));transition:scale .35s cubic-bezier(.2,.8,.2,1)}.bay:hover .in img,.bay:hover .mount{scale:1.04}
+.mount{display:grid;place-content:center;gap:8px;width:76%;height:86%;padding:14px;background:#f3efe4;color:#2a2620;box-shadow:0 14px 26px rgb(0 0 0/.5);font-size:14px;line-height:1.35;transition:scale .35s cubic-bezier(.2,.8,.2,1)}.mount b{font:700 clamp(17px,2.3vh,24px)/1.15 Besley,Georgia,serif}
+.bay .pl{position:absolute;left:11%;right:11%;top:77.5%}.bay .pl b{display:block;font:700 clamp(18px,2.5vh,25px)/1.2 Besley,Georgia,serif}.bay .pl span{color:var(--soft);font-size:15px}
+.nav{flex:none}.nav .btn{width:46px;padding:0;font-size:22px}
+@media(max-width:600px){#hall{margin-top:-6vh}.bay{height:auto;width:88vw}.bay .pl span{font-size:14px}#awards .top{display:block}.nav{margin-top:14px}}
+</style>
+<section id="awards"><div class="top pad"><div><h2>Awards and certificates</h2><p>Walk the hall and open any case for a closer look.</p></div><div class="row nav"><button class="btn line" id="hp" aria-label="Previous case">‹</button><button class="btn line" id="hn" aria-label="Next case">›</button></div></div><div id="hall" tabindex="0" aria-label="Display cases"></div></section>
+
+<style>
+#github{background:#0c1a0f}#gw{overflow-x:auto}#seats{position:relative;aspect-ratio:16/9;min-width:900px}#seats img{width:100%;height:100%}#seats::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(4 7 12/.95) 8%,rgb(4 7 12/.8) 20%,transparent 40%)}
+#gh{position:absolute;z-index:2;top:clamp(80px,11vh,120px)}#github{position:relative}#gh p{margin-top:14px}
+#tip{position:absolute;translate:-50% calc(-100% - 14px);padding:7px 12px;background:var(--ink);color:#0a121c;border-radius:3px;font-size:15px;font-weight:700;white-space:nowrap;pointer-events:none}#tip[hidden]{display:none}#dot{position:absolute;width:22px;height:18px;translate:-50% -50%;border:2px solid #fff;pointer-events:none}#dot[hidden]{display:none}
+.repos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:-9vw;padding-block:34px 72px;background:linear-gradient(transparent,var(--night) 30%)}.repos li{padding:18px 0;border-top:1px solid #4c6152}.repos b{display:block}.repos span{font-size:15px;color:var(--soft)}
+@media(max-width:820px){#gh{position:static;padding-top:80px;background:#04070c;padding-bottom:16px}.repos{grid-template-columns:minmax(0,1fr);margin-top:0}}
+</style>
+<section id="github"><div id="gh" class="pad"><h2>A year of commits, in the stands</h2><p>Each lit block of seats is a day I committed to a public project. Hover or tap to see the day.</p></div><div id="gw"><div id="seats"><img src="f/stands.webp" alt="Stadium seats lit by days with commits, brighter for busier days"><i id="dot" hidden></i><div id="tip" hidden></div></div></div><ul class="repos pad" id="repos"></ul></section>
+
+<style>
+#about{padding-block:clamp(72px,9vw,128px)}#about .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 80px;align-items:center;max-width:1240px;margin:auto}#about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}#about .g p{font-size:20px;line-height:1.5;margin-top:20px}.mail{display:inline-block;font-size:clamp(18px,2vw,26px);margin:18px 0 24px;overflow-wrap:anywhere}
+.sk{display:grid;gap:12px;margin:26px 0;font-size:16px}.sk dt{font-weight:700}.sk dd{color:var(--soft)}footer{padding-block:20px;font-size:14px;color:var(--soft);border-top:1px solid #26343f}
+@media(max-width:820px){#about .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="pad"><div class="g"><img src="f/me.webp" alt="Guillermo in a navy suit with a blue graduation stole"><div><h2>When something hooks me, I go all the way in</h2><p>I study Computer Science and Engineering at Tec de Monterrey, class of 2028. Away from the keyboard I train flag football, lift, and plan my Sundays around the 49ers.</p><dl class="sk"><div><dt>Languages</dt><dd>C++, C#, Python, JavaScript, TypeScript, SQL</dd></div><div><dt>Frameworks</dt><dd>.NET, Angular, React, React Native, Node.js</dd></div><div><dt>Databases</dt><dd>SQL Server, PostgreSQL, MySQL, MongoDB</dd></div></dl><a class="mail" href="mailto:guillermo.delatorreisunza@gmail.com">guillermo.delatorreisunza@gmail.com</a><div class="row"><a class="btn" href="https://www.linkedin.com/in/guillermo-de-la-torre-isunza">LinkedIn</a><a class="btn line" href="https://github.com/Guillermo-dlti">GitHub</a></div></div></div></section>
+</main>
+<footer class="pad">Structure draft. Scenes are provisional, and framed “to add” spaces mark material still to come.</footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--night);max-width:none;max-height:none}dialog::backdrop{background:rgb(3 6 10/.86)}body:has(dialog[open]){overflow:hidden}
+#proj{width:100vw;height:100vh;height:100dvh;overflow-y:auto}#proj .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding-block:12px;background:var(--night)}
+#proj .body{max-width:1240px;margin:auto;padding-block:clamp(20px,4vw,56px) 80px}.hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;align-items:end;margin-bottom:36px}.hd p{font-size:20px;line-height:1.45;margin:0}.med{aspect-ratio:16/9;background:#05080c}.med img{width:100%;height:100%;object-fit:contain}
+.res{font:700 clamp(24px,3vw,40px)/1.2 Besley,Georgia,serif;margin:44px 0;max-width:22em;text-wrap:balance}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px}.two h3{margin-bottom:12px}.steps li{padding:12px 0;border-top:1px solid #34475a;counter-increment:s;display:grid;grid-template-columns:32px 1fr}.steps{counter-reset:s}.steps li::before{content:counter(s);color:var(--brass);font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:52px 0}.gal figure{margin:0}.gal .med{aspect-ratio:4/3}.gal figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+#zoom{width:min(980px,94vw);max-height:92vh;overflow:auto;background:#0b1017}#zoom .z{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}#zoom img{width:100%;max-height:86vh;object-fit:contain;background:#05080c}#zoom .slot{min-height:380px}#zoom .tx{padding:32px}#zoom p{margin-top:12px}
+@media(max-width:820px){.hd,.two,.gal,#zoom .z{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="proj" aria-labelledby="pt"></dialog><dialog id="zoom" aria-labelledby="zt"></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const media=(m,c='')=>m.src?`<img src="f/${m.src}" alt="${m.alt}">`:`<div class="slot"><b>${m.add}</b>To add</div>`;
+/* big screen */
+const tv=$('#tv'),[[x0,y0],[x1,y1]]=VIEW.screen;Object.assign(tv.style,{left:x0*100+'%',top:(1-y0)*100+'%',width:(x1-x0)*100+'%',height:(y0-y1)*100+'%'});
+$('#pick').innerHTML=PROJECTS.map((p,i)=>`<button data-i="${i}">${p.name}</button>`).join('');
+let now=2;const show=i=>{now=i;const p=PROJECTS[i];tv.innerHTML=media(p.main)+(p.main.src?`<span class="cap">${p.name}</span>`:'');tv.setAttribute('aria-label','Open '+p.name);$('#line').textContent=p.line;$('#open').href='#project-'+p.id;$('#code').hidden=!p.code;$('#code').style.display=p.code?'':'none';if(p.code)$('#code').href=p.code;document.querySelectorAll('#pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};tv.onclick=()=>location.hash='project-'+PROJECTS[now].id;show(2);
+/* project pages, one address each */
+const pd=$('#proj'),zd=$('#zoom');let back=0;
+const route=()=>{const p=PROJECTS.find(p=>location.hash==='#project-'+p.id);if(!p){if(pd.open)pd.close();return}
+  const i=PROJECTS.indexOf(p),n=PROJECTS[(i+1)%PROJECTS.length];show(i);
+  pd.innerHTML=`<div class="bar pad"><button class="btn line" data-close>Back to the stadium</button><a class="btn line" href="#project-${n.id}">Next: ${n.name}</a></div><div class="body pad"><div class="hd"><h2 id="pt">${p.name}</h2><p>${p.what}</p></div><div class="med">${media(p.main)}</div><p class="res">${p.result}</p><div class="two"><div><h3>What I did</h3><p>${p.mine}</p><h3 style="margin-top:28px">Built with</h3><p>${p.tech}</p><div class="row" style="margin-top:22px">${p.code?`<a class="btn" href="${p.code}">View code</a>`:''}</div></div><div><h3>How it works</h3><ol class="steps">${p.how.map(h=>`<li><span>${h}</span></li>`).join('')}</ol></div></div><div class="gal">${p.gallery.map(g=>`<figure><div class="med">${media(g)}</div>${g.cap?`<figcaption>${g.cap}</figcaption>`:''}</figure>`).join('')}</div></div>`;
+  if(!pd.open){back=scrollY;pd.showModal()}pd.scrollTop=0};
+pd.addEventListener('click',e=>{if(e.target.closest('[data-close]'))pd.close()});pd.addEventListener('close',()=>{if(location.hash.startsWith('#project-')){history.replaceState(null,'','#screen')}document.documentElement.style.scrollBehavior='auto';scrollTo(0,back);document.documentElement.style.scrollBehavior=''});addEventListener('hashchange',route);
+/* hall */
+const hall=$('#hall');hall.innerHTML=AWARDS.map((a,i)=>`<button class="bay" data-i="${i}"><span class="in">${a.src?`<img src="f/${a.src}" alt="${a.alt}">`:`<span class="mount"><b>${a.name}</b>Certificate to add</span>`}</span><span class="pl"><b>${a.name}</b><span>${a.by}</span></span></button>`).join('');
+const step=d=>hall.scrollBy({left:d*hall.firstElementChild.offsetWidth,behavior:calm?'auto':'smooth'});$('#hp').onclick=()=>step(-1);$('#hn').onclick=()=>step(1);hall.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}};
+hall.onclick=e=>{const b=e.target.closest('.bay');if(!b)return;const a=AWARDS[b.dataset.i];zd.innerHTML=`<div class="z">${a.src?`<img src="f/${a.big||a.src}" alt="${a.alt}">`:`<div class="slot"><b>${a.name}</b>Certificate to add</div>`}<div class="tx"><h3 id="zt">${a.name}</h3><p>${a.by}</p><p>${a.text}</p><button class="btn line" data-close>Close</button></div></div>`;zd.showModal()};zd.onclick=e=>{if(e.target===zd||e.target.closest('[data-close]'))zd.close()};
+/* seats */
+const seats=$('#seats'),tip=$('#tip'),dot=$('#dot'),d0=new Date(2025,11,21);
+seats.onpointermove=seats.onpointerdown=e=>{const b=seats.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=1-(e.clientY-b.top)/b.height;let k=-1,m=1e9;VIEW.days.forEach(([u,v],i)=>{const q=((u-x)*1.78)**2+(v-y)**2;if(q<m){m=q;k=i}});const hid=m>.0006;tip.hidden=dot.hidden=hid;if(hid)return;const n=COUNTS[k],d=new Date(d0);d.setDate(d.getDate()+k);const[u,v]=VIEW.days[k];[tip,dot].forEach(o=>{o.style.left=u*100+'%';o.style.top=(1-v)*100+'%'});tip.textContent=`${n||'No'} commit${n===1?'':'s'} on ${d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`};seats.onpointerleave=()=>tip.hidden=dot.hidden=true;
+$('#repos').innerHTML=REPOS.map(r=>`<li><a href="https://github.com/Guillermo-dlti/${r[0]}"><b>${r[0].replace(/([-_])/g,'$1<wbr>')}</b></a><span>${r[1]}. ${r[2]}</span></li>`).join('');
+/* tunnel walk and the mirror sequence */
+const N=40,A=15,im=[],cv=$('#c'),g=cv.getContext('2d'),tun=$('#tun').children;let W,H,D,sp=-1,cur=-2;
+for(let k=0;k<N;k++){const i=new Image;i.onload=()=>{i.ok=1;cur=-2};i.src=`f/${String(k).padStart(2,'0')}.webp`;im[k]=i}const end=new Image;end.onload=()=>{end.ok=1;cur=-2};end.src='f/end.webp';
+const size=()=>{D=Math.min(devicePixelRatio,2);W=innerWidth;H=cv.parentNode.clientHeight;cv.width=W*D;cv.height=H*D;cur=-2};addEventListener('resize',size);size();
+const near=k=>{for(let d=0;d<N;d++){if(im[k-d]?.ok)return im[k-d];if(im[k+d]?.ok)return im[k+d]}};
+const draw=(i,al,p)=>{const w=cv.width,h=cv.height,r=16/9,wide=W>820,f=sm(cl((p-.15)/.35));let s=Math.max(w,h*r),fx=.5,y=(h-s/r)/2;if(!wide){s=mix(s,w*2.05,f);fx=mix(.5,.655,f);y=mix((h-Math.max(w,h*r)/r)/2,-h*.05,f)}g.globalAlpha=al;g.drawImage(i,cl(w/2-s*fx,w-s,0),y,s,s/r)};
+const paint=p=>{const x=p*(N-1),k=Math.floor(x),t=x-k,a=near(k);g.globalAlpha=1;g.fillStyle='#0a121c';g.fillRect(0,0,cv.width,cv.height);if(!a)return;draw(a,1,p);const b=im[k+1];if(k>=A-1){if(t>.5&&b?.ok)draw(b,1,p)}else if(t>.02&&b?.ok)draw(b,t,p);if(end.ok&&p>.985)draw(end,cl((p-.985)/.012),p)};
+const links=[...document.querySelectorAll('header nav a')],secs=links.map(a=>$(a.hash));
+const tick=()=>{const e=$('#experience').getBoundingClientRect();if(e.top<H&&e.bottom>0){const t=cl(-e.top/(e.height-H)),z=calm?0:t;const a=cl(z/.55),b=cl((z-.38)/.62);tun[1].style.transform=`scale(${1+a*.75})`;tun[1].style.opacity=1-sm(cl((z-.4)/.16));tun[0].style.transform=`scale(${1+b*.9})`}
+  const r=$('#entrance').getBoundingClientRect();if(r.top<H&&r.bottom>0){const raw=cl(-r.top/(r.height-H)),q=cl(raw/.84);sp=calm||sp<0?q:Math.abs(q-sp)<.0006?q:mix(sp,q,.14);if(sp!==cur){cur=sp;paint(sp);const b=cl((sp-.5)/.14);$('#mt').style.opacity=b;$('#mt').style.visibility=b?'visible':'hidden'}}
+  let on=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<H*.5)on=i});links.forEach((l,i)=>l.classList.toggle('on',i===on));requestAnimationFrame(tick)};tick();route();
+}
+</script>
+</body>
+</html>
