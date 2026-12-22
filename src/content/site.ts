@@ -48,7 +48,6 @@ export const site: Site = {
     previous: 'Previous case',
     next: 'Next case',
     hallLabel: 'Display cases',
-    toAdd: 'Certificate to add',
     close: 'Close',
   },
   github: {
@@ -78,12 +77,13 @@ export const site: Site = {
       { label: 'Databases', items: 'SQL Server, PostgreSQL, MySQL, MongoDB' },
     ],
     email: 'guillermo.delatorreisunza@gmail.com',
+    // Shown only once src/assets/material/resume.pdf is added
+    resume: 'Resume',
     links: [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/guillermo-de-la-torre-isunza' },
       { label: 'GitHub', href: 'https://github.com/Guillermo-dlti' },
     ],
   },
-  toAdd: 'To add',
   // Not in the prototype: new copy for Guillermo to check.
   notFound: {
     title: 'Page not found',

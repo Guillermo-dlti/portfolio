@@ -5,7 +5,8 @@ import map2 from '../assets/projects/map2.webp'
 import map3 from '../assets/projects/map3.webp'
 import type { Project } from './types'
 
-// Adding a project means adding one entry here. A media item with kind 'toAdd' shows an empty space to fill.
+// Adding a project means adding one entry here. A media item of kind 'material' names a file in
+// src/assets/material: it shows up once the file is added, and until then nothing marks its place.
 export const projects: Project[] = [
   {
     id: 'smart-mirror',
@@ -30,8 +31,8 @@ export const projects: Project[] = [
     },
     code: 'https://github.com/Guillermo-dlti/Smart-Mirror',
     gallery: [
-      { kind: 'toAdd', label: 'Photo of the real prototype' },
-      { kind: 'toAdd', label: 'Video of the mirror in use' },
+      { kind: 'material', file: 'smart-mirror/prototype', alt: 'The real Smart Mirror prototype' },
+      { kind: 'material', file: 'smart-mirror/in-use', alt: 'The Smart Mirror in use' },
     ],
   },
   {
@@ -48,7 +49,11 @@ export const projects: Project[] = [
       'The most useful ones are selected and near duplicates removed.',
       'A language model answers from them, with citations.',
     ],
-    main: { kind: 'toAdd', label: 'Recording of a question being answered' },
+    main: {
+      kind: 'material',
+      file: 'research-assistant/main',
+      alt: 'Recording of the assistant answering a question with citations',
+    },
     code: 'https://github.com/Guillermo-dlti/investment-research-assistant',
     gallery: [
       {
@@ -124,11 +129,11 @@ export const projects: Project[] = [
       'Attendance is recorded for each activity.',
       'Service hours are tracked for each volunteer.',
     ],
-    main: { kind: 'toAdd', label: 'VoluntApp screen recording' },
+    main: { kind: 'material', file: 'voluntapp/main', alt: 'VoluntApp screen recording, with sample data' },
     code: 'https://github.com/Guillermo-dlti/voluntapp',
     gallery: [
-      { kind: 'toAdd', label: 'Volunteer list' },
-      { kind: 'toAdd', label: 'Attendance screen' },
+      { kind: 'material', file: 'voluntapp/volunteers', alt: 'Volunteer list in VoluntApp, with sample data' },
+      { kind: 'material', file: 'voluntapp/attendance', alt: 'Attendance screen in VoluntApp, with sample data' },
     ],
   },
   {
@@ -145,11 +150,11 @@ export const projects: Project[] = [
       'The transaction is saved to my account.',
       'The app shows what is left for the month.',
     ],
-    main: { kind: 'toAdd', label: 'Stack screen recording, with sample data' },
+    main: { kind: 'material', file: 'stack/main', alt: 'Stack screen recording, with sample data' },
     code: 'https://github.com/Guillermo-dlti/finance-tracker',
     gallery: [
-      { kind: 'toAdd', label: 'Monthly budget' },
-      { kind: 'toAdd', label: 'Transactions' },
+      { kind: 'material', file: 'stack/budget', alt: 'Monthly budget in Stack, with sample data' },
+      { kind: 'material', file: 'stack/transactions', alt: 'Transactions in Stack, with sample data' },
     ],
   },
   {
@@ -166,12 +171,12 @@ export const projects: Project[] = [
       'It scores the rest by risk and value.',
       'Gemini puts the chosen decision into words.',
     ],
-    main: { kind: 'toAdd', label: 'Demo of a delivery decision' },
+    main: { kind: 'material', file: 'logistics/main', alt: 'Demo of a delivery decision' },
     // To confirm with Guillermo (docs/BRIEF.md): that this is the HackMTY 2026 repository.
     code: 'https://github.com/ZeusTucZ/CourierAI',
     gallery: [
-      { kind: 'toAdd', label: 'Route view' },
-      { kind: 'toAdd', label: 'Explained decision' },
+      { kind: 'material', file: 'logistics/routes', alt: 'Route view of the logistics system' },
+      { kind: 'material', file: 'logistics/decision', alt: 'A delivery decision explained in words' },
     ],
   },
   {
@@ -188,10 +193,10 @@ export const projects: Project[] = [
       'Mobility data is processed for the trip.',
       'Greener choices earn rewards.',
     ],
-    main: { kind: 'toAdd', label: 'Prototype demo' },
+    main: { kind: 'material', file: 'ruta-consciente/main', alt: 'Demo of the Ruta Consciente prototype' },
     gallery: [
-      { kind: 'toAdd', label: 'Customer view' },
-      { kind: 'toAdd', label: 'Administrator view' },
+      { kind: 'material', file: 'ruta-consciente/customer', alt: 'Customer view of Ruta Consciente' },
+      { kind: 'material', file: 'ruta-consciente/admin', alt: 'Administrator view of Ruta Consciente' },
     ],
   },
 ]

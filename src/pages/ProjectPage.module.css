@@ -56,7 +56,8 @@
   background: var(--deep);
 }
 
-.media img {
+.media img,
+.media video {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -67,6 +68,12 @@
   margin: 44px 0;
   max-width: 22em;
   text-wrap: balance;
+}
+
+/* With no image below it, a line closes the introduction */
+.ruled {
+  padding-bottom: 36px;
+  border-bottom: 1px solid #34475a;
 }
 
 .two {

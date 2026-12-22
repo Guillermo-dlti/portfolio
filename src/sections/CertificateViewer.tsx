@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { ToAdd } from '../components/ToAdd'
 import { site } from '../content/site'
 import type { Award } from '../content/types'
 import styles from './CertificateViewer.module.css'
@@ -9,7 +8,7 @@ interface Props {
   onClose: () => void
 }
 
-/** Modal with a closer look at one certificate. Closes with Esc, the Close button or a click outside. */
+/** Modal with a closer look at one certificate, or only its text while there is no image. Closes with Esc, the Close button or a click outside. */
 export function CertificateViewer({ award, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -33,14 +32,8 @@ export function CertificateViewer({ award, onClose }: Props) {
       }}
     >
       {award && (
-        <div className={styles.layout}>
-          {image ? (
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} />
-          ) : (
-            <div className={styles.slot}>
-              <ToAdd label={award.name} note={site.awards.toAdd} />
-            </div>
-          )}
+        <div className={image ? styles.layout : styles.textOnly}>
+          {image && <img src={image.src} alt={image.alt} width={image.width} height={image.height} />}
           <div className={styles.text}>
             <h3 id="certificate-title">{award.name}</h3>
             <p>{award.by}</p>
