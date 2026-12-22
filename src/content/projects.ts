@@ -17,9 +17,9 @@ export const projects: Project[] = [
     mine: 'Mainly the backend: Node.js, Express and MongoDB, including the schemas and a login with hashed passwords. I also worked on face recognition with OpenCV, the React interface and the link between software and hardware.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'OpenCV', 'Raspberry Pi'],
     how: [
-      'A motion sensor notices someone in front of the mirror.',
-      'The camera and OpenCV recognize the person.',
-      'The backend loads that person’s preferences from MongoDB.',
+      'A motion sensor notices someone, and the light turns on as bright as the room needs.',
+      'The person asks to sign in by voice, and the camera recognizes their face.',
+      'The backend loads their events, tasks and city from MongoDB.',
       'The screen shows their calendar, tasks, news and weather.',
     ],
     main: {
@@ -146,8 +146,8 @@ export const projects: Project[] = [
     tech: ['React', 'Vite', 'Supabase', 'Google Apps Script'],
     how: [
       'The bank emails a notice for each purchase.',
-      'A script reads the email and pulls out the details.',
-      'The transaction is saved to my account.',
+      'Every ten minutes, a Google Apps Script sends new notices to a Supabase function.',
+      'The function pulls out the details and saves the transaction, skipping repeats.',
       'The app shows what is left for the month.',
     ],
     main: { kind: 'material', file: 'stack/main', alt: 'Stack screen recording, with sample data' },
@@ -166,10 +166,10 @@ export const projects: Project[] = [
     mine: 'Designed and built the deterministic decision engine in Python, and worked with historical demand models, OpenStreetMap and the Gemini API.',
     tech: ['Python', 'OpenStreetMap', 'Gemini API'],
     how: [
-      'Orders come in with their location and limits.',
-      'The engine discards routes that are not viable.',
-      'It scores the rest by risk and value.',
-      'Gemini puts the chosen decision into words.',
+      'A delivery offer comes in with its zones, distances, load and pay.',
+      'Safety limits written in code, such as vehicle capacity, breaks and heat, can skip it on the spot.',
+      'Otherwise the engine estimates pay per hour, counting where the trip ends, and accepts above the courier’s minimum.',
+      'Gemini puts the decision into words afterward, outside the 50 ms decision path.',
     ],
     main: { kind: 'material', file: 'logistics/main', alt: 'Demo of a delivery decision' },
     // To confirm with Guillermo (docs/BRIEF.md): that this is the HackMTY 2026 repository.
