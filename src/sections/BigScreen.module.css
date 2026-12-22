@@ -1,0 +1,154 @@
+.screen {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--night);
+}
+
+/* The stadium image keeps 16:9 and covers the section, so the screen area stays aligned to it */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  aspect-ratio: 16 / 9;
+  width: max(100%, 177.78vh);
+  width: max(100%, 177.78svh);
+}
+
+.stadium {
+  width: 100%;
+  height: 100%;
+}
+
+.tv {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  background: var(--deep);
+  text-decoration: none;
+}
+
+.tv img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+.cap {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 20px 14px;
+  background: linear-gradient(transparent, rgb(3 6 10 / 0.92));
+  font: 700 clamp(17px, 1.7vw, 27px) / 1.2 var(--serif);
+}
+
+.panel {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  padding-block: 70px 26px;
+  background: linear-gradient(transparent, rgb(6 11 18 / 0.94) 34%);
+}
+
+.now {
+  display: flex;
+  gap: 16px 40px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.now p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.now :global(.row) {
+  flex: none;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0 14px;
+}
+
+.pick button {
+  min-height: 64px;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  border-top: 3px solid #4a5b6b;
+  text-align: left;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--soft);
+}
+
+.pick button:hover {
+  color: #fff;
+}
+
+.pick [aria-pressed='true'] {
+  border-color: var(--brass);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .screen {
+    height: auto;
+    min-height: 0;
+    padding: 76px 0 32px;
+  }
+
+  .stage {
+    position: static;
+    translate: none;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .stadium {
+    display: none;
+  }
+
+  .tv {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  .panel {
+    position: static;
+    background: none;
+    padding-block: 20px 0;
+  }
+
+  .now {
+    display: block;
+  }
+
+  .now p {
+    margin-bottom: 16px;
+  }
+
+  .pick {
+    display: flex;
+    overflow-x: auto;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .pick button {
+    flex: none;
+    width: 130px;
+  }
+}

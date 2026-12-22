@@ -1,0 +1,53 @@
+.entrance {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgb(6 11 18 / 0.88), rgb(6 11 18 / 0.5) 30%, transparent 50%);
+}
+
+.text > div {
+  width: min(400px, 36vw);
+}
+
+.text h2 {
+  font-size: clamp(34px, 4vw, 56px);
+  margin-bottom: 16px;
+}
+
+/* On phones the mirror sits large in the upper part, as in the last frame of the prototype's flight */
+@media (max-width: 820px) {
+  .bg {
+    inset: -5svh auto auto -84.3vw;
+    width: 205vw;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .text {
+    align-items: flex-end;
+    padding-bottom: 32px;
+    background: linear-gradient(transparent 36%, rgb(6 11 18 / 0.95) 56%);
+  }
+
+  .text > div {
+    width: 100%;
+  }
+}
