@@ -1,0 +1,199 @@
+import ira1 from '../assets/projects/ira1.webp'
+import ira2 from '../assets/projects/ira2.webp'
+import map1 from '../assets/projects/map1.webp'
+import map2 from '../assets/projects/map2.webp'
+import map3 from '../assets/projects/map3.webp'
+import type { Project } from './types'
+
+// Adding a project means adding one entry here. A media item with kind 'toAdd' shows an empty space to fill.
+export const projects: Project[] = [
+  {
+    id: 'smart-mirror',
+    name: 'Smart Mirror',
+    line: 'A mirror that recognizes who is using it and shows their day.',
+    what: 'A mirror that recognizes who is using it, then shows their calendar, tasks, news and weather. It responds to voice, motion and room light.',
+    result: 'First place in the physical prototype category at Expo Ingenierías 2025.',
+    mine: 'Mainly the backend: Node.js, Express and MongoDB, including the schemas and a login with hashed passwords. I also worked on face recognition with OpenCV, the React interface and the link between software and hardware.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'OpenCV', 'Raspberry Pi'],
+    how: [
+      'A motion sensor notices someone in front of the mirror.',
+      'The camera and OpenCV recognize the person.',
+      'The backend loads that person’s preferences from MongoDB.',
+      'The screen shows their calendar, tasks, news and weather.',
+    ],
+    main: {
+      kind: 'image',
+      src: '/scenes/end.webp',
+      alt: 'Illustration of the smart mirror switched on',
+      width: 1920,
+      height: 1080,
+    },
+    code: 'https://github.com/Guillermo-dlti/Smart-Mirror',
+    gallery: [
+      { kind: 'toAdd', label: 'Photo of the real prototype' },
+      { kind: 'toAdd', label: 'Video of the mirror in use' },
+    ],
+  },
+  {
+    id: 'research-assistant',
+    name: 'Investment Research Assistant',
+    line: 'Answers about five tech companies, grounded in their SEC filings.',
+    what: 'Ask about NVIDIA, AMD, Microsoft, Apple or Alphabet and get an answer with citations from their annual SEC filings.',
+    result: 'Exact searches across 493,000 words in under 5 ms.',
+    mine: 'The C++ retrieval engine: custom indexes and string matching written from scratch, connected to Python with pybind11 and covered by 139 automated tests. I also collaborated on the pipeline that writes the answers.',
+    tech: ['C++', 'Python', 'pybind11', 'Hugging Face'],
+    how: [
+      'Ten filings are split into 2,458 searchable passages.',
+      'The C++ engine finds passages that match the question.',
+      'The most useful ones are selected and near duplicates removed.',
+      'A language model answers from them, with citations.',
+    ],
+    main: { kind: 'toAdd', label: 'Recording of a question being answered' },
+    code: 'https://github.com/Guillermo-dlti/investment-research-assistant',
+    gallery: [
+      {
+        kind: 'image',
+        src: ira1,
+        alt: 'Line chart of matching time by text size: KMP is faster than Z-function at every size',
+        width: 1280,
+        height: 800,
+        caption: 'KMP and Z-function compared as the text grows',
+      },
+      {
+        kind: 'image',
+        src: ira2,
+        alt: 'Dot plot of retrieval time for 24 questions, all under 5 milliseconds',
+        width: 1280,
+        height: 1420,
+        caption: 'Retrieval time for 24 test questions',
+      },
+    ],
+  },
+  {
+    id: 'routing',
+    name: 'Geospatial Routing',
+    line: 'The best way across Los Angeles, on its real road network.',
+    what: 'A route planner and emergency finder on the real roads of Los Angeles: 14,443 intersections and 41,335 road segments.',
+    result: 'Seven algorithms, 105 runs, and optimal routes confirmed on all 15 trips.',
+    mine: 'Coordinated the team and implemented the seven search algorithms, then ran the experiments that compared them.',
+    tech: ['Python', 'OSMnx', 'NetworkX'],
+    how: [
+      'Pick two points on the map.',
+      'The nearest intersection to each is found.',
+      'A search algorithm, such as A*, finds the route.',
+      'In emergency mode, the map assigns the closest health center.',
+    ],
+    main: {
+      kind: 'image',
+      src: map1,
+      alt: 'Route planner showing a route across Los Angeles found with A*',
+      width: 1500,
+      height: 1065,
+    },
+    code: 'https://github.com/Guillermo-dlti/geospatial-route-planning-optimization',
+    gallery: [
+      {
+        kind: 'image',
+        src: map2,
+        alt: 'Map with the area assigned to one hospital and the route to it',
+        width: 1500,
+        height: 1065,
+        caption: 'Emergency mode: the nearest hospital and how to get there',
+      },
+      {
+        kind: 'image',
+        src: map3,
+        alt: 'Los Angeles divided into regions, one for each health center',
+        width: 1500,
+        height: 1053,
+        caption: 'Regions served by each health center',
+      },
+    ],
+  },
+  {
+    id: 'voluntapp',
+    name: 'VoluntApp',
+    line: 'Volunteer records, attendance and hours for a food bank.',
+    what: 'A mobile app for Banco de Alimentos de Guadalajara that keeps volunteer records, attendance and service hours in one place.',
+    result: 'A working MVP, shaped by feedback from the food bank.',
+    mine: 'Developed with a team. It covers sign-in, volunteer management, activity assignments and the REST API behind them.',
+    tech: ['React Native', 'Node.js', 'MongoDB'],
+    how: [
+      'Staff sign in on their phone.',
+      'They register volunteers and assign activities.',
+      'Attendance is recorded for each activity.',
+      'Service hours are tracked for each volunteer.',
+    ],
+    main: { kind: 'toAdd', label: 'VoluntApp screen recording' },
+    code: 'https://github.com/Guillermo-dlti/voluntapp',
+    gallery: [
+      { kind: 'toAdd', label: 'Volunteer list' },
+      { kind: 'toAdd', label: 'Attendance screen' },
+    ],
+  },
+  {
+    id: 'stack',
+    name: 'Stack',
+    line: 'A finance tracker that files bank emails for me.',
+    what: 'My own finance tracker. It reads the emails my bank sends for each purchase and turns them into organized transactions.',
+    result: 'Built for daily use on my phone, with almost nothing to type.',
+    mine: 'Everything: idea, interface, database, email import and deployment.',
+    tech: ['React', 'Vite', 'Supabase', 'Google Apps Script'],
+    how: [
+      'The bank emails a notice for each purchase.',
+      'A script reads the email and pulls out the details.',
+      'The transaction is saved to my account.',
+      'The app shows what is left for the month.',
+    ],
+    main: { kind: 'toAdd', label: 'Stack screen recording, with sample data' },
+    code: 'https://github.com/Guillermo-dlti/finance-tracker',
+    gallery: [
+      { kind: 'toAdd', label: 'Monthly budget' },
+      { kind: 'toAdd', label: 'Transactions' },
+    ],
+  },
+  {
+    id: 'logistics',
+    name: 'Intelligent Logistics System',
+    line: 'A decision engine for deliveries that can explain itself.',
+    what: 'A system that decides how to group and route orders, weighing vehicle limits, risk and economic value.',
+    result: 'Built at HackMTY 2026. Gemini explains each decision but never makes it.',
+    mine: 'Designed and built the deterministic decision engine in Python, and worked with historical demand models, OpenStreetMap and the Gemini API.',
+    tech: ['Python', 'OpenStreetMap', 'Gemini API'],
+    how: [
+      'Orders come in with their location and limits.',
+      'The engine discards routes that are not viable.',
+      'It scores the rest by risk and value.',
+      'Gemini puts the chosen decision into words.',
+    ],
+    main: { kind: 'toAdd', label: 'Demo of a delivery decision' },
+    // To confirm with Guillermo (docs/BRIEF.md): that this is the HackMTY 2026 repository.
+    code: 'https://github.com/ZeusTucZ/CourierAI',
+    gallery: [
+      { kind: 'toAdd', label: 'Route view' },
+      { kind: 'toAdd', label: 'Explained decision' },
+    ],
+  },
+  {
+    id: 'ruta-consciente',
+    name: 'Ruta Consciente',
+    line: 'Rewards for choosing a greener way to travel.',
+    what: 'A platform that encourages sustainable trips with financial rewards, made for Banorte’s Smart Cities challenge.',
+    result: 'A working prototype in 36 hours at HackMTY 2025.',
+    mine: 'Full-stack development: REST APIs, mobility data, sign-in and maps with TomTom.',
+    tech: ['REST APIs', 'TomTom maps'],
+    how: [
+      'A person plans a trip.',
+      'The app suggests greener ways to get there.',
+      'Mobility data is processed for the trip.',
+      'Greener choices earn rewards.',
+    ],
+    main: { kind: 'toAdd', label: 'Prototype demo' },
+    gallery: [
+      { kind: 'toAdd', label: 'Customer view' },
+      { kind: 'toAdd', label: 'Administrator view' },
+    ],
+  },
+]
+
+export const findProject = (id: string | null | undefined) => projects.find((p) => p.id === id)
