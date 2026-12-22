@@ -46,4 +46,17 @@ These lines were written to complete the story and need Guillermo's check:
 
 `public/scenes/stands-dark.webp` is the stands with every seat off. Draw the lit seats over it, using the `days` positions from `VIEW` in `prototype/data.js`: 371 points, one per day, from the oldest week to the newest, as fractions of the image measured from its bottom left corner.
 
+## Motion
+
+Every scene follows the scroll or a click, as in the prototype. With `prefers-reduced-motion` each one is a still image and all its text is in view.
+
+| Scene | With motion | With reduced motion |
+| --- | --- | --- |
+| Tunnel | `tunnel1` grows and fades into `tunnel2`, which keeps growing | `tunnel1`, still |
+| Smart Mirror | The 40 frames in `public/scenes/flight/` play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
+| Big screen | A chosen project comes up out of the dark | It switches at once |
+| Hall | The buttons and arrow keys glide one case at a time; a case leans closer on hover or focus | It jumps; nothing leans |
+
+The flight frames load in the background at low priority, and the first frame stands in until one is ready.
+
 To render again, install `bpy` and OpenCV for Python 3.13 and run a script from the root of the repo, such as `python blender/hall.py`. `blender/post.py` adds the glow around the lights.
