@@ -161,8 +161,8 @@ export const projects: Project[] = [
     id: 'logistics',
     name: 'Intelligent Logistics System',
     line: 'A decision engine for deliveries that can explain itself.',
-    what: 'A system that decides how to group and route orders, weighing vehicle limits, risk and economic value.',
-    result: 'Built at HackMTY 2026. Gemini explains each decision but never makes it.',
+    what: 'A system that decides which delivery offers to take or skip, weighing vehicle limits, risk and economic value.',
+    result: 'Built at HackMTY 2026. A deterministic engine makes each decision, and Gemini helps explain it.',
     mine: 'Designed and built the deterministic decision engine in Python, and worked with historical demand models, OpenStreetMap and the Gemini API.',
     tech: ['Python', 'OpenStreetMap', 'Gemini API'],
     how: [
@@ -172,7 +172,6 @@ export const projects: Project[] = [
       'Gemini puts the decision into words afterward, outside the 50 ms decision path.',
     ],
     main: { kind: 'material', file: 'logistics/main', alt: 'Demo of a delivery decision' },
-    // To confirm with Guillermo (docs/BRIEF.md): that this is the HackMTY 2026 repository.
     code: 'https://github.com/ZeusTucZ/CourierAI',
     gallery: [
       { kind: 'material', file: 'logistics/routes', alt: 'Route view of the logistics system' },
