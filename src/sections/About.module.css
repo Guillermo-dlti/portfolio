@@ -1,0 +1,54 @@
+.about {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px 80px;
+  align-items: center;
+  max-width: 1240px;
+  margin: auto;
+}
+
+.grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.grid p {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+.skills {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0;
+  font-size: 16px;
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+.skills dd {
+  color: var(--soft);
+}
+
+.mail {
+  display: inline-block;
+  font-size: clamp(18px, 2vw, 26px);
+  margin: 18px 0 24px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

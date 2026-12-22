@@ -170,3 +170,8 @@ img {
     transition: none !important;
   }
 }
+
+/* The page behind an open dialog stays put */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
