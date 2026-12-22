@@ -20,11 +20,11 @@ Adding a project means adding one entry to the content file. It needs no new ren
 
 ## Copy to confirm
 
-The "how it works" steps were checked against the code of each public repository in December 2026. Smart Mirror, Stack and Intelligent Logistics System were corrected to match it. Still to confirm by Guillermo:
+The "how it works" steps were checked against the code of each public repository in December 2026. Smart Mirror, Stack and Intelligent Logistics System were corrected to match it.
 
-- The "how it works" steps of Ruta Consciente, which has no public repository
-- That `ZeusTucZ/CourierAI` is the HackMTY 2026 repository. Its commits are from September 12 and 13, 2026, but it never names HackMTY
-- The rest of the copy, as the roadmap asks
+Confirmed by Guillermo: `ZeusTucZ/CourierAI` is the HackMTY 2026 repository, and the "how it works" steps of Ruta Consciente are right. The Intelligent Logistics System's "what" and result now say that it decides which delivery offers to take or skip, and that a deterministic engine decides while Gemini helps explain.
+
+Still to confirm by Guillermo: the rest of the copy, as the roadmap asks.
 
 ## Material to add
 
