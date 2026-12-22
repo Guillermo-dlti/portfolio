@@ -108,6 +108,7 @@ export function MirrorEntrance() {
             alt=""
             width={scenes.mirror.width}
             height={scenes.mirror.height}
+            loading="lazy"
             decoding="async"
           />
         </picture>
