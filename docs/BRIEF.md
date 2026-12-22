@@ -20,20 +20,26 @@ Adding a project means adding one entry to the content file. It needs no new ren
 
 ## Copy to confirm
 
-These lines were written to complete the story and need Guillermo's check:
+The "how it works" steps were checked against the code of each public repository in December 2026. Smart Mirror, Stack and Intelligent Logistics System were corrected to match it. Still to confirm by Guillermo:
 
-- The "how it works" steps of Smart Mirror, VoluntApp, Stack, Intelligent Logistics System and Ruta Consciente
-- That `ZeusTucZ/CourierAI` is the HackMTY 2026 repository
+- The "how it works" steps of Ruta Consciente, which has no public repository
+- That `ZeusTucZ/CourierAI` is the HackMTY 2026 repository. Its commits are from September 12 and 13, 2026, but it never names HackMTY
+- The rest of the copy, as the roadmap asks
 
 ## Material to add
 
-- [ ] VoluntApp: recording and screenshots with made-up data
-- [ ] Stack: recording and screenshots with made-up data
-- [ ] Investment Research Assistant: recording of a question being answered
-- [ ] Smart Mirror: photo and video of the real prototype
-- [ ] HackMTY 2025 and 2026: demo images
-- [ ] Certificates: scholarship, English, German, AWS, Udemy
-- [ ] Resume PDF without a phone number
+A file in `src/assets/material/` shows up on the site as soon as it is added; until then nothing marks its place. A project without its main image reads as text alone, and the big screen shows its name. A certificate without its image keeps its card and plaque. Guillermo leaves the originals in `private/material/`, which is not committed, following `private/material/LEEME.md`.
+
+A video needs a WebP still image with the same name, shown while it loads. Videos never play on their own.
+
+- [ ] Smart Mirror: `smart-mirror/prototype.webp`, `smart-mirror/in-use.mp4` and `.webp`
+- [ ] Investment Research Assistant: `research-assistant/main.mp4` and `.webp`, a question being answered
+- [ ] VoluntApp, with made-up data: `voluntapp/main.mp4` and `.webp`, `voluntapp/volunteers.webp`, `voluntapp/attendance.webp`
+- [ ] Stack, with sample data: `stack/main.mp4` and `.webp`, `stack/budget.webp`, `stack/transactions.webp`
+- [ ] Intelligent Logistics System (HackMTY 2026): `logistics/main`, `logistics/routes.webp`, `logistics/decision.webp`
+- [ ] Ruta Consciente (HackMTY 2025): `ruta-consciente/main`, `ruta-consciente/customer.webp`, `ruta-consciente/admin.webp`
+- [ ] Certificates: `awards/scholarship.webp`, `awards/english.webp`, `awards/german.webp`, `awards/aws.webp`, `awards/udemy.webp`
+- [ ] Resume without a phone number: `resume.pdf`. With it, a "Resume" button appears in About
 - [ ] AUMOVIO: confirm what can be public, including the number of locations
 
 ## Scenes
