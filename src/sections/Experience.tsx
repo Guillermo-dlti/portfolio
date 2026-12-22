@@ -1,14 +1,50 @@
+import { useRef } from 'react'
 import { experience } from '../content/experience'
 import { scenes } from '../content/scenes'
+import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import styles from './Experience.module.css'
 
+/** AUMOVIO first, in cases that scroll past while the tunnel walks toward the field. */
 export function Experience() {
   const { role, summary, stat, cases, also } = experience
+  const section = useRef<HTMLElement>(null)
+
+  // The walk, tied to scroll as in the prototype: the near tunnel grows and fades,
+  // then the far one, closer to the field, keeps growing until the section ends.
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION, () => {
+        const walk = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: section.current, start: 'top top', end: 'bottom bottom', scrub: true },
+        })
+        walk
+          .to(`.${styles.near}`, { scale: 1.75, duration: 0.55 }, 0)
+          .to(`.${styles.near}`, { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, 0.4)
+          .to(`.${styles.far}`, { scale: 1.9, duration: 0.62 }, 0.38)
+      })
+    },
+    { scope: section },
+  )
 
   return (
-    <section id="experience" className={styles.experience}>
+    <section ref={section} id="experience" className={styles.experience}>
       <div className={styles.tunnel} aria-hidden="true">
-        <img src={scenes.tunnel.src} alt="" width={scenes.tunnel.width} height={scenes.tunnel.height} />
+        <img
+          className={styles.far}
+          src={scenes.tunnelFar.src}
+          alt=""
+          width={scenes.tunnelFar.width}
+          height={scenes.tunnelFar.height}
+          decoding="async"
+        />
+        <img
+          className={styles.near}
+          src={scenes.tunnel.src}
+          alt=""
+          width={scenes.tunnel.width}
+          height={scenes.tunnel.height}
+        />
       </div>
       <div className={`${styles.walk} pad`}>
         <div className={styles.lead}>

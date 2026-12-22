@@ -28,6 +28,8 @@
 }
 
 .hall {
+  /* Cases measure their place from here */
+  position: relative;
   margin-top: -13vh;
   display: flex;
   overflow-x: auto;
@@ -105,6 +107,21 @@
 .plaque span {
   color: var(--soft);
   font-size: 15px;
+}
+
+/* The certificate leans closer when a case is pointed at or reached by keyboard */
+@media (prefers-reduced-motion: no-preference) {
+  .inside img,
+  .mount {
+    transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bay:hover .inside img,
+  .bay:hover .mount,
+  .bay:focus-visible .inside img,
+  .bay:focus-visible .mount {
+    scale: 1.04;
+  }
 }
 
 @media (max-width: 600px) {

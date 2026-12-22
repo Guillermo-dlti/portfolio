@@ -2,7 +2,7 @@
   position: relative;
 }
 
-/* Still tunnel that stays behind the cases while they scroll past. Phase 2 adds the walk. */
+/* The tunnel stays behind the cases while they scroll past. With reduced motion it is the near view, still. */
 .tunnel {
   position: sticky;
   top: 0;
@@ -18,6 +18,21 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The vanishing point of the render, so the walk heads straight down the tunnel */
+  transform-origin: 50% 50.5%;
+}
+
+/* The far view waits behind the near one until the walk reveals it */
+.far,
+.near {
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .far,
+  .near {
+    will-change: transform, opacity;
+  }
 }
 
 .tunnel::after {

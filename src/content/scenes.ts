@@ -60,7 +60,14 @@ const days: Point[] = [
 export const scenes: Scenes = {
   home: { src: '/scenes/start.webp', alt: '', width: 1920, height: 1080 },
   tunnel: { src: '/scenes/tunnel1.webp', alt: '', width: 1600, height: 900 },
+  tunnelFar: { src: '/scenes/tunnel2.webp', alt: '', width: 1600, height: 900 },
   mirror: { src: '/scenes/end.webp', alt: '', width: 1920, height: 1080 },
+  flight: {
+    frames: Array.from({ length: 40 }, (_, i) => `/scenes/flight/${String(i).padStart(2, '0')}.webp`),
+    width: 1280,
+    height: 720,
+    assembly: 14,
+  },
   screen: { src: '/scenes/screen.webp', alt: '', width: 1600, height: 900 },
   screenArea: [
   [0.2570764720439911, 0.904615581035614],

@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Media } from '../components/Media'
 import { findProject, projects } from '../content/projects'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
+import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
 import styles from './BigScreen.module.css'
 
 const pct = (n: number) => `${n * 100}%`
@@ -24,6 +25,39 @@ export function BigScreen() {
   const project = findProject(state.id) ?? projects[0]
   const pick = (id: string) => setState({ asked, id })
 
+  const tv = useRef<HTMLAnchorElement>(null)
+  const picker = useRef<HTMLDivElement>(null)
+  const shown = useRef<string | null>(null)
+
+  useGSAP(
+    () => {
+      const calm = prefersReducedMotion()
+      // Nothing to change on the first showing, nor when the effect runs again for the same project
+      const first = shown.current === null || shown.current === project.id
+      shown.current = project.id
+
+      // On phones the picker scrolls sideways: keep the chosen project in view, also when coming back to it.
+      const row = picker.current
+      const chosen = row?.querySelector<HTMLElement>('[aria-pressed="true"]')
+      if (row && chosen && row.scrollWidth > row.clientWidth) {
+        const r = row.getBoundingClientRect()
+        const b = chosen.getBoundingClientRect()
+        const left = row.scrollLeft + b.left - r.left - (r.width - b.width) / 2
+        row.scrollTo({ left, behavior: first || calm ? 'instant' : 'smooth' })
+      }
+
+      // A new project comes up on the screen out of the dark, once its image is ready.
+      const screen = tv.current
+      if (first || calm || !screen) return
+      const content = [...screen.children]
+      gsap.set(content, { opacity: 0 })
+      const img = screen.querySelector('img')
+      const ready = img ? img.decode().catch(() => {}) : Promise.resolve()
+      ready.then(() => gsap.to(content, { opacity: 1, duration: 0.4, ease: 'power1.out', overwrite: true }))
+    },
+    { dependencies: [project.id] },
+  )
+
   return (
     <section id="screen" className={styles.screen} aria-label={t.screenLabel}>
       <div className={styles.stage}>
@@ -35,12 +69,13 @@ export function BigScreen() {
           height={scenes.screen.height}
         />
         <Link
+          ref={tv}
           className={styles.tv}
           style={screenBox}
           to={`/projects/${project.id}`}
           aria-label={`${t.openPrefix} ${project.name}`}
         >
-          <Media media={project.main} />
+          <Media key={project.id} media={project.main} />
           {project.main.kind === 'image' && <span className={styles.cap}>{project.name}</span>}
         </Link>
       </div>
@@ -59,7 +94,7 @@ export function BigScreen() {
             )}
           </div>
         </div>
-        <div className={styles.pick} role="group" aria-label={t.pickerLabel}>
+        <div ref={picker} className={styles.pick} role="group" aria-label={t.pickerLabel}>
           {projects.map((p) => (
             <button
               key={p.id}

@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { awards } from '../content/awards'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
+import { prefersReducedMotion } from '../lib/gsap'
 import styles from './Awards.module.css'
 import { CertificateViewer } from './CertificateViewer'
 
@@ -11,11 +12,28 @@ export function Awards() {
   const hall = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<number | null>(null)
 
-  // One case at a time. Phase 2 makes this glide.
+  // Case the hall is gliding to, so quick presses keep counting from it and not from midway
+  const heading = useRef<number | null>(null)
+  const settle = useRef(0)
+
+  // One case at a time, gliding to center it as the prototype does. With reduced motion it jumps.
   const step = (dir: number) => {
     const el = hall.current
-    const first = el?.firstElementChild as HTMLElement | null
-    if (el && first) el.scrollBy({ left: dir * first.offsetWidth, behavior: 'instant' })
+    if (!el) return
+    const bays = [...el.children] as HTMLElement[]
+    // Where the hall rests with each case centered; the first and last stop at the edges.
+    const max = el.scrollWidth - el.clientWidth
+    const rest = bays.map((b) => Math.min(max, Math.max(0, b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2)))
+    const current =
+      heading.current ??
+      rest.reduce((best, r, i) => (Math.abs(r - el.scrollLeft) < Math.abs(rest[best] - el.scrollLeft) ? i : best), 0)
+    const target = Math.min(bays.length - 1, Math.max(0, current + dir))
+    const calm = prefersReducedMotion()
+    heading.current = calm ? null : target
+    // Where scrollend is missing, the glide is over well within this time
+    window.clearTimeout(settle.current)
+    settle.current = window.setTimeout(() => (heading.current = null), 900)
+    el.scrollTo({ left: rest[target], behavior: calm ? 'instant' : 'smooth' })
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -49,6 +67,7 @@ export function Awards() {
         role="group"
         aria-label={t.hallLabel}
         onKeyDown={onKeyDown}
+        onScrollEnd={() => (heading.current = null)}
       >
         {awards.map((a, i) => (
           <button

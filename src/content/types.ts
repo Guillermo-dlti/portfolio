@@ -88,10 +88,25 @@ export interface GitHubSnapshot {
 /** A point as fractions of an image, measured from its bottom left corner. */
 export type Point = readonly [x: number, y: number]
 
+/** Frames of a scene that plays with the scroll, rendered by blender/seq.py */
+export interface Flight {
+  /** Every frame, in order */
+  frames: string[]
+  /** Size of each frame */
+  width: number
+  height: number
+  /** From this frame on the mirror assembles: frames switch instead of blending */
+  assembly: number
+}
+
 export interface Scenes {
   home: Image
   tunnel: Image
+  /** The same tunnel closer to the field, revealed as the walk goes on */
+  tunnelFar: Image
   mirror: Image
+  /** The flight to the Smart Mirror and its assembly. It ends on `mirror`. */
+  flight: Flight
   screen: Image
   /** Top left and bottom right corners of the big screen inside the screen image */
   screenArea: readonly [Point, Point]
