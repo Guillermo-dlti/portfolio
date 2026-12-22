@@ -40,6 +40,7 @@ Done when yesterday's commit shows up without touching the code.
 - [ ] Fill every space listed in docs/BRIEF.md
 - [ ] Videos compressed, with a still image while they load
 - [ ] Copy confirmed by Guillermo
+- [ ] Remove the temporary `noindex` meta tag from `index.html`
 
 > Vamos con la fase 4. Dime qué material falta y dónde ponerlo. Antes de publicar cada imagen, revisa que no muestre datos personales ni de AUMOVIO.
 
@@ -47,6 +48,7 @@ Done when yesterday's commit shows up without touching the code.
 
 - [ ] Impeccable audit and fixes
 - [ ] Speed, accessibility and link preview image
+- [ ] Evaluate prerendering so each project page has its own link preview
 - [ ] Tested by three people who had not seen it
 
 > Haz la fase 5. Pasa la auditoría de Impeccable, enséñame los hallazgos por importancia y corrige solo los que yo apruebe.
