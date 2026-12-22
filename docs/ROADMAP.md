@@ -15,11 +15,11 @@ Done when every text can be read on the live site, on a phone, with no animation
 
 ## Phase 2: Scenes and motion
 
-- [ ] Tunnel walk
-- [ ] Smart Mirror flight and assembly
-- [ ] Big screen and project picker
-- [ ] Hall and certificate viewer
-- [ ] Reduced motion version
+- [x] Tunnel walk
+- [x] Smart Mirror flight and assembly
+- [x] Big screen and project picker
+- [x] Hall and certificate viewer
+- [x] Reduced motion version
 
 Done when it moves like the prototype and stays smooth on a real phone.
 
