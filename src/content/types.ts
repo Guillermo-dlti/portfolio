@@ -91,6 +91,8 @@ export type Point = readonly [x: number, y: number]
 export interface Scenes {
   home: Image
   tunnel: Image
+  /** The same tunnel closer to the field, revealed as the walk goes on */
+  tunnelFar: Image
   mirror: Image
   screen: Image
   /** Top left and bottom right corners of the big screen inside the screen image */
