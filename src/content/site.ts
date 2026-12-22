@@ -36,6 +36,8 @@ export const site: Site = {
   projectPage: {
     back: 'Back to the stadium',
     next: 'Next:',
+    backShort: 'Back',
+    nextShort: 'Next',
     mine: 'What I did',
     tech: 'Built with',
     how: 'How it works',

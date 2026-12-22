@@ -20,11 +20,16 @@ export function ProjectPage() {
     <>
       <PageTitle title={p.name} />
       <div className={`${styles.bar} pad`}>
-        <Link className="btn line" to={`/?project=${p.id}#screen`}>
-          {t.back}
+        {/* On phones the labels shorten. aria-label keeps the full text for screen readers. */}
+        <Link className="btn line" to={`/?project=${p.id}#screen`} aria-label={t.back}>
+          <span className={styles.long}>{t.back}</span>
+          <span className={styles.short}>{t.backShort}</span>
         </Link>
-        <Link className="btn line" to={`/projects/${next.id}`}>
-          {t.next} {next.name}
+        <Link className="btn line" to={`/projects/${next.id}`} aria-label={`${t.next} ${next.name}`}>
+          <span className={styles.long}>
+            {t.next} {next.name}
+          </span>
+          <span className={styles.short}>{t.nextShort}</span>
         </Link>
       </div>
 

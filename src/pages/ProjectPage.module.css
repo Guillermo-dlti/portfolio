@@ -9,6 +9,20 @@
   background: var(--night);
 }
 
+.short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}
+
 .body {
   max-width: 1240px;
   margin: auto;

@@ -126,6 +126,9 @@ export interface Site {
   projectPage: {
     back: string
     next: string
+    /** Shown instead of back and next on phones; the full text stays the link's name */
+    backShort: string
+    nextShort: string
     mine: string
     tech: string
     how: string

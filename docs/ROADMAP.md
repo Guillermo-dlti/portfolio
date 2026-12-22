@@ -30,6 +30,7 @@ Done when it moves like the prototype and stays smooth on a real phone.
 - [ ] Daily GitHub Action that saves contributions and repositories to `src/content/github.json`
 - [ ] Seats lit from that file over `stands-dark.webp`
 - [ ] Only repositories with the `portfolio` topic are listed
+- [ ] Walk the days with the arrow keys, so the stands work by keyboard
 
 Done when yesterday's commit shows up without touching the code.
 
