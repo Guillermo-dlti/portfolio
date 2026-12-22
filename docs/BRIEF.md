@@ -22,7 +22,6 @@ Adding a project means adding one entry to the content file. It needs no new ren
 
 These lines were written to complete the story and need Guillermo's check:
 
-- The "need" in each AUMOVIO case
 - The "how it works" steps of Smart Mirror, VoluntApp, Stack, Intelligent Logistics System and Ruta Consciente
 - That `ZeusTucZ/CourierAI` is the HackMTY 2026 repository
 
