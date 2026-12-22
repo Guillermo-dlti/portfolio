@@ -38,11 +38,14 @@ Done when yesterday's commit shows up without touching the code.
 
 ## Phase 4: Real material
 
+- [x] Spaces without material are hidden, and each file shows up once it is added to `src/assets/material/`
+- [x] "How it works" checked against each public repository
+- [x] `private/material/LEEME.md` lists every missing file, with its name and format
 - [ ] Fill every space listed in docs/BRIEF.md
-- [ ] Videos compressed, with a still image while they load
+- [ ] Videos compressed, with a still image while they load (the site supports them; no video yet)
 - [ ] Copy confirmed by Guillermo
-- [ ] Remove the temporary `noindex` meta tag from `index.html`
-- [ ] "Resume" button in About that opens the resume PDF
+- [ ] Remove the temporary `noindex` meta tag from `index.html` (only when Guillermo says so)
+- [ ] "Resume" button in About that opens the resume PDF (ready; it appears with `resume.pdf`)
 
 > Vamos con la fase 4. Dime qué material falta y dónde ponerlo. Antes de publicar cada imagen, revisa que no muestre datos personales ni de AUMOVIO.
 

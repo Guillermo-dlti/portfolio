@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { Media } from '../components/Media'
 import { findProject, projects } from '../content/projects'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { shown } from '../lib/material'
+import type { Image } from '../content/types'
 import styles from './BigScreen.module.css'
 
 const pct = (n: number) => `${n * 100}%`
@@ -23,18 +24,21 @@ export function BigScreen() {
   if (state.asked !== asked) setState({ asked, id: asked })
 
   const project = findProject(state.id) ?? projects[0]
+  // The screen shows the project's image, or a video's still image. Without either, its name.
+  const main = shown(project.main)
+  const still: Image | undefined = main && (main.kind === 'video' ? { src: main.poster, alt: main.alt } : main)
   const pick = (id: string) => setState({ asked, id })
 
   const tv = useRef<HTMLAnchorElement>(null)
   const picker = useRef<HTMLDivElement>(null)
-  const shown = useRef<string | null>(null)
+  const onScreen = useRef<string | null>(null)
 
   useGSAP(
     () => {
       const calm = prefersReducedMotion()
       // Nothing to change on the first showing, nor when the effect runs again for the same project
-      const first = shown.current === null || shown.current === project.id
-      shown.current = project.id
+      const first = onScreen.current === null || onScreen.current === project.id
+      onScreen.current = project.id
 
       // On phones the picker scrolls sideways: keep the chosen project in view, also when coming back to it.
       const row = picker.current
@@ -75,8 +79,17 @@ export function BigScreen() {
           to={`/projects/${project.id}`}
           aria-label={`${t.openPrefix} ${project.name}`}
         >
-          <Media key={project.id} media={project.main} />
-          {project.main.kind === 'image' && <span className={styles.cap}>{project.name}</span>}
+          {still ? (
+            <>
+              <img key={project.id} src={still.src} alt={still.alt} width={still.width} height={still.height} />
+              <span className={styles.cap}>{project.name}</span>
+            </>
+          ) : (
+            <span key={project.id} className={styles.card}>
+              <b>{project.name}</b>
+              <span>{project.tech.join(', ')}</span>
+            </span>
+          )}
         </Link>
       </div>
 

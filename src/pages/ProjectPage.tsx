@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { Media } from '../components/Media'
 import { PageTitle } from '../components/PageTitle'
+import { shown } from '../lib/material'
 import { projects } from '../content/projects'
 import { site } from '../content/site'
 import { NotFoundPage } from './NotFoundPage'
@@ -15,6 +16,9 @@ export function ProjectPage() {
   const p = projects[index]
   const next = projects[(index + 1) % projects.length]
   const t = site.projectPage
+  // Media whose file is still missing leaves no space behind: the page reads as text alone.
+  const hasMain = shown(p.main) !== undefined
+  const gallery = p.gallery.filter((g) => shown(g) !== undefined)
 
   return (
     <>
@@ -34,13 +38,15 @@ export function ProjectPage() {
       </div>
 
       <main id="content" className={`${styles.body} pad`}>
-        <div className={styles.head}>
+        <div className={hasMain ? styles.head : `${styles.head} ${styles.ruled}`}>
           <h1>{p.name}</h1>
           <p>{p.what}</p>
         </div>
-        <div className={styles.media}>
-          <Media media={p.main} eager />
-        </div>
+        {hasMain && (
+          <div className={styles.media}>
+            <Media media={p.main} eager />
+          </div>
+        )}
 
         <p className={styles.result}>{p.result}</p>
 
@@ -70,16 +76,18 @@ export function ProjectPage() {
           </div>
         </div>
 
-        <div className={styles.gallery}>
-          {p.gallery.map((g, i) => (
-            <figure key={i}>
-              <div className={styles.media}>
-                <Media media={g} />
-              </div>
-              {g.caption && <figcaption>{g.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
+        {gallery.length > 0 && (
+          <div className={styles.gallery}>
+            {gallery.map((g, i) => (
+              <figure key={i}>
+                <div className={styles.media}>
+                  <Media media={g} />
+                </div>
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
       </main>
     </>
   )

@@ -1,5 +1,5 @@
 import type { Media as MediaItem } from '../content/types'
-import { ToAdd } from './ToAdd'
+import { shown } from '../lib/material'
 
 interface Props {
   media: MediaItem
@@ -8,16 +8,34 @@ interface Props {
   eager?: boolean
 }
 
-/** A content image, or the "to add" space when it is missing. */
+/**
+ * A content image, or a video with its still image until it plays. Videos never play on their own:
+ * they load nothing but the still image until asked. Nothing is shown while a file is missing.
+ */
 export function Media({ media, className, eager = false }: Props) {
-  if (media.kind === 'toAdd') return <ToAdd label={media.label} />
+  const m = shown(media)
+  if (!m) return null
+  if (m.kind === 'video') {
+    return (
+      <video
+        className={className}
+        src={m.src}
+        poster={m.poster}
+        aria-label={m.alt}
+        controls
+        muted
+        playsInline
+        preload="none"
+      />
+    )
+  }
   return (
     <img
       className={className}
-      src={media.src}
-      alt={media.alt}
-      width={media.width}
-      height={media.height}
+      src={m.src}
+      alt={m.alt}
+      width={m.width}
+      height={m.height}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
     />

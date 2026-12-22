@@ -27,10 +27,9 @@
   background: var(--deep);
 }
 
-.slot {
-  min-height: 380px;
-  height: 100%;
-  display: grid;
+/* Without an image the viewer holds only the text, at a reading width */
+.viewer:has(.textOnly) {
+  width: min(560px, 94vw);
 }
 
 .text {

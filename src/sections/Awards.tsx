@@ -89,7 +89,6 @@ export function Awards() {
               ) : (
                 <span className={styles.mount}>
                   <b>{a.name}</b>
-                  {t.toAdd}
                 </span>
               )}
             </span>

@@ -4,15 +4,32 @@ export interface Image {
   /** URL imported from src/assets, or a path under /scenes */
   src: string
   alt: string
-  /** Intrinsic size, so the layout holds its shape before the image arrives */
-  width: number
-  height: number
+  /**
+   * Intrinsic size, so the layout holds its shape before the image arrives.
+   * Left out only for files from src/assets/material, whose frame holds the shape.
+   */
+  width?: number
+  height?: number
 }
 
-/** A real image, or a framed "to add" space while the material is missing. */
+/**
+ * An image already in the site, or a file expected in src/assets/material.
+ * Until that file is added, nothing is shown in its place.
+ */
 export type Media =
   | ({ kind: 'image'; caption?: string } & Image)
-  | { kind: 'toAdd'; label: string; caption?: string }
+  | {
+      kind: 'material'
+      /** Path inside src/assets/material without extension, such as "voluntapp/main" */
+      file: string
+      alt: string
+      caption?: string
+    }
+
+/** What a media item shows once its file is there: an image, or a video with a still image while it loads. */
+export type Shown =
+  | ({ kind: 'image'; caption?: string } & Image)
+  | ({ kind: 'video'; poster: string; caption?: string } & Image)
 
 export interface Link {
   label: string
@@ -40,10 +57,12 @@ export interface Project {
 }
 
 export interface Award {
+  /** Names its file in src/assets/material/awards, such as "english" for english.webp */
+  id: string
   name: string
   by: string
   text: string
-  /** Without an image the case shows "Certificate to add" */
+  /** Without an image the case holds a card with the award's name */
   image?: Image
   /** Larger version for the viewer */
   large?: Image
@@ -109,20 +128,23 @@ export interface Flight {
   assembly: number
 }
 
+/** A rendered scene, always with its size */
+export type SceneImage = Required<Image>
+
 export interface Scenes {
-  home: Image
-  tunnel: Image
+  home: SceneImage
+  tunnel: SceneImage
   /** The same tunnel closer to the field, revealed as the walk goes on */
-  tunnelFar: Image
-  mirror: Image
+  tunnelFar: SceneImage
+  mirror: SceneImage
   /** The flight to the Smart Mirror and its assembly. It ends on `mirror`. */
   flight: Flight
-  screen: Image
+  screen: SceneImage
   /** Top left and bottom right corners of the big screen inside the screen image */
   screenArea: readonly [Point, Point]
-  hall: Image
+  hall: SceneImage
   /** The stands with every seat off. Seats for days with commits are drawn over it. */
-  stands: Image
+  stands: SceneImage
   /**
    * Center of each day's block of seats, matching GitHubSnapshot.counts:
    * week after week from the oldest, each week from Sunday at the top row to Saturday at the bottom.
@@ -170,7 +192,6 @@ export interface Site {
     previous: string
     next: string
     hallLabel: string
-    toAdd: string
     close: string
   }
   github: {
@@ -188,8 +209,9 @@ export interface Site {
     photo: Image
     skills: { label: string; items: string }[]
     email: string
+    /** Label of the button that opens the resume PDF */
+    resume: string
     links: Link[]
   }
-  toAdd: string
   notFound: { title: string; text: string; back: Link }
 }

@@ -1,5 +1,9 @@
 import { site } from '../content/site'
+import { materialFile } from '../lib/material'
 import styles from './About.module.css'
+
+// The resume button appears once src/assets/material/resume.pdf is added
+const resume = materialFile('resume', 'pdf')
 
 export function About() {
   const { heading, text, photo, skills, email, links } = site.about
@@ -28,6 +32,11 @@ export function About() {
                 {l.label}
               </a>
             ))}
+            {resume && (
+              <a className="btn line" href={resume}>
+                {site.about.resume}
+              </a>
+            )}
           </div>
         </div>
       </div>
