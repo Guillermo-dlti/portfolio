@@ -59,6 +59,13 @@ p {
   max-width: 62ch;
 }
 
+/* No single word left alone on a last line */
+p,
+dd,
+li {
+  text-wrap: pretty;
+}
+
 a {
   color: inherit;
   text-underline-offset: 5px;

@@ -3,6 +3,7 @@ import type { Site } from './types'
 
 export const site: Site = {
   name: 'Guillermo de la Torre',
+  url: 'https://portfolio-five-rust-zbxe6oojd5.vercel.app',
   nameLines: ['Guillermo', 'de la Torre'],
   description:
     'Guillermo de la Torre, software engineering intern at AUMOVIO and computer science student at Tec de Monterrey.',
@@ -34,6 +35,7 @@ export const site: Site = {
     openPrefix: 'Open',
   },
   projectPage: {
+    navLabel: 'Project pages',
     back: 'Back to the stadium',
     next: 'Next:',
     backShort: 'Back',

@@ -23,7 +23,7 @@ export function ProjectPage() {
   return (
     <>
       <PageTitle title={p.name} />
-      <div className={`${styles.bar} pad`}>
+      <nav className={`${styles.bar} pad`} aria-label={t.navLabel}>
         {/* On phones the labels shorten. aria-label keeps the full text for screen readers. */}
         <Link className="btn line" to={`/?project=${p.id}#screen`} aria-label={t.back}>
           <span className={styles.long}>{t.back}</span>
@@ -35,7 +35,7 @@ export function ProjectPage() {
           </span>
           <span className={styles.short}>{t.nextShort}</span>
         </Link>
-      </div>
+      </nav>
 
       <main id="content" className={`${styles.body} pad`}>
         <div className={hasMain ? styles.head : `${styles.head} ${styles.ruled}`}>

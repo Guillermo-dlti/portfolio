@@ -76,3 +76,13 @@ Every scene follows the scroll or a click, as in the prototype. With `prefers-re
 The flight frames load in the background at low priority, and the first frame stands in until one is ready.
 
 To render again, install `bpy` and OpenCV for Python 3.13 and run a script from the root of the repo, such as `python blender/hall.py`. `blender/post.py` adds the glow around the lights.
+
+## Pages and link previews
+
+`npm run build` writes one HTML file per page after the Vite build (`scripts/prerender.mjs`, reading `src/pages.ts`). Each has its own title, description and link preview image, and preloads its own code and largest image. The content is still drawn by the app in the browser.
+
+- Any other address gets `404.html`, with a real 404 status, and the app shows "Page not found".
+- Preview images are in `public/og/`, 1200 by 630, taken from the site itself by `scripts/og-images.mjs`: the home's first screen, and the big screen showing each project. Take them again when a project's main image changes or a project is added.
+- `site.url` in `src/content/site.ts` is the address used in previews. Change it if the site moves to its own domain.
+- Each page loads only its own code: project pages skip GSAP and the scenes.
+

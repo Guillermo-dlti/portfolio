@@ -156,6 +156,8 @@ export interface Scenes {
 
 export interface Site {
   name: string
+  /** Public address of the site, for link previews. No trailing slash. */
+  url: string
   /** The name as it breaks over lines in the home heading */
   nameLines: string[]
   description: string
@@ -177,6 +179,8 @@ export interface Site {
     openPrefix: string
   }
   projectPage: {
+    /** Name of the bar with back and next */
+    navLabel: string
     back: string
     next: string
     /** Shown instead of back and next on phones; the full text stays the link's name */

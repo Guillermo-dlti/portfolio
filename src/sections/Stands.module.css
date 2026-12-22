@@ -106,8 +106,16 @@
 }
 
 .repos li {
+  position: relative;
   padding: 18px 0;
   border-top: 1px solid #4c6152;
+}
+
+/* The whole row opens the repository, so the target is larger than the name alone */
+.repos a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .repos b {
