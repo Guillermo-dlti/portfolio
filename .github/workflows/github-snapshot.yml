@@ -1,0 +1,59 @@
+# Saves a year of public commits and the portfolio repositories to src/content/github.json,
+# once a day and whenever it is run by hand. It commits only when the file changed,
+# and keeps the previous file if GitHub fails or answers with nothing.
+# Uses only this workflow's own GITHUB_TOKEN: no personal token, and nothing reaches the browser.
+name: GitHub snapshot
+
+on:
+  schedule:
+    # 09:17 UTC, early morning in Mexico, so yesterday is complete
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+  # A pull request that changes the snapshot checks that it still runs, without saving anything
+  pull_request:
+    paths:
+      - scripts/github-snapshot.mjs
+      - .github/workflows/github-snapshot.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check
+        if: github.event_name == 'pull_request'
+        run: node scripts/github-snapshot.mjs --check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save
+        if: github.event_name != 'pull_request'
+        run: node scripts/github-snapshot.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if changed
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- src/content/github.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/content/github.json
+          git commit -m 'Update GitHub snapshot'
+          git push
