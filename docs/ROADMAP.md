@@ -4,9 +4,9 @@ One phase, one branch, one pull request. Tick the boxes as they are done.
 
 ## Phase 1: Content and structure
 
-- [ ] Typed content in `src/content/`, taken from `prototype/`
-- [ ] All six sections and the seven project pages, with still backgrounds
-- [ ] Keyboard, phone layout and correct page titles
+- [x] Typed content in `src/content/`, taken from `prototype/`
+- [x] All six sections and the seven project pages, with still backgrounds
+- [x] Keyboard, phone layout and correct page titles
 - [ ] Direct links such as `/projects/routing` work on Vercel
 
 Done when every text can be read on the live site, on a phone, with no animation.
