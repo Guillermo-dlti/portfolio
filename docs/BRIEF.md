@@ -46,6 +46,16 @@ These lines were written to complete the story and need Guillermo's check:
 
 `public/scenes/stands-dark.webp` is the stands with every seat off. Draw the lit seats over it, using the `days` positions from `VIEW` in `prototype/data.js`: 371 points, one per day, from the oldest week to the newest, as fractions of the image measured from its bottom left corner.
 
+## GitHub data
+
+`.github/workflows/github-snapshot.yml` runs `scripts/github-snapshot.mjs` every day at 09:17 UTC, and by hand from the Actions tab. It saves `src/content/github.json` and commits it as `github-actions[bot]` only when it changed. If GitHub fails or answers with nothing, the previous file stays and the run fails, so GitHub sends an email.
+
+- It uses only the workflow's own `GITHUB_TOKEN`, with `contents: write` to commit the file. No personal token, and nothing reaches the browser: the site reads the file at build time.
+- The stands count commits to public repositories, not every contribution, as their text says. Days are those of the GitHub profile's time zone.
+- A day lights 1 commit dimly, then 2 to 3, 4 to 9, and 10 or more at full brightness, matching the rendered stands of the prototype.
+- The repository list shows public repositories with the `portfolio` topic. Shorter descriptions for them live in `src/content/github.ts`; a new repository uses its description from GitHub until one is added there.
+- The window is 53 weeks, Sunday to Saturday, ending with the current week. Seats after today stay off and show nothing.
+
 ## Motion
 
 Every scene follows the scroll or a click, as in the prototype. With `prefers-reduced-motion` each one is a still image and all its text is in view.

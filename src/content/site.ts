@@ -56,6 +56,7 @@ export const site: Site = {
     intro:
       'Each lit block of seats is a day I committed to a public project. Hover or tap to see the day.',
     standsAlt: 'Stadium seats lit by days with commits, brighter for busier days',
+    daysLabel: 'Days with commits. Use the left and right arrow keys to move from day to day.',
     tooltip: {
       none: 'No commits on {date}',
       one: '1 commit on {date}',
