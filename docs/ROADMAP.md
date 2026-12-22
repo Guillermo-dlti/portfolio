@@ -4,10 +4,10 @@ One phase, one branch, one pull request. Tick the boxes as they are done.
 
 ## Phase 1: Content and structure
 
-- [ ] Typed content in `src/content/`, taken from `prototype/`
-- [ ] All six sections and the seven project pages, with still backgrounds
-- [ ] Keyboard, phone layout and correct page titles
-- [ ] Direct links such as `/projects/routing` work on Vercel
+- [x] Typed content in `src/content/`, taken from `prototype/`
+- [x] All six sections and the seven project pages, with still backgrounds
+- [x] Keyboard, phone layout and correct page titles
+- [x] Direct links such as `/projects/routing` work on Vercel
 
 Done when every text can be read on the live site, on a phone, with no animation.
 
@@ -30,6 +30,7 @@ Done when it moves like the prototype and stays smooth on a real phone.
 - [ ] Daily GitHub Action that saves contributions and repositories to `src/content/github.json`
 - [ ] Seats lit from that file over `stands-dark.webp`
 - [ ] Only repositories with the `portfolio` topic are listed
+- [ ] Walk the days with the arrow keys, so the stands work by keyboard
 
 Done when yesterday's commit shows up without touching the code.
 
@@ -40,6 +41,8 @@ Done when yesterday's commit shows up without touching the code.
 - [ ] Fill every space listed in docs/BRIEF.md
 - [ ] Videos compressed, with a still image while they load
 - [ ] Copy confirmed by Guillermo
+- [ ] Remove the temporary `noindex` meta tag from `index.html`
+- [ ] "Resume" button in About that opens the resume PDF
 
 > Vamos con la fase 4. Dime qué material falta y dónde ponerlo. Antes de publicar cada imagen, revisa que no muestre datos personales ni de AUMOVIO.
 
@@ -47,6 +50,7 @@ Done when yesterday's commit shows up without touching the code.
 
 - [ ] Impeccable audit and fixes
 - [ ] Speed, accessibility and link preview image
+- [ ] Evaluate prerendering so each project page has its own link preview
 - [ ] Tested by three people who had not seen it
 
 > Haz la fase 5. Pasa la auditoría de Impeccable, enséñame los hallazgos por importancia y corrige solo los que yo apruebe.
