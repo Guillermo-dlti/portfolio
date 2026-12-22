@@ -1,0 +1,91 @@
+{
+  "start": "2025-12-21",
+  "days": {
+    "2026-03-27": 10,
+    "2026-03-30": 1,
+    "2026-03-31": 1,
+    "2026-04-02": 6,
+    "2026-04-03": 1,
+    "2026-04-04": 7,
+    "2026-04-05": 1,
+    "2026-04-06": 1,
+    "2026-04-07": 3,
+    "2026-04-08": 3,
+    "2026-04-09": 10,
+    "2026-04-10": 3,
+    "2026-04-13": 2,
+    "2026-04-18": 1,
+    "2026-04-19": 2,
+    "2026-04-20": 4,
+    "2026-04-21": 5,
+    "2026-04-24": 1,
+    "2026-05-12": 1,
+    "2026-05-13": 1,
+    "2026-05-18": 4,
+    "2026-05-19": 1,
+    "2026-05-25": 2,
+    "2026-05-30": 1,
+    "2026-06-03": 4,
+    "2026-08-05": 1,
+    "2026-08-06": 1,
+    "2026-08-07": 1,
+    "2026-08-08": 1,
+    "2026-08-09": 1,
+    "2026-08-10": 2,
+    "2026-08-11": 1,
+    "2026-08-12": 3,
+    "2026-08-15": 1,
+    "2026-08-16": 1,
+    "2026-08-19": 2,
+    "2026-08-31": 2,
+    "2026-09-02": 1,
+    "2026-09-12": 2,
+    "2026-09-13": 4,
+    "2026-09-23": 3,
+    "2026-10-18": 6,
+    "2026-10-19": 10,
+    "2026-12-01": 2,
+    "2026-12-02": 3,
+    "2026-12-03": 2,
+    "2026-12-12": 6,
+    "2026-12-13": 21,
+    "2026-12-14": 14,
+    "2026-12-15": 25,
+    "2026-12-16": 18,
+    "2026-12-17": 6,
+    "2026-12-21": 33,
+    "2026-12-22": 20
+  },
+  "repos": [
+    {
+      "name": "finance-tracker",
+      "description": "Personal finance PWA to track expenses, income, and monthly budgets. Auto-imports bank transactions from email notifications. Built with React, TypeScript, Vite, and Supabase.",
+      "language": "TypeScript"
+    },
+    {
+      "name": "geospatial-route-planning-optimization",
+      "description": "Geospatial Route Planning & Optimization",
+      "language": ""
+    },
+    {
+      "name": "investment-research-assistant",
+      "description": "AI-powered financial research assistant using advanced string matching algorithms and data structures in C++ and Python.",
+      "language": "Python"
+    },
+    {
+      "name": "voluntapp",
+      "description": "Mobile application for Banco de Alimentos Guadalajara to simplify volunteer registration, activity management, attendance, and volunteer hour tracking.",
+      "language": "TypeScript"
+    },
+    {
+      "name": "DataStructures_And_Algorithms",
+      "description": "",
+      "language": "C++"
+    },
+    {
+      "name": "Smart-Mirror",
+      "description": "An IoT smart mirror with facial recognition that displays the user’s calendar, habits, and personalized reminders.",
+      "language": ""
+    }
+  ]
+}

@@ -27,10 +27,10 @@ Done when it moves like the prototype and stays smooth on a real phone.
 
 ## Phase 3: Real GitHub data
 
-- [ ] Daily GitHub Action that saves contributions and repositories to `src/content/github.json`
-- [ ] Seats lit from that file over `stands-dark.webp`
-- [ ] Only repositories with the `portfolio` topic are listed
-- [ ] Walk the days with the arrow keys, so the stands work by keyboard
+- [x] Daily GitHub Action that saves contributions and repositories to `src/content/github.json`
+- [x] Seats lit from that file over `stands-dark.webp`
+- [x] Only repositories with the `portfolio` topic are listed
+- [x] Walk the days with the arrow keys, so the stands work by keyboard
 
 Done when yesterday's commit shows up without touching the code.
 

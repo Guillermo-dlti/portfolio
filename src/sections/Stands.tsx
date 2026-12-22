@@ -1,7 +1,9 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { github } from '../content/github'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
+import { prefersReducedMotion } from '../lib/gsap'
+import { seatBlocks, seatLevel, STANDS_H, STANDS_W } from '../lib/seats'
 import styles from './Stands.module.css'
 
 // The seat image is 16:9, so horizontal distances count 1.78 times as much as vertical ones.
@@ -15,6 +17,13 @@ const EDGE = 8
 
 const [y, m, d] = github.start.split('-').map(Number)
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+// Days so far. Seats after the last one belong to days still to come and show nothing.
+const lastDay = github.counts.length - 1
+
+// Lit seats, drawn once: the brightest also glow, as in the rendered stands.
+const lit = github.counts
+  .map((count, i) => ({ i, level: seatLevel(count) }))
+  .filter((s) => s.level > 0)
 
 /** Index of the day whose seat block is nearest to a point in the image, or -1. */
 function nearestDay(x: number, yUp: number) {
@@ -27,7 +36,7 @@ function nearestDay(x: number, yUp: number) {
       best = i
     }
   })
-  return bestDist > REACH ? -1 : best
+  return bestDist > REACH || best > lastDay ? -1 : best
 }
 
 function tooltip(day: number) {
@@ -48,7 +57,14 @@ function breakable(name: string) {
   ))
 }
 
-/** A year of commits as lit seats. Hover with a mouse, or tap on a touch screen, to read a day. */
+/** Description of a repository: its text and language, whichever it has. */
+const about = (r: { description: string; language: string }) =>
+  [r.description, r.language].filter(Boolean).join('. ')
+
+/**
+ * A year of commits as lit seats. Hover with a mouse, tap on a touch screen,
+ * or focus the stands and walk the days with the arrow keys.
+ */
 export function Stands() {
   const t = site.github
   const seats = useRef<HTMLDivElement>(null)
@@ -56,6 +72,8 @@ export function Stands() {
   const tip = useRef<HTMLDivElement>(null)
   const press = useRef<{ x: number; y: number } | null>(null)
   const [day, setDay] = useState(-1)
+  // Set when the day was chosen with the keyboard, so the stands scroll to keep it in view
+  const byKey = useRef(false)
 
   const dayAt = (e: PointerEvent) => {
     const box = seats.current!.getBoundingClientRect()
@@ -79,6 +97,30 @@ export function Stands() {
     setDay(dayAt(e))
   }
 
+  const onKeyDown = (e: KeyboardEvent) => {
+    const from = day < 0 ? lastDay : day
+    const to =
+      e.key === 'ArrowRight' ? from + 1
+      : e.key === 'ArrowLeft' ? from - 1
+      : e.key === 'PageDown' ? from + scenes.weekDays
+      : e.key === 'PageUp' ? from - scenes.weekDays
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? lastDay
+      : null
+    if (to === null) return
+    e.preventDefault()
+    byKey.current = true
+    setDay(Math.min(Math.max(to, 0), lastDay))
+  }
+
+  // Focus from the keyboard starts on today. A click or tap focuses too, and then picks its own day.
+  const onFocus = () => {
+    if (day < 0 && !press.current) {
+      byKey.current = true
+      setDay(lastDay)
+    }
+  }
+
   // On touch screens the tooltip stays until another seat or anything outside the stands is tapped.
   useEffect(() => {
     if (day < 0) return
@@ -94,6 +136,19 @@ export function Stands() {
     const el = tip.current
     const box = scroller.current
     if (day < 0 || !el || !box) return
+    // On phones the stands are wider than the screen: bring a day chosen by keyboard into view.
+    if (byKey.current) {
+      byKey.current = false
+      const dot = el.getBoundingClientRect()
+      const b = box.getBoundingClientRect()
+      const middle = dot.left + dot.width / 2
+      if (middle < b.left + EDGE * 6 || middle > b.right - EDGE * 6) {
+        box.scrollTo({
+          left: box.scrollLeft + middle - (b.left + b.width / 2),
+          behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+        })
+      }
+    }
     const place = () => {
       el.style.setProperty('--shift', '0px')
       const r = el.getBoundingClientRect()
@@ -123,6 +178,12 @@ export function Stands() {
         <div
           ref={seats}
           className={styles.seats}
+          tabIndex={0}
+          role="group"
+          aria-label={t.daysLabel}
+          onKeyDown={onKeyDown}
+          onFocus={onFocus}
+          onBlur={() => setDay(-1)}
           onPointerMove={onPointerMove}
           onPointerLeave={onPointerLeave}
           onPointerDown={onPointerDown}
@@ -136,10 +197,32 @@ export function Stands() {
             height={scenes.stands.height}
             loading="lazy"
           />
+          <svg
+            className={styles.lit}
+            viewBox={`0 0 ${STANDS_W} ${STANDS_H}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <filter id="seat-glow" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+            </defs>
+            <g className={styles.glow} filter="url(#seat-glow)">
+              {lit
+                .filter((s) => s.level >= 3)
+                .map((s) => (
+                  <polygon key={s.i} className={styles[`l${s.level}`]} points={seatBlocks[s.i]} />
+                ))}
+            </g>
+            {lit.map((s) => (
+              <polygon key={s.i} className={styles[`l${s.level}`]} points={seatBlocks[s.i]} />
+            ))}
+          </svg>
           {spot && (
             <>
               <i className={styles.dot} style={spot} />
-              <div ref={tip} className={styles.tip} style={spot} role="status">
+              <div ref={tip} className={styles.tip} style={spot} role="status" aria-live="polite">
                 {tooltip(day)}
               </div>
             </>
@@ -153,7 +236,7 @@ export function Stands() {
               <b>{breakable(r.name)}</b>
             </a>
             <span>
-              {r.description}. {r.language}
+              {about(r)}
             </span>
           </li>
         ))}

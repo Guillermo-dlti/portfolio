@@ -28,6 +28,42 @@
   height: 100%;
 }
 
+/* The scroller would clip an outline drawn outside */
+.seats:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Lit seats over the dark stands. Screen blending keeps the shape of each seat under the light. */
+.lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.glow {
+  opacity: 0.55;
+}
+
+/* Colors measured from the rendered stands of the prototype, one per level of activity */
+.l1 {
+  fill: #b38a5d;
+}
+
+.l2 {
+  fill: #e2c4a9;
+}
+
+.l3 {
+  fill: #fef9e9;
+}
+
+.l4 {
+  fill: #fff;
+}
+
 /* Darkens the sky so the heading reads */
 .seats::before {
   content: '';

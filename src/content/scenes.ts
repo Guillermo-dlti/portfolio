@@ -74,6 +74,7 @@ export const scenes: Scenes = {
   [0.7429235577583313, 0.4187684655189514],
   ],
   hall: { src: '/scenes/hall.webp', alt: '', width: 960, height: 1200 },
-  stands: { src: '/scenes/stands.webp', alt: '', width: 1600, height: 900 },
+  stands: { src: '/scenes/stands-dark.webp', alt: '', width: 1600, height: 900 },
+  weekDays: 7,
   days,
 }

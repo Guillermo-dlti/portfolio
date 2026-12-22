@@ -75,10 +75,20 @@ export interface Repo {
   language: string
 }
 
+/** What scripts/github-snapshot.mjs saves to github.json once a day. */
+export interface GitHubFile {
+  /** ISO date of the Sunday that opens the oldest week */
+  start: string
+  /** Commits to public repositories, by ISO date. Days without commits are left out. */
+  days: Record<string, number>
+  /** Public repositories with the "portfolio" topic, most recently pushed first */
+  repos: Repo[]
+}
+
 export interface GitHubSnapshot {
   /** ISO date of the first entry in counts */
   start: string
-  /** Commits per day, oldest first */
+  /** Commits per day, oldest first, through today. Later seats belong to days still to come. */
   counts: number[]
   repos: Repo[]
   /** Base URL that repository names are appended to */
@@ -111,9 +121,15 @@ export interface Scenes {
   /** Top left and bottom right corners of the big screen inside the screen image */
   screenArea: readonly [Point, Point]
   hall: Image
+  /** The stands with every seat off. Seats for days with commits are drawn over it. */
   stands: Image
-  /** One seat block per day, matching GitHubSnapshot.counts */
+  /**
+   * Center of each day's block of seats, matching GitHubSnapshot.counts:
+   * week after week from the oldest, each week from Sunday at the top row to Saturday at the bottom.
+   */
   days: readonly Point[]
+  /** Days in each week of `days` */
+  weekDays: number
 }
 
 export interface Site {
@@ -161,6 +177,8 @@ export interface Site {
     heading: string
     intro: string
     standsAlt: string
+    /** Name of the stands for keyboard and screen reader users */
+    daysLabel: string
     /** Tooltip templates. {count} and {date} are filled in. */
     tooltip: { none: string; one: string; many: string }
   }
