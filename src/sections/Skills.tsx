@@ -13,6 +13,9 @@ import styles from './Skills.module.css'
 const EDGES = [0.0943, 0.3648, 0.6352, 0.9057]
 const center = (locker: number) => (EDGES[locker] + EDGES[locker + 1]) / 2
 const TURN_MS = 2100
+/** Once written, the board circles these on its own to show they can be picked. The last one stays. */
+const EXAMPLES = ['RAG', 'C#', 'Python']
+const EXAMPLE_MS = 3200
 const PHONE = '(max-width: 760px)'
 const isPhone = () => window.matchMedia(PHONE).matches
 
@@ -25,6 +28,8 @@ interface Plate {
 }
 
 const all = skillGroups.flatMap((g) => g.skills)
+
+const example = (i: number) => all.find((s) => s.name === EXAMPLES[i]) ?? null
 
 /** Two in a row; a third one goes below, centered */
 const plates: Plate[] = lockers.flatMap((names, locker) =>
@@ -87,7 +92,9 @@ export function Skills() {
   const [mode, setMode] = useState<Mode>(calm ? 'board' : 'lockers')
   const [found, setFound] = useState<ReadonlySet<string>>(new Set())
   const [locker, setLocker] = useState(0)
-  const [picked, setPicked] = useState<Skill | null>(null)
+  const [picked, setPicked] = useState<Skill | null>(() => (calm ? example(EXAMPLES.length - 1) : null))
+  // Until the visitor picks one, what is circled is only an example
+  const [touched, setTouched] = useState(false)
   const [near, setNear] = useState(false)
 
   const stage = useRef<HTMLDivElement>(null)
@@ -99,6 +106,8 @@ export function Skills() {
   const turn = useRef<Promise<Turn | null> | null>(null)
   // Where the flashlight points, where it is, and when it was last moved
   const aim = useRef({ x: 0.5, y: 0.5, atX: 0.5, atY: 0.5, moved: 0 })
+  // Where the mouse is in the window, so the light also follows it while the page scrolls
+  const mouse = useRef<{ x: number; y: number } | null>(null)
   const alive = useRef(true)
 
   useEffect(() => {
@@ -179,6 +188,7 @@ export function Skills() {
     if (busy.current) return
     busy.current = true
     setPicked(null)
+    setTouched(false)
     setMode('turning')
     if (isPhone()) await wait(450)
     await look(1, 0, 0)
@@ -214,6 +224,12 @@ export function Skills() {
       const phone = isPhone()
       const idle = now - a.moved > 2600
       const s = (now - start) / 1000
+      if (mouse.current) {
+        const r = scene.current!.getBoundingClientRect()
+        a.x = Math.min(1, Math.max(0, (mouse.current.x - r.left) / r.width))
+        a.y = Math.min(1, Math.max(0, (mouse.current.y - r.top) / r.height))
+        a.moved = now
+      }
       if (phone && idle) {
         a.x = center(locker) + 0.075 * Math.sin(s * 0.9)
         a.y = 0.5 + 0.13 * Math.sin(s * 0.43 - 1.2)
@@ -246,7 +262,23 @@ export function Skills() {
     }
   }, [mode, locker])
 
+  // The mouse is followed anywhere on the page, not only over the lockers. Keyboard focus lets it go.
+  useEffect(() => {
+    if (mode !== 'lockers') return
+    const onMove = (e: globalThis.PointerEvent) => {
+      if (e.pointerType !== 'touch') mouse.current = { x: e.clientX, y: e.clientY }
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerover', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerover', onMove)
+      mouse.current = null
+    }
+  }, [mode])
+
   const point = (e: PointerEvent) => {
+    if (e.pointerType !== 'touch') return
     const r = scene.current!.getBoundingClientRect()
     Object.assign(aim.current, {
       x: (e.clientX - r.left) / r.width,
@@ -283,6 +315,38 @@ export function Skills() {
     return () => running.forEach((a) => a.cancel())
   }, [mode, calm])
 
+  // Then it shows how it works, while it is on screen and until the visitor takes over
+  useEffect(() => {
+    if (mode !== 'board' || calm || touched) return
+    let i = 0
+    let id = 0
+    let written = false
+    const next = () => {
+      written = true
+      setPicked(example(i))
+      i += 1
+      if (i < EXAMPLES.length) id = window.setTimeout(next, EXAMPLE_MS)
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearTimeout(id)
+        if (entry.isIntersecting && i < EXAMPLES.length) id = window.setTimeout(next, written ? 800 : 4300)
+      },
+      { threshold: 0.3 },
+    )
+    observer.observe(stage.current!)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(id)
+    }
+  }, [mode, calm, touched])
+
+  const pick = (s: Skill) => {
+    // Picking the example keeps it: it is the visitor's now
+    setPicked(picked === s && touched ? null : s)
+    setTouched(true)
+  }
+
   const atBoard = mode === 'board'
   const hint = atBoard ? t.pick : t.find
 
@@ -301,7 +365,7 @@ export function Skills() {
         <div>
           <h2>{t.heading}</h2>
           <p className={styles.withMouse}>{hint}</p>
-          <p className={styles.byTouch}>{atBoard ? t.pick : t.findTouch}</p>
+          <p className={styles.byTouch}>{atBoard ? t.pickTouch : t.findTouch}</p>
         </div>
         {!calm && (
           <div className={styles.actions}>
@@ -325,7 +389,7 @@ export function Skills() {
             inert={mode !== 'lockers'}
             style={{ '--shift': 0.5 - center(locker) } as CSSProperties}
           >
-            {near && <img src="/scenes/room/dark.webp" alt="" width={1920} height={1080} />}
+            {near && <img className={styles.dark} src="/scenes/room/dark.webp" alt="" width={1920} height={1080} />}
             {near &&
               lockers.map((inside, i) => (
                 <img
@@ -360,6 +424,7 @@ export function Skills() {
                     onFocus={(e) => {
                       if (!e.target.matches(':focus-visible')) return
                       setLocker(p.locker)
+                      mouse.current = null
                       Object.assign(aim.current, { x: p.x, y: p.y + 0.045, moved: performance.now() })
                     }}
                   >
@@ -386,18 +451,20 @@ export function Skills() {
                       <button
                         type="button"
                         aria-pressed={picked === s}
-                        onClick={() => setPicked(picked === s ? null : s)}
+                        onClick={() => pick(s)}
                       >
                         <Icon icon={s.icon} className={styles.logo} />
                         <span>{s.name}</span>
-                        {picked === s && (
-                          <svg className={styles.ring} viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-                            <path
-                              pathLength={1}
-                              d="M12 7C32 1 78 0 93 11c11 10 2 25-27 27C38 40 8 39 3 25 0 13 16 5 44 3"
-                            />
-                          </svg>
-                        )}
+                        {/* Drawn faintly under the pointer, and in full once picked */}
+                        <svg
+                          className={styles.ring}
+                          data-on={picked === s || undefined}
+                          viewBox="0 0 100 40"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                        >
+                          <path pathLength={1} d="M12 7C32 1 78 0 93 11c11 10 2 25-27 27C38 40 8 39 3 25 0 13 16 5 44 3" />
+                        </svg>
                       </button>
                     </li>
                   ))}
@@ -408,7 +475,7 @@ export function Skills() {
         </div>
       </div>
 
-      <div className={styles.where} data-open={picked ? '' : undefined} aria-live="polite">
+      <div className={styles.where} data-open={picked ? '' : undefined} aria-live={touched ? 'polite' : 'off'}>
         {picked && <Where skill={picked} />}
       </div>
     </section>
