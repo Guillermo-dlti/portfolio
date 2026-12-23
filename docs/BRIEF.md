@@ -69,7 +69,7 @@ Every scene follows the scroll or a click, as in the prototype. With `prefers-re
 | Scene | With motion | With reduced motion |
 | --- | --- | --- |
 | Tunnel | `tunnel1` grows and fades into `tunnel2`, which keeps growing | `tunnel1`, still |
-| Smart Mirror | The 189 frames in (every other one on phones) `public/scenes/flight/` play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
+| Smart Mirror | The 189 frames in `public/scenes/flight/` (every other one on phones) play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
 | Big screen | A chosen project comes up out of the dark | It switches at once |
 | Hall | The buttons and arrow keys glide one case at a time; a case leans closer on hover or focus | It jumps; nothing leans |
 
