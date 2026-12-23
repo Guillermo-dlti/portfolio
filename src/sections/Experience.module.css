@@ -2,6 +2,19 @@
   position: relative;
 }
 
+.view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The tunnel is there from the end of the section before, and stays until the next one covers it */
+@media (prefers-reduced-motion: no-preference) {
+  .view {
+    inset-block: calc(-1 * var(--view));
+  }
+}
+
 /* The tunnel stays behind the cases while they scroll past. With reduced motion it is the near view, still. */
 .tunnel {
   position: sticky;
@@ -44,8 +57,6 @@
 
 .walk {
   position: relative;
-  margin-top: -100vh;
-  margin-top: -100svh;
   padding-bottom: 40vh;
 }
 

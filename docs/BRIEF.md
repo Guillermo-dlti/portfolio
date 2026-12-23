@@ -69,6 +69,7 @@ Every scene follows the scroll or a click, as in the prototype. With `prefers-re
 
 | Scene | With motion | With reduced motion |
 | --- | --- | --- |
+| Between scenes | From the home to the big screen, each view stays in place and the next one comes in over it while the text scrolls (`src/lib/dissolve.ts`). The big screen goes dark on the way to the skills. On phones the big screen is a plain block, so it scrolls in | Each section ends where the next begins |
 | Tunnel | `tunnel1` grows and fades into `tunnel2`, which keeps growing | `tunnel1`, still |
 | Smart Mirror | The 189 frames in `public/scenes/flight/` (every other one on phones) play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
 | Big screen | Moves to the next project every 6 seconds while it is in view, until the visitor picks one, swipes or stops it; it waits while pointed at. The line over each name fills up as its time runs. The picture breaks up into the lights of an LED wall, and its modules switch to the next project one after another | It stays on the chosen project and switches at once |

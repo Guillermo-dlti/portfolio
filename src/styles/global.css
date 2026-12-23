@@ -5,8 +5,17 @@
   --soft: #b9c4c6;
   --brass: #e0b377;
   --deep: #05080c;
+  /* The dark that indoor sections share, so one runs into the next */
+  --dark: #020409;
+  --view: 100vh;
   --serif: 'Besley Variable', Rockwell, Georgia, serif;
   --sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --view: 100svh;
+  }
 }
 
 *,
