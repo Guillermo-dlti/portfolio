@@ -119,7 +119,7 @@ export interface GitHubSnapshot {
 /** A point as fractions of an image, measured from its bottom left corner. */
 export type Point = readonly [x: number, y: number]
 
-/** Frames of a scene that plays with the scroll, rendered by blender/seq.py */
+/** Frames of a scene that plays with the scroll, rendered by blender/seq.py and blender/walk.py */
 export interface Flight {
   /** Every frame, in order */
   frames: string[]
@@ -134,8 +134,8 @@ export type SceneImage = Required<Image>
 export interface Scenes {
   home: SceneImage
   tunnel: SceneImage
-  /** The same tunnel closer to the field, revealed as the walk goes on */
-  tunnelFar: SceneImage
+  /** The walk through that tunnel and out to the field, where the flight starts */
+  walk: Flight
   mirror: SceneImage
   /** The flight to the Smart Mirror and its assembly. It ends on `mirror`. */
   flight: Flight

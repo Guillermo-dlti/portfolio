@@ -25,27 +25,25 @@
   background: var(--deep);
 }
 
-.tunnel img {
+.tunnel img,
+.tunnel canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.tunnel img {
   object-fit: cover;
-  /* The vanishing point of the render, so the walk heads straight down the tunnel */
-  transform-origin: 50% 50.5%;
 }
 
-/* The far view waits behind the near one until the walk reveals it */
-.far,
-.near {
-  z-index: 0;
+/* The canvas takes over from the still once a frame is ready */
+.tunnel canvas {
+  visibility: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .far,
-  .near {
-    will-change: transform, opacity;
-  }
+.tunnel canvas.ready {
+  visibility: visible;
 }
 
 .tunnel::after {
@@ -53,6 +51,7 @@
   position: absolute;
   inset: 0;
   background: rgb(6 11 18 / 0.34);
+  opacity: var(--shade, 1);
 }
 
 .walk {
