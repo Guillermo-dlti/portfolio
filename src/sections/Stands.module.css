@@ -132,7 +132,7 @@
     position: static;
     padding-top: 80px;
     padding-bottom: 16px;
-    background: #04070c;
+    background: var(--dark);
   }
 
   .repos {
