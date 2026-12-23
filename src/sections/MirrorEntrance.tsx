@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { findProject } from '../content/projects'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
+import { dissolve } from '../lib/dissolve'
 import { createFlight } from '../lib/flight'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/gsap'
 import styles from './MirrorEntrance.module.css'
@@ -24,6 +25,8 @@ export function MirrorEntrance() {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const text = useRef<HTMLDivElement>(null)
+  const view = useRef<HTMLDivElement>(null)
+  const shade = useRef<HTMLDivElement>(null)
   const trigger = useRef<ScrollTrigger | null>(null)
 
   useGSAP(
@@ -38,10 +41,11 @@ export function MirrorEntrance() {
           if (flight.hasFrame()) cv.classList.add(styles.ready)
         })
         const state = { p: 0 }
+        dissolve(view.current!, el)
 
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.9 },
+          scrollTrigger: { trigger: el, start: 'top 25%', end: 'bottom bottom', scrub: 0.9 },
           onUpdate: () => {
             // Links that cannot be seen yet do not take clicks
             words.style.pointerEvents = Number(gsap.getProperty(words, 'opacity')) < 0.5 ? 'none' : ''
@@ -49,7 +53,7 @@ export function MirrorEntrance() {
         })
         tl.to(state, { p: 1, duration: FLIGHT, onUpdate: () => flight.paint(state.p) }, 0)
           .fromTo(
-            words,
+            [words, shade.current],
             { opacity: 0 },
             { opacity: 1, duration: (TEXT_IN[1] - TEXT_IN[0]) * FLIGHT },
             TEXT_IN[0] * FLIGHT,
@@ -98,21 +102,26 @@ export function MirrorEntrance() {
 
   return (
     <section ref={section} id="entrance" className={styles.entrance}>
-      <div className={styles.pin}>
-        {/* While the frames load, the first one stands in. With reduced motion, the finished mirror. */}
-        <picture>
-          <source media={MOTION} srcSet={scenes.flight.frames[0]} />
-          <img
-            className={styles.still}
-            src={scenes.mirror.src}
-            alt=""
-            width={scenes.mirror.width}
-            height={scenes.mirror.height}
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-        <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
+      <div ref={view} className={styles.view}>
+        <div className={styles.pin}>
+          {/* While the frames load, the first one stands in. With reduced motion, the finished mirror. */}
+          <picture>
+            <source media={MOTION} srcSet={scenes.flight.frames[0]} />
+            <img
+              className={styles.still}
+              src={scenes.mirror.src}
+              alt=""
+              width={scenes.mirror.width}
+              height={scenes.mirror.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
+          <div ref={shade} className={styles.shade} />
+        </div>
+      </div>
+      <div className={styles.words}>
         <div ref={text} className={`${styles.text} pad`} onFocus={onFocus}>
           <div>
             <h2>{project.name}</h2>

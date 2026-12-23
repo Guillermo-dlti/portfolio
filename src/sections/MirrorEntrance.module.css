@@ -3,7 +3,6 @@
   position: relative;
   height: 100vh;
   height: 100svh;
-  background: var(--night);
 }
 
 /* With motion: a long stretch of scroll while the view stays in place */
@@ -14,12 +13,36 @@
   }
 }
 
-.pin {
+.view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The stadium shows at the end of the tunnel, and the mirror stays until the big screen covers it. On
+   phones the big screen has no scene of its own, so the mirror leaves with its text. */
+@media (prefers-reduced-motion: no-preference) {
+  .view {
+    inset-block: calc(-1 * var(--view));
+  }
+}
+
+@media (max-width: 820px) {
+  .view {
+    bottom: 0;
+  }
+}
+
+.pin,
+.words {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
+  height: var(--view);
+}
+
+.pin {
   overflow: hidden;
+  background: var(--night);
 }
 
 .still,
@@ -48,6 +71,12 @@
   inset: 0;
   display: flex;
   align-items: center;
+}
+
+/* Under the text, and in place when it scrolls away */
+.shade {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(90deg, rgb(6 11 18 / 0.88), rgb(6 11 18 / 0.5) 30%, transparent 50%);
 }
 
@@ -64,7 +93,10 @@
   .text {
     align-items: flex-end;
     padding-bottom: 32px;
-    background: linear-gradient(transparent 36%, rgb(6 11 18 / 0.95) 56%);
+  }
+
+  .shade {
+    background: linear-gradient(transparent 36%, rgb(6 11 18 / 0.95) 56%, var(--night));
   }
 
   .text > div {
