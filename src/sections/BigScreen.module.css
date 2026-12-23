@@ -23,12 +23,20 @@
   height: 100%;
 }
 
+/* The place of the screen in the image, with its controls */
+.frame {
+  position: absolute;
+}
+
 .tv {
   position: absolute;
+  inset: 0;
   display: block;
   overflow: hidden;
   background: var(--deep);
   text-decoration: none;
+  touch-action: pan-y;
+  user-select: none;
 }
 
 .tv img {
@@ -36,6 +44,68 @@
   height: 100%;
   object-fit: cover;
   object-position: 0 0;
+}
+
+/* One pixel per panel of the screen, seen only while the project changes */
+.panels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  padding: 0 0 4px;
+  border: 1.5px solid #8896a0;
+  border-radius: 3px;
+  background: rgb(6 11 18 / 0.72);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.arrow:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--night);
+}
+
+.previous {
+  right: calc(100% + 34px);
+}
+
+.next {
+  left: calc(100% + 34px);
+}
+
+.toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: rgb(6 11 18 / 0.6);
+}
+
+.toggle svg {
+  width: 20px;
+  fill: var(--ink);
+}
+
+.toggle:hover {
+  background: rgb(6 11 18 / 0.9);
 }
 
 .cap {
@@ -46,26 +116,39 @@
   font: 700 clamp(17px, 1.7vw, 27px) / 1.2 var(--serif);
 }
 
-/* A project without an image fills the screen with its name */
+/* A project without an image is announced in words, on the lit dots of the screen */
 .card {
-  display: grid;
-  align-content: center;
-  gap: 0.6em;
+  container-type: size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 6% 8%;
-  background: #0d1722;
+  padding: 0 7%;
+  background:
+    radial-gradient(circle, rgb(120 160 190 / 0.13) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    #0b1520;
 }
 
 .card b {
-  font: 800 clamp(26px, 3.6vw, 60px) / 1 var(--serif);
-  letter-spacing: -0.02em;
+  font: 800 clamp(30px, 11cqw, 104px) / 0.94 var(--serif);
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.card span {
-  color: var(--soft);
-  font-size: clamp(14px, 1.2vw, 19px);
+.result {
+  margin-top: 5cqh;
+  max-width: 34ch;
+  font-size: clamp(14px, 3cqw, 27px);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.tech {
+  margin-top: 5cqh;
+  color: var(--brass);
+  font-size: clamp(13px, 2.1cqw, 19px);
 }
 
 .panel {
@@ -105,6 +188,7 @@
   background: none;
   border: 0;
   border-top: 3px solid #4a5b6b;
+  position: relative;
   text-align: left;
   font-weight: 500;
   font-size: 15px;
@@ -113,6 +197,7 @@
 }
 
 .pick button:hover {
+  border-color: #a9b7c0;
   color: #fff;
 }
 
@@ -120,6 +205,43 @@
   border-color: var(--brass);
   color: #fff;
   font-weight: 700;
+}
+
+/* While the screen changes on its own, the line of the project fills as its time runs */
+.pick[data-rotating] [aria-pressed='true'] {
+  border-color: #4a5b6b;
+}
+
+.time {
+  position: absolute;
+  inset: -3px 0 auto;
+  height: 3px;
+  background: var(--brass);
+  transform-origin: 0 0;
+  animation: time 6s linear forwards;
+}
+
+.pick[data-waiting] .time {
+  animation-play-state: paused;
+}
+
+@keyframes time {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* In narrow windows the screen nearly fills the width, so the arrows go over it */
+@media (max-aspect-ratio: 13 / 10) {
+  .previous {
+    right: auto;
+    left: 0;
+  }
+
+  .next {
+    right: 0;
+    left: auto;
+  }
 }
 
 @media (max-width: 820px) {
@@ -140,12 +262,17 @@
     display: none;
   }
 
-  .tv {
+  .frame {
     position: relative;
     inset: auto !important;
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 16 / 9;
+  }
+
+  /* A swipe and the names below do their job */
+  .arrow {
+    display: none;
   }
 
   .panel {
