@@ -93,13 +93,15 @@ def pano(n):
     cd.longitude_min,cd.longitude_max=math.radians(-28),math.radians(118);cd.latitude_min,cd.latitude_max=math.radians(-20),math.radians(20)
     SC.render.resolution_x=int(3650*Q);SC.render.resolution_y=int(1000*Q);co.location=(CX,CY,CZ);co.rotation_euler=(math.pi/2,0,0);SC.render.filepath=os.path.abspath(f'blender/out/room_{n}.png');t=time.time();bpy.ops.render.render(write_still=True);print(n,round(time.time()-t),flush=True)
 c.samples=int(os.environ.get('SPP',48))
-torch.hide_render=True;lockers(True)
+SC.render.image_settings.color_depth='16';torch.hide_render=True;lockers(True)
 if 'lit' in DO:still('lit',0)
 if 'board' in DO:still('board',math.pi/2)
 if 'pano' in DO:pano('pano')
 for o in lamps:o.hide_render=True
 lockers(False)
+SC.view_settings.exposure=2.2   # stored light, darkened by the page
 if 'dim' in DO:still('dim',0)
+SC.view_settings.exposure=0
 torch.hide_render=False
 if 'flash' in DO:still('flash',0)
 print('ALLDONE')

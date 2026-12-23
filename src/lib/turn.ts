@@ -10,8 +10,8 @@ const TILT = [-0.035, 0.012]
 
 const VERTEX = `attribute vec2 a; varying vec2 v; void main() { v = a; gl_Position = vec4(a, 0, 1); }`
 
-// The panorama covers -28 to 118 degrees across and -20 to 20 up. The corner between the two walls is
-// lifted a little, and the board dimmed, to match how the still of the board is shown.
+// The panorama covers -28 to 118 degrees across and -20 to 20 up. The board is dimmed to match
+// how its still is shown.
 const FRAGMENT = `precision highp float;
 varying vec2 v; uniform sampler2D t; uniform vec2 half_; uniform float yaw, tilt, shift;
 void main() {
@@ -19,7 +19,6 @@ void main() {
   d = vec3(d.x, d.y * cos(tilt) + d.z * sin(tilt), d.z * cos(tilt) - d.y * sin(tilt));
   float lon = atan(d.x, d.z) + yaw, lat = atan(d.y, length(d.xz));
   vec3 c = texture2D(t, vec2((lon + .488692) / 2.548181, .5 - lat / .698132)).rgb;
-  c *= 1. + 1.4 * exp(-pow((lon - .8) / .24, 2.));
   c *= mix(1., .74, smoothstep(.9, 1.15, lon));
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
   gl_FragColor = vec4(c + grain / 160., 1.);

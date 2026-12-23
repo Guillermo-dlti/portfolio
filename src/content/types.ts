@@ -221,8 +221,9 @@ export interface Site {
     /** What to do in the lockers, with a mouse and by touch */
     find: string
     findTouch: string
-    /** What to do at the board */
+    /** What to do at the board, with a mouse and by touch */
     pick: string
+    pickTouch: string
     showAll: string
     back: string
     /** {found} and {total} are filled in */
