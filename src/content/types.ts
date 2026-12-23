@@ -177,6 +177,10 @@ export interface Site {
     pickerLabel: string
     /** Prefix for the big screen's accessible name: "Open Smart Mirror" */
     openPrefix: string
+    previous: string
+    next: string
+    pause: string
+    play: string
   }
   projectPage: {
     /** Name of the bar with back and next */

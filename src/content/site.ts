@@ -34,6 +34,10 @@ export const site: Site = {
     screenLabel: 'All projects',
     pickerLabel: 'Choose a project',
     openPrefix: 'Open',
+    previous: 'Previous project',
+    next: 'Next project',
+    pause: 'Stop changing projects',
+    play: 'Change projects automatically',
   },
   projectPage: {
     navLabel: 'Project pages',
