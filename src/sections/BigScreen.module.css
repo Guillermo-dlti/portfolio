@@ -31,6 +31,7 @@
 .tv {
   position: absolute;
   inset: 0;
+  isolation: isolate;
   display: block;
   overflow: hidden;
   background: var(--deep);
@@ -46,14 +47,57 @@
   object-position: 0 0;
 }
 
-/* One pixel per panel of the screen, seen only while the project changes */
-.panels {
+/* Every project has its place on the screen, and only the ones in use are drawn. src/lib/panels.ts moves
+   them. The window is wider than the screen by half a band on each side, so the band starts and ends out
+   of sight. */
+.slot {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
+  visibility: hidden;
+}
+
+.slot[data-on] {
+  visibility: visible;
+}
+
+.window,
+.band {
+  --half: 12.5%;
+  position: absolute;
+  inset: 0 calc(-1 * var(--half));
+}
+
+.window {
+  overflow: hidden;
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+}
+
+.picture,
+.card {
+  position: absolute;
+  inset: 0 10%;
+}
+
+.band {
   pointer-events: none;
+}
+
+/* One pixel of the image per panel, on the edge that leads */
+.band::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -10%;
+  width: 20%;
+  background: var(--band) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+[data-from='left'] .band::before {
+  inset: 0 -10% 0 auto;
 }
 
 .arrow {
@@ -119,12 +163,9 @@
 /* A project without an image is announced in words, on the lit dots of the screen */
 .card {
   container-type: size;
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 100%;
-  height: 100%;
   padding: 0 7%;
   background:
     radial-gradient(circle, rgb(120 160 190 / 0.13) 1px, transparent 1.4px) 0 0 / 7px 7px,

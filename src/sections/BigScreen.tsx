@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent } from 'react'
-import { flushSync } from 'react-dom'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { findProject, projects } from '../content/projects'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
-import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { shown } from '../lib/material'
-import { changePanels, COLUMNS, ROWS } from '../lib/panels'
+import { drawBand, Panels } from '../lib/panels'
 import type { Image, Project } from '../content/types'
 import styles from './BigScreen.module.css'
 
@@ -23,6 +22,25 @@ function stillOf(project: Project): Image | undefined {
   return main && (main.kind === 'video' ? { src: main.poster, alt: main.alt } : main)
 }
 
+/** A project as the screen shows it: its image and name, or its words on the lit dots */
+function Face({ project, load }: { project: Project; load: boolean }) {
+  const still = stillOf(project)
+  if (!still)
+    return (
+      <span className={styles.card}>
+        <b>{project.name}</b>
+        <span className={styles.result}>{project.result}</span>
+        <span className={styles.tech}>{project.tech.join(', ')}</span>
+      </span>
+    )
+  return (
+    <span className={styles.picture}>
+      {load && <img src={still.src} alt={still.alt} width={still.width} height={still.height} draggable={false} />}
+      <span className={styles.cap}>{project.name}</span>
+    </span>
+  )
+}
+
 /**
  * The stadium's big screen and the picker for every project. ?project=<id> chooses the first one shown.
  * Left alone, the screen goes through the projects on its own. It stops for good once one is chosen.
@@ -35,73 +53,70 @@ export function BigScreen() {
   const [calm] = useState(prefersReducedMotion)
 
   // Follow ?project= when it changes (coming back from a project page), and keep local picks otherwise.
-  const [state, setState] = useState({ asked, id: asked })
-  if (state.asked !== asked) setState({ asked, id: asked })
+  const [state, setState] = useState<{ asked: string; id: string; dir: 1 | -1 }>({ asked, id: asked, dir: 1 })
+  if (state.asked !== asked) setState({ asked, id: asked, dir: 1 })
   const project = findProject(state.id) ?? projects[0]
-
-  // What the screen shows, a moment behind the choice while its panels change
-  const [airing, setAiring] = useState(project.id)
-  const onAir = calm ? project : (findProject(airing) ?? projects[0])
-  const still = stillOf(onAir)
 
   // Someone who asked for a project is not taken away from it
   const [rotating, setRotating] = useState(!wanted && !calm)
   const [visible, setVisible] = useState(false)
+  // The other images load once the screen has been seen, or used
+  const [seen, setSeen] = useState(false)
+  const [band] = useState(drawBand)
   const [pointed, setPointed] = useState(false)
   const [focused, setFocused] = useState(false)
 
-  const show = (id: string) => setState({ asked, id })
+  const show = (id: string, dir: 1 | -1 = 1) => setState({ asked, id, dir })
   const beside = (dir: number) => {
     const i = projects.indexOf(project)
     return projects[(i + dir + projects.length) % projects.length].id
   }
-  const pick = (id: string) => {
+  const order = (id: string) => projects.findIndex((p) => p.id === id)
+  const pick = (id: string, dir: 1 | -1 = order(id) < order(project.id) ? -1 : 1) => {
     setRotating(false)
-    show(id)
+    setSeen(true)
+    show(id, dir)
   }
 
   const section = useRef<HTMLElement>(null)
-  const panels = useRef<HTMLCanvasElement>(null)
   const tv = useRef<HTMLAnchorElement>(null)
   const picker = useRef<HTMLDivElement>(null)
   const last = useRef<string | null>(null)
   const words = useRef<HTMLParagraphElement>(null)
-  const changed = useRef(project.id)
-  const pending = useRef<AbortController | null>(null)
+  const panels = useRef<Panels | null>(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.55 })
+    const observer = new IntersectionObserver(([entry]) => {
+        setVisible(entry.isIntersecting)
+        if (entry.isIntersecting) setSeen(true)
+      }, { threshold: 0.55 })
     observer.observe(section.current!)
     return () => observer.disconnect()
   }, [])
 
-  // The next image is ready by the time its turn comes
-  const upcoming = beside(1)
-  useEffect(() => {
-    if (!visible || !rotating) return
-    const image = stillOf(findProject(upcoming)!)
-    if (image) new Image().src = image.src
-  }, [visible, rotating, upcoming])
-
-  // The panels go dark, the project is swapped behind them, and they light up again.
-  useEffect(() => {
-    if (changed.current === project.id) return
-    changed.current = project.id
-    if (calm) return
-    // Not stopped by this effect's own cleanup: the swap renders again, and the reveal comes after it
-    pending.current?.abort()
-    const control = new AbortController()
-    pending.current = control
-    changePanels(
-      panels.current!,
-      async () => {
-        flushSync(() => setAiring(project.id))
-        await tv.current?.querySelector('img')?.decode().catch(() => {})
-      },
-      control.signal,
-    )
-  }, [project.id, calm])
-  useEffect(() => () => pending.current?.abort(), [])
+  // The first project is there from the start. The next ones come in once their image is ready to be
+  // drawn, and the one before stays on the screen until then.
+  useLayoutEffect(() => {
+    const slot = tv.current!.querySelector<HTMLElement>(`[data-project="${project.id}"]`)!
+    if (!panels.current) {
+      panels.current = new Panels()
+      panels.current.show(slot, 0)
+      return
+    }
+    let current = true
+    const ready = slot.querySelector('img')?.decode().catch(() => {})
+    Promise.resolve(ready).then(() => current && panels.current?.show(slot, calm ? 0 : state.dir))
+    return () => {
+      current = false
+    }
+  }, [project.id, state.dir, calm])
+  useEffect(
+    () => () => {
+      panels.current?.clear()
+      panels.current = null
+    },
+    [],
+  )
 
   useGSAP(
     () => {
@@ -118,11 +133,7 @@ export function BigScreen() {
       }
       // The words below come in with the new project
       if (!first && !calm)
-        gsap.fromTo(
-          words.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.5, delay: 0.25, ease: 'power1.out', overwrite: true },
-        )
+        words.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 200, fill: 'backwards' })
     },
     { dependencies: [project.id] },
   )
@@ -140,7 +151,7 @@ export function BigScreen() {
     from.current = null
     if (Math.abs(moved) < SWIPE) return
     swiped.current = true
-    pick(beside(moved < 0 ? 1 : -1))
+    pick(beside(moved < 0 ? 1 : -1), moved < 0 ? 1 : -1)
   }
   const onClick = (e: MouseEvent) => {
     if (swiped.current) e.preventDefault()
@@ -169,7 +180,7 @@ export function BigScreen() {
         />
         <div
           className={styles.frame}
-          style={screenBox}
+          style={{ ...screenBox, '--band': band } as CSSProperties}
           onPointerEnter={(e) => setPointed(e.pointerType === 'mouse')}
           onPointerLeave={() => setPointed(false)}
         >
@@ -184,32 +195,22 @@ export function BigScreen() {
             onPointerCancel={() => (from.current = null)}
             onClick={onClick}
           >
-            {still ? (
-              <>
-                <img
-                  key={onAir.id}
-                  src={still.src}
-                  alt={still.alt}
-                  width={still.width}
-                  height={still.height}
-                  draggable={false}
-                />
-                <span className={styles.cap}>{onAir.name}</span>
-              </>
-            ) : (
-              <span key={onAir.id} className={styles.card}>
-                <b>{onAir.name}</b>
-                <span className={styles.result}>{onAir.result}</span>
-                <span className={styles.tech}>{onAir.tech.join(', ')}</span>
+            {projects.map((p) => (
+              <span key={p.id} className={styles.slot} data-project={p.id}>
+                <span className={styles.window} data-part="window">
+                  <span className={styles.content} data-part="content">
+                    <Face project={p} load={seen || p.id === project.id} />
+                  </span>
+                </span>
+                <span className={styles.band} data-part="band" />
               </span>
-            )}
+            ))}
           </Link>
-          <canvas ref={panels} className={styles.panels} width={COLUMNS} height={ROWS} aria-hidden="true" />
           <button
             type="button"
             className={`${styles.arrow} ${styles.previous}`}
             aria-label={t.previous}
-            onClick={() => pick(beside(-1))}
+            onClick={() => pick(beside(-1), -1)}
           >
             ‹
           </button>
@@ -217,7 +218,7 @@ export function BigScreen() {
             type="button"
             className={`${styles.arrow} ${styles.next}`}
             aria-label={t.next}
-            onClick={() => pick(beside(1))}
+            onClick={() => pick(beside(1), 1)}
           >
             ›
           </button>
