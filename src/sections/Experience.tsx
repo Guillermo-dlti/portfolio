@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { experience } from '../content/experience'
 import { scenes } from '../content/scenes'
+import { dissolve } from '../lib/dissolve'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import styles from './Experience.module.css'
 
@@ -8,6 +9,7 @@ import styles from './Experience.module.css'
 export function Experience() {
   const { role, summary, stat, cases, also } = experience
   const section = useRef<HTMLElement>(null)
+  const view = useRef<HTMLDivElement>(null)
 
   // The walk, tied to scroll as in the prototype: the near tunnel grows and fades,
   // then the far one, closer to the field, keeps growing until the section ends.
@@ -16,8 +18,9 @@ export function Experience() {
       gsap.matchMedia().add(MOTION, () => {
         const walk = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: section.current, start: 'top top', end: 'bottom bottom', scrub: true },
+          scrollTrigger: { trigger: section.current, start: 'top bottom', end: 'bottom top', scrub: true },
         })
+        dissolve(view.current!, section.current!)
         walk
           .to(`.${styles.near}`, { scale: 1.75, duration: 0.55 }, 0)
           .to(`.${styles.near}`, { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, 0.4)
@@ -29,22 +32,24 @@ export function Experience() {
 
   return (
     <section ref={section} id="experience" className={styles.experience}>
-      <div className={styles.tunnel} aria-hidden="true">
-        <img
-          className={styles.far}
-          src={scenes.tunnelFar.src}
-          alt=""
-          width={scenes.tunnelFar.width}
-          height={scenes.tunnelFar.height}
-          decoding="async"
-        />
-        <img
-          className={styles.near}
-          src={scenes.tunnel.src}
-          alt=""
-          width={scenes.tunnel.width}
-          height={scenes.tunnel.height}
-        />
+      <div ref={view} className={styles.view}>
+        <div className={styles.tunnel} aria-hidden="true">
+          <img
+            className={styles.far}
+            src={scenes.tunnelFar.src}
+            alt=""
+            width={scenes.tunnelFar.width}
+            height={scenes.tunnelFar.height}
+            decoding="async"
+          />
+          <img
+            className={styles.near}
+            src={scenes.tunnel.src}
+            alt=""
+            width={scenes.tunnel.width}
+            height={scenes.tunnel.height}
+          />
+        </div>
       </div>
       <div className={`${styles.walk} pad`}>
         <div className={styles.lead}>
