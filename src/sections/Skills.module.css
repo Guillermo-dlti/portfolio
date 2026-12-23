@@ -1,0 +1,390 @@
+.skills {
+  position: relative;
+  background: #020409;
+  padding-top: clamp(84px, 10vh, 120px);
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.top p {
+  margin: 14px 0 0;
+}
+
+.byTouch {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.count {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The scenes are 16:9. --scene is their width; on phones they are taller than the screen is wide.
+ * They leave room for the header and for the answer below, so both are seen with the board.
+ */
+.stage {
+  --scene: 100cqw;
+  position: relative;
+  width: min(100%, 1720px, (100vh - 150px) * 16 / 9);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  overflow: hidden;
+  touch-action: pan-y;
+  /* The room fades into the page at the sides */
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.lockers,
+.board {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: var(--scene);
+  margin-left: calc(var(--scene) / -2);
+}
+
+.lockers > img,
+.light > img,
+.board > img,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.lit {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.lit[data-on] {
+  opacity: 1;
+}
+
+.light {
+  --x: 50%;
+  --y: 50%;
+  --beam: calc(var(--scene) * 0.135);
+  position: absolute;
+  inset: 0;
+  mask: radial-gradient(circle var(--beam) at var(--x) var(--y), #000 30%, rgb(0 0 0 / 0.55) 62%, transparent);
+  transition: opacity 0.4s;
+}
+
+.light > img {
+  filter: brightness(1.45);
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  /* The distance from the visitor to the lockers, so the names can turn with them */
+  perspective: calc(var(--scene) * 40 / 36);
+}
+
+.names {
+  position: absolute;
+  inset: 0;
+}
+
+.plate {
+  position: absolute;
+  width: calc(var(--scene) * 0.09);
+  margin-left: calc(var(--scene) * -0.045);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: max(13px, calc(var(--scene) * 0.0118));
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 0.65);
+}
+
+.plate svg {
+  display: block;
+  width: 58%;
+  margin: 0 auto 0.5em;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.65));
+}
+
+.skills svg {
+  overflow: visible;
+}
+
+.skills svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.names .plate {
+  opacity: 0;
+  cursor: default;
+  transition: opacity 0.5s;
+}
+
+.names .plate[data-found] {
+  opacity: 1;
+}
+
+.names .plate[data-found] svg {
+  animation: found 0.7s;
+}
+
+@keyframes found {
+  35% {
+    filter: drop-shadow(0 0 16px #ffdf9e);
+    scale: 1.13;
+  }
+}
+
+.stage canvas {
+  visibility: hidden;
+}
+
+.board {
+  visibility: hidden;
+}
+
+.board > img {
+  filter: brightness(0.74);
+}
+
+.stage[data-mode='board'] .board {
+  visibility: visible;
+}
+
+.stage[data-mode='board'] .lockers {
+  visibility: hidden;
+}
+
+.stage[data-mode='turning'] .light {
+  opacity: 0;
+}
+
+/* While turning only the panorama and the names are drawn */
+.stage[data-turning] canvas {
+  visibility: visible;
+}
+
+.stage[data-turning] .lockers > img,
+.stage[data-turning] .light {
+  visibility: hidden;
+}
+
+.stage[data-turning] .lockers {
+  z-index: 1;
+}
+
+.groups {
+  position: absolute;
+  inset: 16.5% 10.4% 17.5%;
+  display: grid;
+  grid-template-columns: 1.05fr 1.12fr 1.05fr 1.1fr 1.15fr;
+  column-gap: 1.4cqw;
+  filter: url('#chalk');
+}
+
+.groups h3 {
+  margin-bottom: 0.5cqw;
+  color: #e9bf86;
+  font-size: max(16px, 1.62cqw);
+}
+
+.groups button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75cqw;
+  min-height: 3.75cqw;
+  padding: 0 0.7cqw 0 0.3cqw;
+  border: 0;
+  background: none;
+  color: #f3f2ea;
+  font-weight: 600;
+  font-size: max(14px, 1.24cqw);
+  line-height: 1.15;
+  text-align: left;
+}
+
+.groups button:hover {
+  color: #fff;
+}
+
+.groups button[aria-pressed='true'] {
+  color: #e9bf86;
+}
+
+.logo {
+  flex: none;
+  width: 2.15cqw;
+  height: 2.15cqw;
+}
+
+.skills .logo path {
+  stroke-width: 1.15;
+}
+
+.ring {
+  position: absolute;
+  inset: -2px -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+}
+
+.skills .ring path {
+  stroke-width: 2.2;
+  stroke-dasharray: 1 0;
+  animation: ring 0.48s ease-out;
+}
+
+@keyframes ring {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
+
+.where {
+  display: grid;
+  place-items: center;
+  min-height: 86px;
+  padding: 14px max(5vw, 20px);
+  color: var(--soft);
+  font-size: 20px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.where b {
+  color: #e9bf86;
+}
+
+/* The answer stays in view while the board is */
+.where[data-open] {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  background: #020409;
+}
+
+/* Phones show one locker at a time, and the board grows to fit two columns */
+@media (max-width: 760px) {
+  .withMouse {
+    display: none;
+  }
+
+  .byTouch {
+    display: block;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .stage {
+    --scene: 177.78cqh;
+    aspect-ratio: auto;
+    height: 640px;
+    width: 100%;
+    mask: none;
+    transition: height 0.45s;
+  }
+
+  .stage[data-mode='board'] {
+    height: 1260px;
+  }
+
+  .lockers {
+    translate: calc(var(--scene) * var(--shift)) 0;
+    transition: translate 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+  }
+
+  .light {
+    --beam: calc(var(--scene) * 0.12);
+  }
+
+  .plate {
+    width: calc(var(--scene) * 0.1);
+    margin-left: calc(var(--scene) * -0.05);
+    font-size: 15px;
+  }
+
+  .board > img {
+    filter: brightness(0.55);
+  }
+
+  .groups {
+    inset: 14.5% calc(50% - 50cqw + 20px) auto;
+    display: block;
+    /* The filter is too much work for a phone at this size */
+    filter: none;
+  }
+
+  .groups section {
+    margin-bottom: 12px;
+  }
+
+  .groups h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .groups ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .groups button {
+    gap: 10px;
+    min-height: 38px;
+    font-size: 15px;
+  }
+
+  .logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .where {
+    min-height: 40px;
+    padding-block: 12px;
+    font-size: 17px;
+  }
+
+  .where[data-open] {
+    min-height: 70px;
+    background: var(--night);
+    border-top: 1px solid #2b3947;
+  }
+}

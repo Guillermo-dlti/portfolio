@@ -1,3 +1,5 @@
+import type { SkillIcon } from './skillIcons'
+
 /** Shapes for everything in src/content. Components read these and hold no copy of their own. */
 
 export interface Image {
@@ -209,11 +211,24 @@ export interface Site {
     heading: string
     text: string
     photo: Image
-    skills: { label: string; items: string }[]
     email: string
     /** Label of the button that opens the resume PDF */
     resume: string
     links: Link[]
+  }
+  skills: {
+    heading: string
+    /** What to do in the lockers, with a mouse and by touch */
+    find: string
+    findTouch: string
+    /** What to do at the board */
+    pick: string
+    showAll: string
+    back: string
+    /** {found} and {total} are filled in */
+    count: string
+    usedIn: string
+    and: string
   }
   notFound: { title: string; wide: Words; good: Words; again: string; back: Link }
 }
@@ -234,4 +249,19 @@ export interface Kick {
   src: string
   wide: readonly KickPoint[]
   good: readonly KickPoint[]
+}
+
+/** A skill on the board */
+export interface Skill {
+  name: string
+  icon: SkillIcon
+  /** Where it was used: project ids, or `experience` for the internship */
+  used?: string[]
+  /** For the ones with no single project behind them */
+  note?: string
+}
+
+export interface SkillGroup {
+  name: string
+  skills: Skill[]
 }

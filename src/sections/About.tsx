@@ -6,7 +6,7 @@ import styles from './About.module.css'
 const resume = materialFile('resume', 'pdf')
 
 export function About() {
-  const { heading, text, photo, skills, email, links } = site.about
+  const { heading, text, photo, email, links } = site.about
 
   return (
     <section id="about" className={`${styles.about} pad`}>
@@ -15,14 +15,6 @@ export function About() {
         <div>
           <h2>{heading}</h2>
           <p>{text}</p>
-          <dl className={styles.skills}>
-            {skills.map((s) => (
-              <div key={s.label}>
-                <dt>{s.label}</dt>
-                <dd>{s.items}</dd>
-              </div>
-            ))}
-          </dl>
           <a className={styles.mail} href={`mailto:${email}`}>
             {email}
           </a>
