@@ -1,47 +1,127 @@
 .viewer {
-  width: min(980px, 94vw);
+  width: 100vw;
   max-width: none;
-  max-height: 92vh;
-  overflow: auto;
-  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 24px 20px;
   border: 0;
+  overflow: hidden auto;
   color: var(--ink);
-  background: #0b1017;
+  background: none;
+  touch-action: pan-y;
 }
 
-.viewer::backdrop {
-  background: rgb(3 6 10 / 0.86);
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
-.layout img {
-  width: 100%;
+.viewer::backdrop {
+  background: rgb(3 6 10 / 0.975);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin-block: auto;
+  text-align: center;
+}
+
+.piece {
+  position: relative;
+  z-index: 1;
+}
+
+.piece img {
+  width: auto;
+  max-width: min(900px, 100%);
   height: auto;
-  max-height: 86vh;
-  object-fit: contain;
-  background: var(--deep);
+  max-height: 62vh;
+  max-height: 62dvh;
+  margin-inline: auto;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.6);
 }
 
-/* Without an image the viewer holds only the text, at a reading width */
-.viewer:has(.textOnly) {
-  width: min(560px, 94vw);
-}
-
-.text {
+/* The card of an award without an image, as in its case */
+.card {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  width: min(560px, 100vw - 40px);
+  min-height: min(380px, 46vh);
   padding: 32px;
+  background: #f3efe4;
+  color: #2a2620;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.6);
+}
+
+.card h3 {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.08;
+}
+
+.card p {
+  margin: 0 auto;
+  font-size: 18px;
+}
+
+.text h3 {
+  font-size: clamp(23px, 2.2vw, 30px);
 }
 
 .text p {
-  margin-top: 12px;
+  margin: 10px auto 0;
+  max-width: 46ch;
+  font-size: 19px;
+  text-wrap: balance;
 }
 
-@media (max-width: 820px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
+.text .by {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.controls button[aria-label] {
+  width: 46px;
+  padding: 0;
+  font-size: 22px;
+}
+
+.controls [aria-disabled='true'] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open]::backdrop,
+  .viewer[open] .text,
+  .viewer[open] .controls {
+    animation: appear 0.4s;
+  }
+
+  .viewer[data-closing]::backdrop,
+  .viewer[data-closing] .text,
+  .viewer[data-closing] .controls {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }

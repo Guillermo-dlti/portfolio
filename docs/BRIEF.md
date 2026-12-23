@@ -73,7 +73,7 @@ Every scene follows the scroll or a click, as in the prototype. With `prefers-re
 | Smart Mirror | The 189 frames in `public/scenes/flight/` (every other one on phones) play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
 | Big screen | Moves to the next project every 6 seconds while it is in view, until the visitor picks one, swipes or stops it; it waits while pointed at. The line over each name fills up as its time runs. Projects change in blocks, like the panels of a stadium screen | It stays on the chosen project and switches at once |
 | Skills | A flashlight finds ten skills in dark lockers; then the view turns right to the board, where all of them are written in chalk. Picking one shows where it was used; the board first circles three on its own as an example. On phones the light wanders on its own | The board, already written |
-| Hall | The buttons and arrow keys glide one case at a time; a case leans closer on hover or focus | It jumps; nothing leans |
+| Hall | The buttons and arrow keys glide one case at a time; a case leans closer on hover or focus. The first time it is seen the hall slides a little and back, to show it goes on. A chosen piece leaves its case and grows, with its description below, and goes back when closed | It jumps; nothing leans, slides or grows |
 | Not found page | A field goal sails wide right, over `public/scenes/kick/`; kicking again makes it, and so on in turns | The ball stands beside the post |
 
 The flight frames load in the background at low priority, and the first frame stands in until one is ready.
