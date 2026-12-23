@@ -1,9 +1,18 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { findProject, projects } from '../content/projects'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
-import { prefersReducedMotion, useGSAP } from '../lib/gsap'
+import { dissolve } from '../lib/dissolve'
+import { gsap, MOTION, prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { shown } from '../lib/material'
 import { Panels } from '../lib/panels'
 import type { Image, Project } from '../content/types'
@@ -36,7 +45,9 @@ function Face({ project, load }: { project: Project; load: boolean }) {
   return (
     <span className={styles.picture}>
       {load && <img src={still.src} alt={still.alt} width={still.width} height={still.height} draggable={false} />}
-      <span className={styles.cap} data-shade>{project.name}</span>
+      <span className={styles.cap} data-shade>
+        {project.name}
+      </span>
     </span>
   )
 }
@@ -80,18 +91,40 @@ export function BigScreen() {
   const section = useRef<HTMLElement>(null)
   const tv = useRef<HTMLAnchorElement>(null)
   const picker = useRef<HTMLDivElement>(null)
+  const view = useRef<HTMLDivElement>(null)
+  const veil = useRef<HTMLDivElement>(null)
   const last = useRef<string | null>(null)
   const words = useRef<HTMLParagraphElement>(null)
   const panels = useRef<Panels | null>(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
         setVisible(entry.isIntersecting)
         if (entry.isIntersecting) setSeen(true)
-      }, { threshold: 0.55 })
+      },
+      { threshold: 0.55 },
+    )
     observer.observe(section.current!)
     return () => observer.disconnect()
   }, [])
+
+  // The screen comes in over the mirror, and its lights go out on the way to the dark lockers.
+  // On phones it is a plain block of the page.
+  useGSAP(() => {
+    gsap.matchMedia().add(`${MOTION} and (min-width: 821px)`, () => {
+      dissolve(view.current!, section.current!)
+      gsap.fromTo(
+        veil.current,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          ease: 'power1.in',
+          scrollTrigger: { trigger: section.current, start: 'bottom 80%', end: 'bottom 5%', scrub: true },
+        },
+      )
+    })
+  })
 
   // The first project is there from the start. The one before stays on the screen until the next is ready.
   useLayoutEffect(() => {
@@ -161,7 +194,15 @@ export function BigScreen() {
     swiped.current = false
   }
 
-  const onFocus = (e: FocusEvent) => setFocused(e.target.matches(':focus-visible'))
+  const onFocus = (e: FocusEvent) => {
+    const byKeyboard = e.target.matches(':focus-visible')
+    setFocused(byKeyboard)
+    // Its view is in place before the section arrives, so the browser would not bring it by itself
+    const { top, height } = section.current!.getBoundingClientRect()
+    if (byKeyboard && top > height * 0.1)
+      // After the browser's own scroll to what has focus, which would undo it
+      requestAnimationFrame(() => section.current?.scrollIntoView())
+  }
   const waiting = !visible || pointed || focused
 
   return (
@@ -173,65 +214,69 @@ export function BigScreen() {
       onFocus={onFocus}
       onBlur={() => setFocused(false)}
     >
-      <div className={styles.stage}>
-        <img
-          className={styles.stadium}
-          src={scenes.screen.src}
-          alt=""
-          width={scenes.screen.width}
-          height={scenes.screen.height}
-        />
-        <div
-          className={styles.frame}
-          style={screenBox}
-          onPointerEnter={(e) => setPointed(e.pointerType === 'mouse')}
-          onPointerLeave={() => setPointed(false)}
-        >
-          <Link
-            ref={tv}
-            className={styles.tv}
-            to={`/projects/${project.id}`}
-            aria-label={`${t.openPrefix} ${project.name}`}
-            draggable={false}
-            onPointerDown={onPointerDown}
-            onPointerUp={onPointerUp}
-            onPointerCancel={() => (from.current = null)}
-            onClick={onClick}
-          >
-            {projects.map((p) => (
-              <span key={p.id} className={styles.slot} data-project={p.id}>
-                <Face project={p} load={seen || p.id === project.id} />
-              </span>
-            ))}
-          </Link>
-          <button
-            type="button"
-            className={`${styles.arrow} ${styles.previous}`}
-            aria-label={t.previous}
-            onClick={() => pick(beside(-1), -1)}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className={`${styles.arrow} ${styles.next}`}
-            aria-label={t.next}
-            onClick={() => pick(beside(1), 1)}
-          >
-            ›
-          </button>
-          {!calm && (
-            <button
-              type="button"
-              className={styles.toggle}
-              aria-label={rotating ? t.pause : t.play}
-              onClick={() => setRotating(!rotating)}
+      <div ref={view} className={styles.view}>
+        <div className={styles.pin}>
+          <div className={styles.stage}>
+            <img
+              className={styles.stadium}
+              src={scenes.screen.src}
+              alt=""
+              width={scenes.screen.width}
+              height={scenes.screen.height}
+            />
+            <div
+              className={styles.frame}
+              style={screenBox}
+              onPointerEnter={(e) => setPointed(e.pointerType === 'mouse')}
+              onPointerLeave={() => setPointed(false)}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d={rotating ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M8 5l11 7-11 7z'} />
-              </svg>
-            </button>
-          )}
+              <Link
+                ref={tv}
+                className={styles.tv}
+                to={`/projects/${project.id}`}
+                aria-label={`${t.openPrefix} ${project.name}`}
+                draggable={false}
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerCancel={() => (from.current = null)}
+                onClick={onClick}
+              >
+                {projects.map((p) => (
+                  <span key={p.id} className={styles.slot} data-project={p.id}>
+                    <Face project={p} load={seen || p.id === project.id} />
+                  </span>
+                ))}
+              </Link>
+              <button
+                type="button"
+                className={`${styles.arrow} ${styles.previous}`}
+                aria-label={t.previous}
+                onClick={() => pick(beside(-1), -1)}
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className={`${styles.arrow} ${styles.next}`}
+                aria-label={t.next}
+                onClick={() => pick(beside(1), 1)}
+              >
+                ›
+              </button>
+              {!calm && (
+                <button
+                  type="button"
+                  className={styles.toggle}
+                  aria-label={rotating ? t.pause : t.play}
+                  onClick={() => setRotating(!rotating)}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={rotating ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M8 5l11 7-11 7z'} />
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -271,6 +316,7 @@ export function BigScreen() {
           ))}
         </div>
       </div>
+      <div ref={veil} className={styles.veil} />
     </section>
   )
 }

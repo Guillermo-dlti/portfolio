@@ -3,8 +3,36 @@
   height: 100vh;
   height: 100svh;
   min-height: 620px;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+}
+
+/* The stadium comes in while the mirror is still in view */
+@media (prefers-reduced-motion: no-preference) and (min-width: 821px) {
+  .view {
+    top: calc(-1 * var(--view));
+  }
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: max(var(--view), 620px);
   overflow: hidden;
   background: var(--night);
+}
+
+/* The dark of the next section */
+.veil {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: var(--dark);
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* The stadium image keeps 16:9 and covers the section, so the screen area stays aligned to it */
@@ -169,7 +197,7 @@
   z-index: 2;
   inset: auto 0 0;
   padding-block: 70px 26px;
-  background: linear-gradient(transparent, rgb(6 11 18 / 0.94) 34%);
+  background: linear-gradient(transparent, rgb(6 11 18 / 0.94) 34%, rgb(6 11 18 / 0.94) 60%, var(--dark));
 }
 
 .now {
@@ -261,7 +289,15 @@
   .screen {
     height: auto;
     min-height: 0;
-    padding: 76px 0 32px;
+    padding: 76px 0 72px;
+    background: linear-gradient(var(--night) 70%, var(--dark));
+  }
+
+  .view,
+  .pin {
+    position: static;
+    height: auto;
+    background: none;
   }
 
   .stage {
