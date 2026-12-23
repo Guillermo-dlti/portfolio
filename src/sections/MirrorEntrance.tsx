@@ -10,7 +10,7 @@ import styles from './MirrorEntrance.module.css'
 // Share of the scroll the flight takes. The rest holds the finished mirror.
 const FLIGHT = 0.84
 // The text comes in over this part of the flight, once the mirror is taking shape.
-const TEXT_IN = [0.5, 0.64]
+const TEXT_IN = [0.66, 0.78]
 // Scroll progress at which the text is fully in
 const TEXT_SHOWN = TEXT_IN[1] * FLIGHT
 
@@ -41,7 +41,7 @@ export function MirrorEntrance() {
 
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+          scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.9 },
           onUpdate: () => {
             // Links that cannot be seen yet do not take clicks
             words.style.pointerEvents = Number(gsap.getProperty(words, 'opacity')) < 0.5 ? 'none' : ''

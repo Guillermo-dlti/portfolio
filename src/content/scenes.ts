@@ -63,10 +63,9 @@ export const scenes: Scenes = {
   tunnelFar: { src: '/scenes/tunnel2.webp', alt: '', width: 1600, height: 900 },
   mirror: { src: '/scenes/end.webp', alt: '', width: 1920, height: 1080 },
   flight: {
-    frames: Array.from({ length: 40 }, (_, i) => `/scenes/flight/${String(i).padStart(2, '0')}.webp`),
+    frames: Array.from({ length: 189 }, (_, i) => `/scenes/flight/${String(i).padStart(3, '0')}.webp`),
     width: 1280,
     height: 720,
-    assembly: 14,
   },
   screen: { src: '/scenes/screen.webp', alt: '', width: 1600, height: 900 },
   screenArea: [

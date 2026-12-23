@@ -6,11 +6,11 @@
   background: var(--night);
 }
 
-/* With motion: a long stretch of scroll while the view stays in place, as in the prototype */
+/* With motion: a long stretch of scroll while the view stays in place */
 @media (prefers-reduced-motion: no-preference) {
   .entrance {
-    height: 420vh;
-    height: 420svh;
+    height: 320vh;
+    height: 320svh;
   }
 }
 

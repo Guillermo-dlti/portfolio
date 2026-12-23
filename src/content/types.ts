@@ -124,8 +124,6 @@ export interface Flight {
   /** Size of each frame */
   width: number
   height: number
-  /** From this frame on the mirror assembles: frames switch instead of blending */
-  assembly: number
 }
 
 /** A rendered scene, always with its size */
