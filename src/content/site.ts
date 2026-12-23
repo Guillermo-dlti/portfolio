@@ -89,7 +89,10 @@ export const site: Site = {
   // Not in the prototype: new copy for Guillermo to check.
   notFound: {
     title: 'Page not found',
-    text: 'There is nothing at this address.',
+    // The first kick misses, the next one is good, and so on
+    wide: { heading: 'Wide right', text: 'Page not found. This address missed the uprights.' },
+    good: { heading: 'It’s good!', text: 'Nice kick. The page is still not here, though.' },
+    again: 'Kick again',
     back: { label: 'Back to the stadium', href: '/' },
   },
 }
