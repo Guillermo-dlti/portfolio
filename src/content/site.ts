@@ -12,6 +12,7 @@ export const site: Site = {
   nav: [
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
     { id: 'awards', label: 'Awards' },
     { id: 'github', label: 'GitHub' },
     { id: 'about', label: 'About' },
@@ -44,6 +45,17 @@ export const site: Site = {
     tech: 'Built with',
     how: 'How it works',
   },
+  skills: {
+    heading: 'What I work with',
+    find: 'The lights are off. Move the flashlight to find what is inside.',
+    findTouch: 'The lights are off. Tap or drag to point the flashlight and find what is inside.',
+    pick: 'Pick any of them to see where I have used it.',
+    showAll: 'Show me everything',
+    back: 'Back to the lockers',
+    count: '{found} of {total} found',
+    usedIn: 'used in',
+    and: 'and',
+  },
   awards: {
     heading: 'Awards and certificates',
     intro: 'Walk the hall and open any case for a closer look.',
@@ -73,11 +85,6 @@ export const site: Site = {
       width: 975,
       height: 1300,
     },
-    skills: [
-      { label: 'Languages', items: 'C++, C#, Python, JavaScript, TypeScript, SQL' },
-      { label: 'Frameworks', items: '.NET, Angular, React, React Native, Node.js' },
-      { label: 'Databases', items: 'SQL Server, PostgreSQL, MySQL, MongoDB' },
-    ],
     email: 'guillermo.delatorreisunza@gmail.com',
     // Shown only once src/assets/material/resume.pdf is added
     resume: 'Resume',

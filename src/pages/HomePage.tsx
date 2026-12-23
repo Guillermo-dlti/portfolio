@@ -7,9 +7,10 @@ import { BigScreen } from '../sections/BigScreen'
 import { Experience } from '../sections/Experience'
 import { Home } from '../sections/Home'
 import { MirrorEntrance } from '../sections/MirrorEntrance'
+import { Skills } from '../sections/Skills'
 import { Stands } from '../sections/Stands'
 
-// The six sections, in prototype order. There is no footer: About ends the page.
+// The sections, in prototype order, with the skills added after the projects. There is no footer: About ends the page.
 export function HomePage() {
   useHashScroll()
 
@@ -24,6 +25,7 @@ export function HomePage() {
           <MirrorEntrance />
           <BigScreen />
         </div>
+        <Skills />
         <Awards />
         <Stands />
         <About />

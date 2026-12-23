@@ -185,7 +185,7 @@ export const projects: Project[] = [
     what: 'A platform that encourages sustainable trips with financial rewards, made for Banorte’s Smart Cities challenge.',
     result: 'A working prototype in 36 hours at HackMTY 2025.',
     mine: 'Full-stack development: REST APIs, mobility data, sign-in and maps with TomTom.',
-    tech: ['REST APIs', 'TomTom maps'],
+    tech: ['Flask', 'REST APIs', 'TomTom maps'],
     how: [
       'A person plans a trip.',
       'The app suggests greener ways to get there.',

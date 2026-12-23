@@ -25,21 +25,6 @@
   margin-top: 20px;
 }
 
-.skills {
-  display: grid;
-  gap: 12px;
-  margin: 26px 0;
-  font-size: 16px;
-}
-
-.skills dt {
-  font-weight: 700;
-}
-
-.skills dd {
-  color: var(--soft);
-}
-
 .mail {
   display: inline-block;
   font-size: clamp(18px, 2vw, 26px);

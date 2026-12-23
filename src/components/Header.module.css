@@ -43,13 +43,13 @@
 
   .nav {
     margin: 0;
-    gap: 16px;
+    gap: 9px;
     overflow-x: auto;
     scrollbar-width: none;
   }
 
   .nav a {
     flex: none;
-    font-size: 15px;
+    font-size: 14px;
   }
 }
