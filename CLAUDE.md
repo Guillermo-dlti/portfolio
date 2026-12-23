@@ -19,9 +19,22 @@ The stadium is made of pre-rendered images from `blender/`, not live 3D. Do not 
 - `npm run dev`, `npm run build`, `npm run lint`
 - `npm run prototype` serves the design reference on port 4000
 
+## Workflow
+
+1. Never work on `main`. Update it and branch from it: `git switch main && git pull && git switch -c <type>/<short-name>`.
+   Types: `feat`, `fix`, `refactor`, `docs`, `chore`. One branch, one purpose.
+2. Commit as you go: each step that works on its own is one commit, not everything at the end. Stage the files of that step, never everything blindly.
+   Messages follow Conventional Commits, such as `feat(awards): open each piece up close`. The body says why when it is not obvious.
+3. Every commit builds. Run `npm run build` and `npm run lint` before pushing.
+4. Push the branch and open a pull request with `gh pr create`: what changed, why, how it was checked, and the Vercel preview link.
+5. Something unrelated that needs fixing gets its own branch, or a mention in the pull request.
+6. Merge only when Guillermo approves and the checks pass: `gh pr merge --merge --delete-branch`, which keeps the commits. Then update `main`.
+7. Never force-push a shared branch, rewrite `main`, or skip checks.
+
+Guillermo does not want to approve each step: do all of this in one go, and stop only for the merge.
+
 ## Rules
 
-- Work on one roadmap phase at a time, on its own branch. Finish with build and lint passing.
 - Content lives in typed files in `src/content/`. Components never hold copy.
 - Never invent facts, numbers, dates or results. If something is missing, show the "to add" space and tell Guillermo.
 - Nothing internal from AUMOVIO: no code, screenshots, data or system names. Use only the approved copy.
