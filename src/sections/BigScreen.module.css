@@ -47,9 +47,7 @@
   object-position: 0 0;
 }
 
-/* Every project has its place on the screen, and only the ones in use are drawn. src/lib/panels.ts moves
-   them. The window is wider than the screen by half a band on each side, so the band starts and ends out
-   of sight. */
+/* Every project has its place on the screen, and only the one in use is drawn */
 .slot {
   position: absolute;
   inset: 0;
@@ -60,44 +58,18 @@
   visibility: visible;
 }
 
-.window,
-.band {
-  --half: 12.5%;
-  position: absolute;
-  inset: 0 calc(-1 * var(--half));
-}
-
-.window {
-  overflow: hidden;
-}
-
-.content {
+.picture,
+.card {
   position: absolute;
   inset: 0;
 }
 
-.picture,
-.card {
+/* The wall that changes one project for another, from src/lib/panels.ts */
+.tv canvas {
   position: absolute;
-  inset: 0 10%;
-}
-
-.band {
-  pointer-events: none;
-}
-
-/* One pixel of the image per panel, on the edge that leads */
-.band::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 -10%;
-  width: 20%;
-  background: var(--band) 0 0 / 100% 100%;
-  image-rendering: pixelated;
-}
-
-[data-from='left'] .band::before {
-  inset: 0 -10% 0 auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .arrow {

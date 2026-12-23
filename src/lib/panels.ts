@@ -1,91 +1,221 @@
 /**
- * The change between two projects on the big screen: the new one is drawn across it behind a band of lit
- * panels. Only transforms move, so the browser runs it apart from the page's own work and it never waits.
+ * The change between two projects on the big screen, like the LED wall of a stadium. The wall is drawn in
+ * a worker (panels.worker.ts) over the page's own content, which is copied here as pictures.
+ * Without workers or WebGL the change is a cut.
  */
 
-const DURATION = 900
-const EASING = 'cubic-bezier(0.6, 0, 0.2, 1)'
-const BAND = { columns: 16, rows: 36 }
+export type ToPanels =
+  | { type: 'canvas'; canvas: OffscreenCanvas }
+  | { type: 'size'; width: number; height: number }
+  | { type: 'picture'; id: string; image: ImageBitmap }
+  | {
+      type: 'change'
+      from: string
+      to: string
+      side: 1 | -1
+      lights: [number, number]
+      modules: [number, number]
+    }
+export type FromPanels = { type: 'started' | 'ended'; to: string } | { type: 'failed' }
 
-/** The band as an image, one pixel per panel: solid in the middle, scattered towards both sides */
-export function drawBand() {
+/** Size of a light of the wall in CSS pixels, and how many lights a module has on each side */
+const LIGHT = 6
+const MODULE = 9
+const MAX_WIDTH = 1700
+
+/** Copies a slot of the screen to a canvas: its image, its shade and its words, each where the page has it */
+function picture(slot: HTMLElement, width: number, height: number) {
   const canvas = document.createElement('canvas')
-  canvas.width = BAND.columns
-  canvas.height = BAND.rows
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return 'none'
-  for (let y = 0; y < BAND.rows; y++) {
-    for (let x = 0; x < BAND.columns; x++) {
-      const noise = Math.abs(Math.sin((y * BAND.columns + x) * 127.1 + 3.7) * 43758.5453) % 1
-      const middle = 1 - Math.abs((x + 0.5) / BAND.columns - 0.5) * 2
-      if (noise > middle * 1.35) continue
-      const glow = middle * (0.55 + noise * 0.45)
-      ctx.fillStyle = `rgb(${8 + glow * 38} ${13 + glow * 60} ${20 + glow * 80})`
-      ctx.fillRect(x, y, 1, 1)
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d')!
+  const box = slot.getBoundingClientRect()
+  ctx.scale(width / box.width, height / box.height)
+  ctx.translate(-box.left, -box.top)
+
+  const face = slot.firstElementChild!
+  ctx.fillStyle = getComputedStyle(face).backgroundColor
+  ctx.fillRect(box.left, box.top, box.width, box.height)
+  const image = slot.querySelector('img')
+  if (image?.naturalWidth) {
+    // As object-fit: cover from the top left corner
+    const scale = Math.max(box.width / image.naturalWidth, box.height / image.naturalHeight)
+    ctx.drawImage(image, 0, 0, box.width / scale, box.height / scale, box.left, box.top, box.width, box.height)
+    const cap = slot.querySelector('[data-shade]')!.getBoundingClientRect()
+    const shade = ctx.createLinearGradient(0, cap.top, 0, cap.bottom)
+    shade.addColorStop(0, 'rgb(3 6 10 / 0)')
+    shade.addColorStop(1, 'rgb(3 6 10 / 0.92)')
+    ctx.fillStyle = shade
+    ctx.fillRect(cap.left, cap.top, cap.width, cap.height)
+  }
+
+  if (!image) {
+    // The faint dots behind the words, as in the card's own background
+    ctx.fillStyle = 'rgb(120 160 190 / 0.13)'
+    ctx.beginPath()
+    for (let y = box.top + 3.5; y < box.bottom; y += 7)
+      for (let x = box.left + 3.5; x < box.right; x += 7) {
+        ctx.moveTo(x + 1.2, y)
+        ctx.arc(x, y, 1.2, 0, 7)
+      }
+    ctx.fill()
+  }
+
+  // Letter by letter, so lines and spacing match without laying the text out again
+  const texts = document.createTreeWalker(slot, NodeFilter.SHOW_TEXT)
+  const range = document.createRange()
+  while (texts.nextNode()) {
+    const node = texts.currentNode as Text
+    const style = getComputedStyle(node.parentElement!)
+    ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+    ctx.fillStyle = style.color
+    const ascent = ctx.measureText('H').fontBoundingBoxAscent
+    for (let i = 0; i < node.length; i++) {
+      if (!node.data[i].trim()) continue
+      range.setStart(node, i)
+      range.setEnd(node, i + 1)
+      const at = range.getBoundingClientRect()
+      ctx.fillText(node.data[i], at.left, Math.round(at.top + ascent))
     }
   }
-  return `url(${canvas.toDataURL()})`
+  return createImageBitmap(canvas)
 }
 
-type Slot = { el: HTMLElement; moves: Animation[]; leaving: boolean }
-
-/**
- * Keeps the projects on the screen in order, the last one on top. A slot holds a window that slides in and
- * its content, which slides the other way and so stays still, and the band on the window's edge.
- */
 export class Panels {
-  private stack: Slot[] = []
+  private host: HTMLElement
+  private canvas = document.createElement('canvas')
+  private worker: Worker | null = null
+  private on: HTMLElement | null = null
+  /** The project the wall shows or goes to, and the pictures it has, all of one size */
+  private target = ''
+  private sent = new Set<string>()
+  private size = ''
+  private busy = false
+  private request = 0
 
-  show(el: HTMLElement, direction: 1 | -1 | 0) {
-    const top = this.stack.at(-1)
-    if (top?.el === el) return void (top.leaving && this.turnBack(top))
-    // Going back before the change ends: it plays backwards from where it is
-    if (top?.moves.length && !top.leaving && this.stack.at(-2)?.el === el) return this.turnBack(top)
-    if (this.stack.some((slot) => slot.el === el)) [...this.stack].reverse().forEach((slot) => this.settle(slot))
-    if (this.stack.at(-1)?.el === el) return
-
-    const slot: Slot = { el, moves: [], leaving: false }
-    this.stack.push(slot)
-    this.stack.forEach((s, i) => (s.el.style.zIndex = String(i)))
-    el.dataset.on = ''
-    if (!direction) return this.settle(slot)
-
-    el.dataset.from = direction > 0 ? 'right' : 'left'
-    const slide = (part: string, from: number) =>
-      el
-        .querySelector(`[data-part="${part}"]`)!
-        .animate([{ transform: `translateX(${from}%)` }, { transform: 'none' }], {
-          duration: DURATION,
-          easing: EASING,
-          fill: 'both',
-        })
-    slot.moves = [slide('window', direction * 100), slide('content', direction * -100), slide('band', direction * 100)]
-    slot.moves[0].onfinish = () => this.settle(slot)
+  constructor(host: HTMLElement) {
+    this.host = host
+    this.canvas.setAttribute('aria-hidden', 'true')
+    this.canvas.style.visibility = 'hidden'
   }
 
-  clear() {
-    this.stack.forEach((slot) => {
-      slot.moves.forEach((move) => move.cancel())
-      delete slot.el.dataset.on
+  /** Shows a slot at once */
+  cut(slot: HTMLElement) {
+    this.request++
+    this.busy = false
+    this.canvas.style.visibility = 'hidden'
+    this.put(slot)
+  }
+
+  /** Makes the wall ready ahead of a change to this slot */
+  async prepare(slot: HTMLElement) {
+    if (!this.on || !this.begin()) return
+    await this.send(this.on)
+    await this.send(slot)
+  }
+
+  async change(slot: HTMLElement, side: 1 | -1) {
+    const from = this.on
+    if (!from || slot.dataset.project === this.target) return
+    this.target = slot.dataset.project!
+    const request = ++this.request
+    if (!this.begin()) return this.cut(slot)
+    await this.send(from)
+    await this.send(slot)
+    // Another change came while the pictures were being made
+    if (request !== this.request) return
+    const { width, height } = this.host.getBoundingClientRect()
+    const across = Math.round(width / LIGHT / MODULE)
+    const down = Math.round(height / LIGHT / MODULE)
+    this.post({
+      type: 'change',
+      from: from.dataset.project!,
+      to: this.target,
+      side,
+      lights: [across * MODULE, down * MODULE],
+      modules: [across, down],
     })
-    this.stack = []
+    // If the wall does not answer, the project still changes
+    setTimeout(() => request === this.request && !this.busy && this.on !== slot && this.fail(slot), 1500)
   }
 
-  private turnBack(slot: Slot) {
-    slot.leaving = !slot.leaving
-    slot.moves.forEach((move) => move.reverse())
+  dispose() {
+    this.request++
+    this.worker?.terminate()
+    this.canvas.remove()
+    if (this.on) delete this.on.dataset.on
   }
 
-  /** Ends a change: the slot covers the ones below it, or goes away if it was leaving */
-  private settle(slot: Slot) {
-    const at = this.stack.indexOf(slot)
-    if (at < 0) return
-    const gone = slot.leaving ? this.stack.splice(at, 1) : this.stack.splice(0, at)
-    gone.forEach(({ el, moves }) => {
-      delete el.dataset.on
-      moves.forEach((move) => move.cancel())
-    })
-    slot.moves.forEach((move) => move.cancel())
-    slot.moves = []
+  private put(slot: HTMLElement) {
+    if (this.on) delete this.on.dataset.on
+    slot.dataset.on = ''
+    this.on = slot
+    this.target = slot.dataset.project!
+  }
+
+  private fail(slot?: HTMLElement) {
+    this.worker?.terminate()
+    this.worker = null
+    this.size = 'none'
+    this.cut(slot ?? this.host.querySelector<HTMLElement>(`[data-project="${this.target}"]`)!)
+  }
+
+  private post(message: ToPanels, transfer: Transferable[] = []) {
+    this.worker?.postMessage(message, transfer)
+  }
+
+  /** Starts the worker the first time, and fits the wall to the screen's size */
+  private begin() {
+    if (this.size === 'none') return false
+    if (!this.worker) {
+      if (!this.canvas.transferControlToOffscreen || !window.Worker) {
+        this.size = 'none'
+        return false
+      }
+      this.host.append(this.canvas)
+      const offscreen = this.canvas.transferControlToOffscreen()
+      this.worker = new Worker(new URL('./panels.worker.ts', import.meta.url), { type: 'module' })
+      this.worker.onmessage = ({ data }: MessageEvent<FromPanels>) => this.hear(data)
+      this.worker.onerror = () => this.fail()
+      this.post({ type: 'canvas', canvas: offscreen }, [offscreen])
+    }
+    const box = this.host.getBoundingClientRect()
+    const scale = Math.min(window.devicePixelRatio, 2, MAX_WIDTH / box.width)
+    const size = [Math.round(box.width * scale), Math.round(box.height * scale)]
+    if (this.size !== size.join()) {
+      this.size = size.join()
+      this.sent.clear()
+      this.busy = false
+      this.post({ type: 'size', width: size[0], height: size[1] })
+    }
+    return true
+  }
+
+  private async send(slot: HTMLElement) {
+    const id = slot.dataset.project!
+    const size = this.size
+    if (this.sent.has(id)) return
+    await Promise.all([slot.querySelector('img')?.decode().catch(() => {}), document.fonts.ready])
+    if (this.sent.has(id) || this.size !== size) return
+    const [width, height] = size.split(',').map(Number)
+    this.sent.add(id)
+    const image = await picture(slot, width, height)
+    if (this.size === size) this.post({ type: 'picture', id, image }, [image])
+  }
+
+  private hear(message: FromPanels) {
+    if (message.type === 'failed') return this.fail()
+    if (message.to !== this.target) return
+    if (message.type === 'started') {
+      // The wall now shows the same as the page did, so the page changes behind it
+      this.busy = true
+      this.canvas.getAnimations().forEach((a) => a.cancel())
+      this.canvas.style.visibility = 'visible'
+      this.put(this.host.querySelector<HTMLElement>(`[data-project="${message.to}"]`)!)
+    } else {
+      this.busy = false
+      const fade = this.canvas.animate([{ opacity: 1 }, { opacity: 0 }], 120)
+      fade.onfinish = () => (this.canvas.style.visibility = 'hidden')
+    }
   }
 }

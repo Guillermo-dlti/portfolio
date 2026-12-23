@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { findProject, projects } from '../content/projects'
 import { scenes } from '../content/scenes'
 import { site } from '../content/site'
 import { prefersReducedMotion, useGSAP } from '../lib/gsap'
 import { shown } from '../lib/material'
-import { drawBand, Panels } from '../lib/panels'
+import { Panels } from '../lib/panels'
 import type { Image, Project } from '../content/types'
 import styles from './BigScreen.module.css'
 
@@ -36,7 +36,7 @@ function Face({ project, load }: { project: Project; load: boolean }) {
   return (
     <span className={styles.picture}>
       {load && <img src={still.src} alt={still.alt} width={still.width} height={still.height} draggable={false} />}
-      <span className={styles.cap}>{project.name}</span>
+      <span className={styles.cap} data-shade>{project.name}</span>
     </span>
   )
 }
@@ -62,7 +62,6 @@ export function BigScreen() {
   const [visible, setVisible] = useState(false)
   // The other images load once the screen has been seen, or used
   const [seen, setSeen] = useState(false)
-  const [band] = useState(drawBand)
   const [pointed, setPointed] = useState(false)
   const [focused, setFocused] = useState(false)
 
@@ -94,29 +93,33 @@ export function BigScreen() {
     return () => observer.disconnect()
   }, [])
 
-  // The first project is there from the start. The next ones come in once their image is ready to be
-  // drawn, and the one before stays on the screen until then.
+  // The first project is there from the start. The one before stays on the screen until the next is ready.
   useLayoutEffect(() => {
     const slot = tv.current!.querySelector<HTMLElement>(`[data-project="${project.id}"]`)!
     if (!panels.current) {
-      panels.current = new Panels()
-      panels.current.show(slot, 0)
-      return
-    }
-    let current = true
-    const ready = slot.querySelector('img')?.decode().catch(() => {})
-    Promise.resolve(ready).then(() => current && panels.current?.show(slot, calm ? 0 : state.dir))
-    return () => {
-      current = false
-    }
+      panels.current = new Panels(tv.current!)
+      panels.current.cut(slot)
+    } else if (calm) panels.current.cut(slot)
+    else panels.current.change(slot, state.dir)
   }, [project.id, state.dir, calm])
   useEffect(
     () => () => {
-      panels.current?.clear()
+      panels.current?.dispose()
       panels.current = null
     },
     [],
   )
+
+  // On its own the screen knows what comes next, so that is ready before its turn
+  const upcoming = beside(1)
+  useEffect(() => {
+    if (!visible || !rotating) return
+    const timer = setTimeout(
+      () => panels.current?.prepare(tv.current!.querySelector<HTMLElement>(`[data-project="${upcoming}"]`)!),
+      1800,
+    )
+    return () => clearTimeout(timer)
+  }, [visible, rotating, upcoming])
 
   useGSAP(
     () => {
@@ -180,7 +183,7 @@ export function BigScreen() {
         />
         <div
           className={styles.frame}
-          style={{ ...screenBox, '--band': band } as CSSProperties}
+          style={screenBox}
           onPointerEnter={(e) => setPointed(e.pointerType === 'mouse')}
           onPointerLeave={() => setPointed(false)}
         >
@@ -197,12 +200,7 @@ export function BigScreen() {
           >
             {projects.map((p) => (
               <span key={p.id} className={styles.slot} data-project={p.id}>
-                <span className={styles.window} data-part="window">
-                  <span className={styles.content} data-part="content">
-                    <Face project={p} load={seen || p.id === project.id} />
-                  </span>
-                </span>
-                <span className={styles.band} data-part="band" />
+                <Face project={p} load={seen || p.id === project.id} />
               </span>
             ))}
           </Link>
