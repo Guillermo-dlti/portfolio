@@ -5,7 +5,7 @@
 
 .top {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   gap: 20px 40px;
   align-items: end;
@@ -17,20 +17,108 @@
   margin: 14px 0 0;
 }
 
-.nav {
-  flex: none;
+.byTouch {
+  display: none;
 }
 
-.nav :global(.btn) {
-  width: 46px;
-  padding: 0;
-  font-size: 22px;
+.place {
+  display: flex;
+  flex: none;
+  gap: 16px;
+  align-items: center;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.marks {
+  display: flex;
+  gap: 6px;
+}
+
+.marks i {
+  width: 26px;
+  height: 3px;
+  background: #4a5b6b;
+  transition: background 0.3s;
+}
+
+.marks i[data-on] {
+  background: var(--brass);
+}
+
+.walk {
+  position: relative;
+  margin-top: -13vh;
+}
+
+/* The hall goes into the dark at the sides where it continues */
+.walk::before,
+.walk::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  width: min(170px, 14vw);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.walk::before {
+  left: 0;
+  background: linear-gradient(90deg, #04070c, transparent);
+}
+
+.walk::after {
+  right: 0;
+  background: linear-gradient(-90deg, #04070c, transparent);
+}
+
+.walk[data-start]::before,
+.walk[data-end]::after {
+  opacity: 0;
+}
+
+.arrow {
+  position: absolute;
+  z-index: 2;
+  top: 47%;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  padding: 0 0 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: rgb(6 11 18 / 0.82);
+  font-size: 30px;
+  line-height: 1;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.arrow:hover {
+  background: var(--ink);
+  color: var(--night);
+}
+
+.arrow[aria-disabled='true'] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.previous {
+  left: max(2vw, 10px);
+}
+
+.next {
+  right: max(2vw, 10px);
 }
 
 .hall {
   /* Cases measure their place from here */
   position: relative;
-  margin-top: -13vh;
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -92,6 +180,11 @@
   font: 700 clamp(17px, 2.3vh, 24px) / 1.15 var(--serif);
 }
 
+/* The piece is out of its case while it is seen up close */
+.bay[data-taken] .inside {
+  visibility: hidden;
+}
+
 .plaque {
   position: absolute;
   left: 11%;
@@ -129,12 +222,28 @@
     display: block;
   }
 
-  .nav {
-    margin-top: 14px;
+  .withMouse {
+    display: none;
   }
 
-  .hall {
+  .byTouch {
+    display: block;
+  }
+
+  .place {
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+
+  .walk {
     margin-top: -6vh;
+  }
+
+  .arrow {
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    font-size: 24px;
   }
 
   .bay {

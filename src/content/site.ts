@@ -63,7 +63,9 @@ export const site: Site = {
   },
   awards: {
     heading: 'Awards and certificates',
-    intro: 'Walk the hall and open any case for a closer look.',
+    intro: 'Walk the hall, and click any piece to see it up close.',
+    introTouch: 'Walk the hall, and tap any piece to see it up close.',
+    inView: '{cases} of {total}',
     previous: 'Previous case',
     next: 'Next case',
     hallLabel: 'Display cases',

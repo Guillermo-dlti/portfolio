@@ -197,6 +197,9 @@ export interface Site {
   awards: {
     heading: string
     intro: string
+    introTouch: string
+    /** Which cases are in view: {cases} and {total} are filled in */
+    inView: string
     previous: string
     next: string
     hallLabel: string
