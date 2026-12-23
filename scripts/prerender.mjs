@@ -26,6 +26,8 @@ function render(page) {
   const head = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
+    // The not found page stays out of search results
+    page.path === '/404' && `<meta name="robots" content="noindex" />`,
     page.path !== '/404' && `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${escape(pages[0].title)}" />`,
