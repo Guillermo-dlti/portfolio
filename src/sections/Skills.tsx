@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Link } from 'react-router'
 import { projects } from '../content/projects'
 import { site } from '../content/site'
@@ -141,23 +141,24 @@ export function Skills() {
     }
   }, [near, calm])
 
-  /** Turns the head from one view to the other. Without WebGL it is a cut. */
-  const look = useCallback(async (from: number, to: number, at: number) => {
+  /** Turns the head from one view to the other, after `hold` ms still. Without WebGL it is a cut. */
+  const look = useCallback(async (from: number, to: number, at: number, hold = 0) => {
     const view = await turn.current
     const el = stage.current
     if (!view || !el || !alive.current) return
-    const width = scene.current!.clientWidth
     const offset = isPhone() ? 0.5 - center(at) : 0
     const layer = names.current!
-    const depth = width * FOCAL
-    view.draw(from, width, offset)
+    view.draw(from, scene.current!.clientWidth, offset)
     el.dataset.turning = ''
     await new Promise<void>((resolve) => {
       const start = performance.now()
       const step = (now: number) => {
         if (!alive.current) return resolve()
-        const q = Math.min(1, Math.max(0, now - start) / TURN_MS)
+        const q = Math.min(1, Math.max(0, now - start - hold) / TURN_MS)
         const k = from + (to - from) * ease(q)
+        // Measured each time: on phones the board shrinks to the height of the lockers first
+        const width = scene.current!.clientWidth
+        const depth = width * FOCAL
         view.draw(k, width, offset)
         // The names turn with the wall they are on, until they are behind the visitor
         layer.style.transform = `translateZ(${depth}px) rotateY(${k * 90}deg) translateZ(${-depth}px)`
@@ -168,6 +169,11 @@ export function Skills() {
       requestAnimationFrame(step)
     })
   }, [])
+
+  // The panorama leaves in the same frame the new view arrives. Any earlier and the lockers flash by.
+  useLayoutEffect(() => {
+    if (mode !== 'turning') delete stage.current!.dataset.turning
+  }, [mode])
 
   const busy = useRef(false)
 
@@ -180,7 +186,6 @@ export function Skills() {
     await look(0, 1, locker)
     if (!alive.current) return
     setMode('board')
-    delete stage.current!.dataset.turning
     busy.current = false
   }, [look, locker])
 
@@ -190,12 +195,10 @@ export function Skills() {
     setPicked(null)
     setTouched(false)
     setMode('turning')
-    if (isPhone()) await wait(450)
-    await look(1, 0, 0)
+    await look(1, 0, 0, isPhone() ? 450 : 0)
     if (!alive.current) return
     names.current!.style.transform = ''
     names.current!.style.visibility = ''
-    delete stage.current!.dataset.turning
     aim.current.moved = 0
     setLocker(0)
     setFound(new Set())
@@ -389,7 +392,7 @@ export function Skills() {
             inert={mode !== 'lockers'}
             style={{ '--shift': 0.5 - center(locker) } as CSSProperties}
           >
-            {near && <img className={styles.dark} src="/scenes/room/dark.webp" alt="" width={1920} height={1080} />}
+            {near && <img className={styles.dark} src="/scenes/room/dark.webp" alt="" width={1920} height={1080} decoding="sync" />}
             {near &&
               lockers.map((inside, i) => (
                 <img
@@ -400,11 +403,12 @@ export function Skills() {
                   alt=""
                   width={1920}
                   height={1080}
+                  decoding="sync"
                   style={{ clipPath: `inset(0 ${(1 - EDGES[i + 1]) * 100}% 18% ${EDGES[i] * 100}%)` }}
                 />
               ))}
             <div ref={light} className={styles.light} aria-hidden="true">
-              {near && <img src="/scenes/room/flashlight.webp" alt="" width={1920} height={1080} />}
+              {near && <img src="/scenes/room/flashlight.webp" alt="" width={1920} height={1080} decoding="sync" />}
               {plates.map((p) => (
                 <span key={p.name} className={styles.plate} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
                   <Icon icon={p.icon} />
@@ -440,7 +444,7 @@ export function Skills() {
         <canvas ref={canvas} aria-hidden="true" />
 
         <div className={styles.board} inert={!atBoard}>
-          {near && <img src="/scenes/room/board.webp" alt="" width={1920} height={1080} />}
+          {near && <img src="/scenes/room/board.webp" alt="" width={1920} height={1080} decoding="sync" />}
           <div ref={board} className={styles.groups}>
             {skillGroups.map((g) => (
               <section key={g.name}>
