@@ -33,8 +33,8 @@ The stadium is made of pre-rendered images from `blender/`, not live 3D. Do not 
 
 - Colors: night `#0a121c`, ink `#eef2ee`, soft `#b9c4c6`, brass `#e0b377` for small accents.
 - Type: Besley for headings and big numbers, Schibsted Grotesk for everything else.
-- Plain labels: Projects, Awards, Contact. The stadium is seen, never explained with football words.
-- Avoid: gradients as decoration, rows of identical rounded cards, all-caps labels, fade-up on every section.
+- Plain labels: Projects, Awards, Contact. The stadium is seen, never explained with football words. The 404 page is the only exception.
+- Avoid: gradients as decoration, rows of identical rounded cards, all-caps labels, fade-up on every section. Gradients are allowed when they help the text read.
 
 ## Quality floor
 
