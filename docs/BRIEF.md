@@ -72,6 +72,7 @@ Every scene follows the scroll or a click, as in the prototype. With `prefers-re
 | Smart Mirror | The 189 frames in `public/scenes/flight/` (every other one on phones) play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
 | Big screen | A chosen project comes up out of the dark | It switches at once |
 | Hall | The buttons and arrow keys glide one case at a time; a case leans closer on hover or focus | It jumps; nothing leans |
+| Not found page | A field goal sails wide right, over `public/scenes/kick/`; kicking again makes it, and so on in turns | The ball stands beside the post |
 
 The flight frames load in the background at low priority, and the first frame stands in until one is ready.
 

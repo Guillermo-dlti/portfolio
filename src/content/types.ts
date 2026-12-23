@@ -215,5 +215,23 @@ export interface Site {
     resume: string
     links: Link[]
   }
-  notFound: { title: string; text: string; back: Link }
+  notFound: { title: string; wide: Words; good: Words; again: string; back: Link }
+}
+
+interface Words {
+  heading: string
+  text: string
+}
+
+/**
+ * One moment of the ball's flight: center x and y and size of the ball as shares of the scene,
+ * then meters past the posts (negative before them).
+ */
+export type KickPoint = readonly [x: number, y: number, size: number, past: number]
+
+/** A view of the posts, with the path of a miss and of a good kick projected on it */
+export interface Kick {
+  src: string
+  wide: readonly KickPoint[]
+  good: readonly KickPoint[]
 }

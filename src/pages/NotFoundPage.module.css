@@ -1,0 +1,94 @@
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+/* The scene covers the page and keeps its shape, so the ball can be placed as a share of it */
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  translate: -72% -50%;
+  width: max(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+}
+
+.stage img {
+  width: 100%;
+  height: 100%;
+}
+
+.ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  background-size: 2400% 100%;
+  transform-origin: 0 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(4 8 14 / 0.86), rgb(4 8 14 / 0.6) 34%, transparent 60%);
+}
+
+.text {
+  position: relative;
+}
+
+.text h1 {
+  font-size: clamp(56px, 8.4vw, 132px);
+  max-width: 6ch;
+  transition: opacity 0.25s;
+}
+
+.waiting {
+  opacity: 0;
+}
+
+.text p {
+  margin: 44px 0 28px;
+  max-width: 30ch;
+  font-size: 20px;
+}
+
+/* On upright screens the posts fill the upper part and the text sits on the grass */
+@media (max-aspect-ratio: 1 / 1) {
+  .page {
+    align-items: flex-end;
+  }
+
+  .stage {
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: max(100vw, 56.25vh);
+    aspect-ratio: 9 / 16;
+  }
+
+  .shade {
+    background: linear-gradient(transparent 52%, rgb(4 8 14 / 0.78) 84%);
+  }
+
+  .text {
+    padding-bottom: 36px;
+  }
+
+  .text h1 {
+    font-size: clamp(52px, 15vw, 96px);
+    max-width: none;
+  }
+
+  .text p {
+    margin: 22px 0;
+  }
+}
