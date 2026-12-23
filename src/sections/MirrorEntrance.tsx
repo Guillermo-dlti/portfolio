@@ -37,15 +37,20 @@ export function MirrorEntrance() {
         const words = text.current
         if (!el || !cv || !words) return
 
-        const flight = createFlight(cv, scenes.flight, scenes.mirror.src, () => {
-          if (flight.hasFrame()) cv.classList.add(styles.ready)
+        const flight = createFlight(cv, scenes.flight, {
+          end: scenes.mirror.src,
+          closeIn: true,
+          onReady: () => {
+            if (flight.hasFrame()) cv.classList.add(styles.ready)
+          },
         })
         const state = { p: 0 }
-        dissolve(view.current!, el)
+        // The walk ends on the very view the flight starts from, so this change does not show
+        dissolve(view.current!, el, 'top 12%', 'top top')
 
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: el, start: 'top 25%', end: 'bottom bottom', scrub: 0.9 },
+          scrollTrigger: { trigger: el, start: 'top 6%', end: 'bottom bottom', scrub: 0.9 },
           onUpdate: () => {
             // Links that cannot be seen yet do not take clicks
             words.style.pointerEvents = Number(gsap.getProperty(words, 'opacity')) < 0.5 ? 'none' : ''
@@ -61,7 +66,7 @@ export function MirrorEntrance() {
           .to({}, { duration: 1 - FLIGHT }, FLIGHT)
         trigger.current = tl.scrollTrigger ?? null
 
-        // Frames load once the page has settled, or sooner if the visitor is already close.
+        // Frames load once the page has settled and those of the walk are on their way, or sooner if the visitor is already close.
         const near = new IntersectionObserver(
           (entries) => {
             if (entries.some((e) => e.isIntersecting)) flight.start()
@@ -69,7 +74,7 @@ export function MirrorEntrance() {
           { rootMargin: '200% 0px' },
         )
         near.observe(el)
-        const idle = () => window.setTimeout(flight.start, 1200)
+        const idle = () => window.setTimeout(flight.start, 4000)
         let timer = 0
         if (document.readyState === 'complete') timer = idle()
         else window.addEventListener('load', () => (timer = idle()), { once: true })
