@@ -51,6 +51,8 @@ A video needs a WebP still image with the same name, shown while it loads. Video
 | `tunnel1`, `tunnel2`, `screen` | Tunnel and big screen | `blender/views.py` |
 | `hall` | Display case, tiles sideways | `blender/hall.py` |
 
+`public/scenes/walk/` is the walk through the tunnel, made by `blender/walk.py` and then `blender/walk_post.py`. It takes the place of `tunnel2`.
+
 `public/scenes/stands-dark.webp` is the stands with every seat off. Draw the lit seats over it, using the `days` positions from `VIEW` in `prototype/data.js`: 371 points, one per day, from the oldest week to the newest, as fractions of the image measured from its bottom left corner.
 
 ## GitHub data
@@ -70,7 +72,7 @@ Every scene follows the scroll or a click, as in the prototype. With `prefers-re
 | Scene | With motion | With reduced motion |
 | --- | --- | --- |
 | Between scenes | From the home to the big screen, each view stays in place and the next one comes in over it while the text scrolls (`src/lib/dissolve.ts`). The big screen goes dark on the way to the skills. On phones the big screen is a plain block, so it scrolls in | Each section ends where the next begins |
-| Tunnel | `tunnel1` grows and fades into `tunnel2`, which keeps growing | `tunnel1`, still |
+| Tunnel | The 193 frames in `public/scenes/walk/` (every other one on phones) walk down the tunnel and out to the field. The last one is the first of the flight to the mirror, so the two run as one camera | `tunnel1`, still |
 | Smart Mirror | The 189 frames in `public/scenes/flight/` (every other one on phones) play on a canvas while the view stays in place; the text comes in as the mirror takes shape | `end.webp`, one screen tall, no frame is loaded |
 | Big screen | Moves to the next project every 6 seconds while it is in view, until the visitor picks one, swipes or stops it; it waits while pointed at. The line over each name fills up as its time runs. The picture breaks up into the lights of an LED wall, and its modules switch to the next project one after another | It stays on the chosen project and switches at once |
 | Skills | A flashlight finds ten skills in dark lockers; then the view turns right to the board, where all of them are written in chalk. Picking one shows where it was used; the board first circles three on its own as an example. On phones the light wanders on its own | The board, already written |

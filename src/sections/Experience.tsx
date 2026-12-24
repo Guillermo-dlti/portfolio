@@ -2,29 +2,65 @@ import { useRef } from 'react'
 import { experience } from '../content/experience'
 import { scenes } from '../content/scenes'
 import { dissolve } from '../lib/dissolve'
+import { createFlight } from '../lib/flight'
 import { gsap, MOTION, useGSAP } from '../lib/gsap'
 import styles from './Experience.module.css'
+
+/** Slower while there is most to read, so the way out of the tunnel comes with the last case */
+const pace = (p: number) => 0.55 * p + 0.45 * p ** 5
 
 /** AUMOVIO first, in cases that scroll past while the tunnel walks toward the field. */
 export function Experience() {
   const { role, summary, stat, cases, also } = experience
   const section = useRef<HTMLElement>(null)
   const view = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
 
-  // The walk, tied to scroll as in the prototype: the near tunnel grows and fades,
-  // then the far one, closer to the field, keeps growing until the section ends.
+  // The camera walks as the page scrolls: down the tunnel behind the cases, then out to the field, where the
+  // flight to the mirror takes over from the same spot.
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION, () => {
-        const walk = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: section.current, start: 'top bottom', end: 'bottom top', scrub: true },
+        const cv = canvas.current!
+        const walk = createFlight(cv, scenes.walk, {
+          onReady: () => {
+            if (walk.hasFrame()) cv.classList.add(styles.ready)
+          },
+        })
+        const state = { p: 0 }
+        gsap.to(state, {
+          p: 1,
+          ease: pace,
+          scrollTrigger: { trigger: section.current, start: 'top bottom', end: 'bottom 12%', scrub: 0.5 },
+          onUpdate: () => walk.paint(state.p),
         })
         dissolve(view.current!, section.current!)
-        walk
-          .to(`.${styles.near}`, { scale: 1.75, duration: 0.55 }, 0)
-          .to(`.${styles.near}`, { opacity: 0, duration: 0.16, ease: 'sine.inOut' }, 0.4)
-          .to(`.${styles.far}`, { scale: 1.9, duration: 0.62 }, 0.38)
+        // The shade under the text goes as the last of it leaves, to match the flight's light
+        gsap.fromTo(
+          view.current,
+          { '--shade': 1 },
+          {
+            '--shade': 0,
+            ease: 'none',
+            scrollTrigger: { trigger: section.current, start: 'bottom bottom', end: 'bottom 14%', scrub: true },
+          },
+        )
+
+        // This is the first scene of the page that moves, so its frames load as soon as the page has
+        const timer = { id: 0 }
+        const soon = () => (timer.id = window.setTimeout(walk.start, 300))
+        if (document.readyState === 'complete') soon()
+        else window.addEventListener('load', soon, { once: true })
+        const sized = new ResizeObserver(walk.resize)
+        sized.observe(cv)
+
+        return () => {
+          walk.stop()
+          sized.disconnect()
+          window.removeEventListener('load', soon)
+          window.clearTimeout(timer.id)
+          cv.classList.remove(styles.ready)
+        }
       })
     },
     { scope: section },
@@ -34,21 +70,9 @@ export function Experience() {
     <section ref={section} id="experience" className={styles.experience}>
       <div ref={view} className={styles.view}>
         <div className={styles.tunnel} aria-hidden="true">
-          <img
-            className={styles.far}
-            src={scenes.tunnelFar.src}
-            alt=""
-            width={scenes.tunnelFar.width}
-            height={scenes.tunnelFar.height}
-            decoding="async"
-          />
-          <img
-            className={styles.near}
-            src={scenes.tunnel.src}
-            alt=""
-            width={scenes.tunnel.width}
-            height={scenes.tunnel.height}
-          />
+          {/* While the frames load, and with reduced motion, the start of the tunnel */}
+          <img src={scenes.tunnel.src} alt="" width={scenes.tunnel.width} height={scenes.tunnel.height} />
+          <canvas ref={canvas} />
         </div>
       </div>
       <div className={`${styles.walk} pad`}>
