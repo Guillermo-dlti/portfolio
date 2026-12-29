@@ -58,17 +58,17 @@
     "2026-12-23": 28,
     "2026-12-26": 64,
     "2026-12-27": 40,
-    "2026-12-28": 17
+    "2026-12-28": 24
   },
   "repos": [
     {
-      "name": "Smart-Mirror",
-      "description": "An IoT smart mirror with facial recognition that displays the user’s calendar, habits, and personalized reminders.",
+      "name": "finance-tracker",
+      "description": "Personal finance PWA to track expenses, income, and monthly budgets. Auto-imports bank transactions from email notifications. Built with React, TypeScript, Vite, and Supabase.",
       "language": "TypeScript"
     },
     {
-      "name": "finance-tracker",
-      "description": "Personal finance PWA to track expenses, income, and monthly budgets. Auto-imports bank transactions from email notifications. Built with React, TypeScript, Vite, and Supabase.",
+      "name": "Smart-Mirror",
+      "description": "An IoT smart mirror with facial recognition that displays the user’s calendar, habits, and personalized reminders.",
       "language": "TypeScript"
     },
     {
