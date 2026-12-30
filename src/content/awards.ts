@@ -1,10 +1,10 @@
 import expo from '../assets/awards/expo.webp'
 import gpaBig from '../assets/awards/gpa_big.webp'
-import gpa from '../assets/awards/gpa.webp'
 import { materialImage } from '../lib/material'
 import type { Award } from './types'
 
 // A certificate image shows up once it is added to src/assets/material/awards as <id>.webp.
+// The birth dates and certificate numbers on them are covered.
 // Until then the case holds a card with the award's name.
 export const awards: Award[] = [
   {
@@ -20,27 +20,41 @@ export const awards: Award[] = [
     },
   },
   {
-    id: 'academic-excellence',
-    name: 'Academic excellence',
+    id: 'third-semester',
+    name: 'Highest GPA, third semester',
     by: 'Tecnológico de Monterrey, August to December 2025',
-    text: 'Ranked first in the program by GPA in semesters one and three. Overall GPA: 98.52 out of 100.',
-    image: {
-      src: gpa,
-      alt: 'Guillermo on stage holding his academic excellence certificate',
-      width: 900,
-      height: 875,
-    },
-    large: {
-      src: gpaBig,
-      alt: 'Guillermo on stage holding his academic excellence certificate',
-      width: 1200,
-      height: 1088,
-    },
+    text: 'First in the program, with 99.16 out of 100. Overall GPA: 98.52 out of 100.',
+    image: materialImage('awards/third-semester', 'Recognition for a GPA of 99.16 in the third semester'),
+    more: [
+      {
+        label: 'On stage',
+        image: {
+          src: gpaBig,
+          alt: 'Guillermo on stage holding his academic excellence certificate',
+          width: 1200,
+          height: 1088,
+        },
+      },
+    ],
+  },
+  {
+    id: 'first-semester',
+    name: 'Highest GPA, first semester',
+    by: 'Tecnológico de Monterrey, August to December 2024',
+    text: 'First in the program, with 99.27 out of 100.',
+    image: materialImage('awards/first-semester', 'Recognition for a GPA of 99.27 in the first semester'),
+  },
+  {
+    id: 'high-school',
+    name: 'Honorable Mention for Excellence',
+    by: 'Tecnológico de Monterrey, high school, May 2024',
+    text: 'Graduated from high school with the highest GPA in the whole graduating class.',
+    image: materialImage('awards/high-school', 'Honorable Mention for Excellence diploma from high school'),
   },
   {
     id: 'scholarship',
     name: 'Academic Talent Scholarship',
-    by: 'Tecnológico de Monterrey',
+    by: 'Tecnológico de Monterrey, April 2024',
     text: 'Scholarship for academic merit.',
     image: materialImage('awards/scholarship', 'Academic Talent Scholarship certificate'),
   },
@@ -55,8 +69,12 @@ export const awards: Award[] = [
     id: 'german',
     name: 'German, B1',
     by: 'ÖSD',
-    text: 'Intermediate German.',
+    text: 'Passed all four modules: reading, listening, writing and speaking.',
     image: materialImage('awards/german', 'ÖSD German certificate, level B1'),
+    more: ['Reading', 'Listening', 'Writing', 'Speaking'].map((label) => ({
+      label,
+      image: materialImage(`awards/german-${label.toLowerCase()}`, `ÖSD German certificate, level B1, ${label} module`),
+    })),
   },
   {
     id: 'aws',
