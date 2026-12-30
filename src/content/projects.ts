@@ -31,8 +31,18 @@ export const projects: Project[] = [
     },
     code: 'https://github.com/Guillermo-dlti/Smart-Mirror',
     gallery: [
-      { kind: 'material', file: 'smart-mirror/prototype', alt: 'The real Smart Mirror prototype' },
-      { kind: 'material', file: 'smart-mirror/in-use', alt: 'The Smart Mirror in use' },
+      {
+        kind: 'material',
+        file: 'smart-mirror/prototype',
+        alt: 'The Smart Mirror prototype on a table: a lit screen, a microphone, a speaker and a keyboard',
+        caption: 'The real prototype at Expo Ingenierías',
+      },
+      {
+        kind: 'material',
+        file: 'smart-mirror/team',
+        alt: 'The team on stage holding the first place certificate',
+        caption: 'The team with the first place certificate',
+      },
     ],
   },
   {
@@ -129,7 +139,11 @@ export const projects: Project[] = [
       'Attendance is recorded for each activity.',
       'Service hours are tracked for each volunteer.',
     ],
-    main: { kind: 'material', file: 'voluntapp/main', alt: 'VoluntApp on three phones: activities, dashboard and attendance' },
+    main: {
+      kind: 'material',
+      file: 'voluntapp/main',
+      alt: 'VoluntApp on three phones: activities, dashboard and attendance',
+    },
     code: 'https://github.com/Guillermo-dlti/voluntapp',
     gallery: [
       {
@@ -191,7 +205,11 @@ export const projects: Project[] = [
       'Otherwise the engine estimates pay per hour, counting where the trip ends, and accepts above the courier’s minimum.',
       'Gemini puts the decision into words afterward, outside the 50 ms decision path.',
     ],
-    main: { kind: 'material', file: 'logistics/main', alt: 'Simulator comparing a simple courier with the decision engine on a map of Monterrey' },
+    main: {
+      kind: 'material',
+      file: 'logistics/main',
+      alt: 'Simulator comparing a simple courier with the decision engine on a map of Monterrey',
+    },
     code: 'https://github.com/ZeusTucZ/CourierAI',
     gallery: [
       {
@@ -222,7 +240,11 @@ export const projects: Project[] = [
       'Mobility data is processed for the trip.',
       'Greener choices earn rewards.',
     ],
-    main: { kind: 'material', file: 'ruta-consciente/main', alt: 'Recommended routes in the Ruta Consciente prototype' },
+    main: {
+      kind: 'material',
+      file: 'ruta-consciente/main',
+      alt: 'Recommended routes in the Ruta Consciente prototype',
+    },
     gallery: [
       {
         kind: 'material',

@@ -33,7 +33,7 @@ A file in `src/assets/material/` shows up on the site as soon as it is added; un
 
 A video needs a WebP still image with the same name, shown while it loads. Videos never play on their own.
 
-- [ ] Smart Mirror: `smart-mirror/prototype.webp`, `smart-mirror/in-use.mp4` and `.webp`
+- [x] Smart Mirror: `smart-mirror/prototype.webp`, `smart-mirror/team.webp`
 - [ ] Investment Research Assistant: `research-assistant/main.mp4` and `.webp`, a question being answered
 - [ ] VoluntApp, with made-up data: `voluntapp/main.mp4` and `.webp`, `voluntapp/volunteers.webp`, `voluntapp/attendance.webp`
 - [ ] Stack, with sample data: `stack/main.mp4` and `.webp`, `stack/budget.webp`, `stack/transactions.webp`
