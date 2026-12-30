@@ -17,7 +17,7 @@ const ids = await readdir(new URL('../dist/projects/', import.meta.url))
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' })
 // Only the scene: no header, no project picker
-const quiet = 'header, .skip { display: none !important } #screen > div:last-child { display: none !important }'
+const quiet = 'header, .skip { display: none !important } #screen > .pad { display: none !important }'
 
 async function shoot(url, name, section) {
   await page.goto(`${BASE}${url}`, { waitUntil: 'networkidle' })
