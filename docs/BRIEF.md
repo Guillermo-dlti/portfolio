@@ -39,7 +39,7 @@ A video needs a WebP still image with the same name, shown while it loads. Video
 - [x] Stack, with made-up data: `stack/main.webp`, `stack/budget.webp`, `stack/transactions.webp`
 - [x] Intelligent Logistics System (HackMTY 2026): `logistics/main`, `logistics/routes.webp`, `logistics/decision.webp`
 - [x] Ruta Consciente (HackMTY 2025): `ruta-consciente/main`, `ruta-consciente/customer.webp`, `ruta-consciente/admin.webp`
-- [ ] Certificates: `awards/scholarship.webp`, `awards/english.webp`, `awards/german.webp`. Done: `awards/aws.webp`, `awards/udemy.webp`
+- [x] Certificates, in `awards/`, with birth dates and certificate numbers covered. The German one also has its four modules
 - [ ] Resume without a phone number: `resume.pdf`. With it, a "Resume" button appears in About
 - [ ] AUMOVIO: confirm what can be public, including the number of locations
 
