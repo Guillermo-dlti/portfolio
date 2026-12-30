@@ -33,13 +33,13 @@ A file in `src/assets/material/` shows up on the site as soon as it is added; un
 
 A video needs a WebP still image with the same name, shown while it loads. Videos never play on their own.
 
-- [ ] Smart Mirror: `smart-mirror/prototype.webp`, `smart-mirror/in-use.mp4` and `.webp`
+- [x] Smart Mirror: `smart-mirror/prototype.webp`, `smart-mirror/team.webp`
 - [ ] Investment Research Assistant: `research-assistant/main.mp4` and `.webp`, a question being answered
-- [ ] VoluntApp, with made-up data: `voluntapp/main.mp4` and `.webp`, `voluntapp/volunteers.webp`, `voluntapp/attendance.webp`
-- [ ] Stack, with sample data: `stack/main.mp4` and `.webp`, `stack/budget.webp`, `stack/transactions.webp`
-- [ ] Intelligent Logistics System (HackMTY 2026): `logistics/main`, `logistics/routes.webp`, `logistics/decision.webp`
-- [ ] Ruta Consciente (HackMTY 2025): `ruta-consciente/main`, `ruta-consciente/customer.webp`, `ruta-consciente/admin.webp`
-- [ ] Certificates: `awards/scholarship.webp`, `awards/english.webp`, `awards/german.webp`, `awards/aws.webp`, `awards/udemy.webp`
+- [x] VoluntApp, with made-up data: `voluntapp/main.webp`, `voluntapp/volunteers.webp`, `voluntapp/attendance.webp`
+- [x] Stack, with made-up data: `stack/main.webp`, `stack/budget.webp`, `stack/transactions.webp`
+- [x] Intelligent Logistics System (HackMTY 2026): `logistics/main`, `logistics/routes.webp`, `logistics/decision.webp`
+- [x] Ruta Consciente (HackMTY 2025): `ruta-consciente/main`, `ruta-consciente/customer.webp`, `ruta-consciente/admin.webp`
+- [ ] Certificates: `awards/scholarship.webp`, `awards/english.webp`, `awards/german.webp`. Done: `awards/aws.webp`, `awards/udemy.webp`
 - [ ] Resume without a phone number: `resume.pdf`. With it, a "Resume" button appears in About
 - [ ] AUMOVIO: confirm what can be public, including the number of locations
 

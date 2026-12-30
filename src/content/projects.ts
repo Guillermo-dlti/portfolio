@@ -31,8 +31,18 @@ export const projects: Project[] = [
     },
     code: 'https://github.com/Guillermo-dlti/Smart-Mirror',
     gallery: [
-      { kind: 'material', file: 'smart-mirror/prototype', alt: 'The real Smart Mirror prototype' },
-      { kind: 'material', file: 'smart-mirror/in-use', alt: 'The Smart Mirror in use' },
+      {
+        kind: 'material',
+        file: 'smart-mirror/prototype',
+        alt: 'The Smart Mirror prototype on a table: a lit screen, a microphone, a speaker and a keyboard',
+        caption: 'The real prototype at Expo Ingenierías',
+      },
+      {
+        kind: 'material',
+        file: 'smart-mirror/team',
+        alt: 'The team on stage holding the first place certificate',
+        caption: 'The team with the first place certificate',
+      },
     ],
   },
   {
@@ -129,11 +139,25 @@ export const projects: Project[] = [
       'Attendance is recorded for each activity.',
       'Service hours are tracked for each volunteer.',
     ],
-    main: { kind: 'material', file: 'voluntapp/main', alt: 'VoluntApp screen recording, with sample data' },
+    main: {
+      kind: 'material',
+      file: 'voluntapp/main',
+      alt: 'VoluntApp on three phones: activities, dashboard and attendance',
+    },
     code: 'https://github.com/Guillermo-dlti/voluntapp',
     gallery: [
-      { kind: 'material', file: 'voluntapp/volunteers', alt: 'Volunteer list in VoluntApp, with sample data' },
-      { kind: 'material', file: 'voluntapp/attendance', alt: 'Attendance screen in VoluntApp, with sample data' },
+      {
+        kind: 'material',
+        file: 'voluntapp/volunteers',
+        alt: 'Volunteer list and monthly report in VoluntApp',
+        caption: 'Volunteers and the hours they gave this month, with made-up people',
+      },
+      {
+        kind: 'material',
+        file: 'voluntapp/attendance',
+        alt: 'Attendance for an activity in VoluntApp: each person is present, late or absent',
+        caption: 'Taking attendance for an activity',
+      },
     ],
   },
   {
@@ -150,11 +174,21 @@ export const projects: Project[] = [
       'The function pulls out the details and saves the transaction, skipping repeats.',
       'The app shows what is left for the month.',
     ],
-    main: { kind: 'material', file: 'stack/main', alt: 'Stack screen recording, with sample data' },
+    main: { kind: 'material', file: 'stack/main', alt: 'Stack on three phones: transactions, home and budget' },
     code: 'https://github.com/Guillermo-dlti/finance-tracker',
     gallery: [
-      { kind: 'material', file: 'stack/budget', alt: 'Monthly budget in Stack, with sample data' },
-      { kind: 'material', file: 'stack/transactions', alt: 'Transactions in Stack, with sample data' },
+      {
+        kind: 'material',
+        file: 'stack/budget',
+        alt: 'Monthly budget and spending by category in Stack',
+        caption: 'The budget for the month and the last six months, with made-up amounts',
+      },
+      {
+        kind: 'material',
+        file: 'stack/transactions',
+        alt: 'Home screen and list of transactions in Stack',
+        caption: 'What is left for the month, and every transaction by day',
+      },
     ],
   },
   {
@@ -171,11 +205,25 @@ export const projects: Project[] = [
       'Otherwise the engine estimates pay per hour, counting where the trip ends, and accepts above the courier’s minimum.',
       'Gemini puts the decision into words afterward, outside the 50 ms decision path.',
     ],
-    main: { kind: 'material', file: 'logistics/main', alt: 'Demo of a delivery decision' },
+    main: {
+      kind: 'material',
+      file: 'logistics/main',
+      alt: 'Simulator comparing a simple courier with the decision engine on a map of Monterrey',
+    },
     code: 'https://github.com/ZeusTucZ/CourierAI',
     gallery: [
-      { kind: 'material', file: 'logistics/routes', alt: 'Route view of the logistics system' },
-      { kind: 'material', file: 'logistics/decision', alt: 'A delivery decision explained in words' },
+      {
+        kind: 'material',
+        file: 'logistics/routes',
+        alt: 'Route through Monterrey with two pickups and a delivery',
+        caption: 'The route for the orders it accepted. Map data © OpenStreetMap contributors',
+      },
+      {
+        kind: 'material',
+        file: 'logistics/decision',
+        alt: 'An order the baseline skips and the engine accepts, with the reason in words',
+        caption: 'Same order, different decision, and why',
+      },
     ],
   },
   {
@@ -192,10 +240,24 @@ export const projects: Project[] = [
       'Mobility data is processed for the trip.',
       'Greener choices earn rewards.',
     ],
-    main: { kind: 'material', file: 'ruta-consciente/main', alt: 'Demo of the Ruta Consciente prototype' },
+    main: {
+      kind: 'material',
+      file: 'ruta-consciente/main',
+      alt: 'Recommended routes in the Ruta Consciente prototype',
+    },
     gallery: [
-      { kind: 'material', file: 'ruta-consciente/customer', alt: 'Customer view of Ruta Consciente' },
-      { kind: 'material', file: 'ruta-consciente/admin', alt: 'Administrator view of Ruta Consciente' },
+      {
+        kind: 'material',
+        file: 'ruta-consciente/customer',
+        alt: 'Points and rewards in Ruta Consciente',
+        caption: 'Points from greener trips, and what they are worth',
+      },
+      {
+        kind: 'material',
+        file: 'ruta-consciente/admin',
+        alt: 'Administrator dashboard of Ruta Consciente',
+        caption: 'Administrator dashboard, with sample figures',
+      },
     ],
   },
 ]
