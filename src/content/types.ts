@@ -68,6 +68,8 @@ export interface Award {
   image?: Image
   /** Larger version for the viewer */
   large?: Image
+  /** Other images of the same award, to look through in the viewer */
+  more?: { label: string; image?: Image }[]
 }
 
 export interface CaseRow {
@@ -204,6 +206,9 @@ export interface Site {
     next: string
     hallLabel: string
     close: string
+    /** Label of the main image when an award has several */
+    certificate: string
+    pagesLabel: string
   }
   github: {
     heading: string
