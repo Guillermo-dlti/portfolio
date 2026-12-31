@@ -29,6 +29,9 @@ function render(page) {
   const head = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
+    // Proves to Google Search Console that the site is Guillermo's. Public on purpose; keep it, or the site loses its verification
+    page.path === '/' &&
+      `<meta name="google-site-verification" content="yOZz6cLx4429AxsW7PvneyOad-wsg0Nf-TK4FkLbT9I" />`,
     // The not found page stays out of search results
     page.path === '/404' && `<meta name="robots" content="noindex" />`,
     page.path !== '/404' && `<link rel="canonical" href="${url}" />`,
