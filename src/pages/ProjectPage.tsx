@@ -58,7 +58,7 @@ export function ProjectPage() {
             <p>{p.tech.join(', ')}</p>
             {p.code && (
               <div className={`row ${styles.code}`}>
-                <a className="btn" href={p.code}>
+                <a className="btn" href={p.code} target="_blank" rel="noopener">
                   {site.projects.viewCode}
                 </a>
               </div>
