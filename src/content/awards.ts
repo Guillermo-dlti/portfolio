@@ -1,4 +1,3 @@
-import expo from '../assets/awards/expo.webp'
 import gpaBig from '../assets/awards/gpa_big.webp'
 import { materialImage } from '../lib/material'
 import type { Award } from './types'
@@ -12,12 +11,7 @@ export const awards: Award[] = [
     name: 'First place, Expo Ingenierías',
     by: 'Tecnológico de Monterrey, November 2025',
     text: 'For the Smart Mirror, in the physical prototype category.',
-    image: {
-      src: expo,
-      alt: 'First place certificate from Expo Ingenierías',
-      width: 700,
-      height: 960,
-    },
+    image: materialImage('awards/expo', 'First place certificate from Expo Ingenierías'),
   },
   {
     id: 'third-semester',
