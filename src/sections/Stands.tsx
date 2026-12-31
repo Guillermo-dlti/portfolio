@@ -232,7 +232,7 @@ export function Stands() {
       <ul className={`${styles.repos} pad`}>
         {github.repos.map((r) => (
           <li key={r.name}>
-            <a href={`${github.profile}/${r.name}`}>
+            <a href={`${github.profile}/${r.name}`} target="_blank" rel="noopener">
               <b>{breakable(r.name)}</b>
             </a>
             <span>

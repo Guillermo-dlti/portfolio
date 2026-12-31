@@ -290,7 +290,7 @@ export function BigScreen() {
               {t.openProject}
             </Link>
             {project.code && (
-              <a className="btn line" href={project.code}>
+              <a className="btn line" href={project.code} target="_blank" rel="noopener">
                 {t.viewCode}
               </a>
             )}
