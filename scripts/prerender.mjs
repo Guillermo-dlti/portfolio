@@ -2,6 +2,7 @@
 // and link preview image, and starts loading its own code and largest image right away.
 // The page content is still drawn by the app in the browser. Reads the page list from
 // src/pages.ts, built for Node into node_modules/.prerender by `vite build --ssr`.
+// The same list makes sitemap.xml, and robots.txt points to it.
 
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 
@@ -21,8 +22,10 @@ function chunks(key, seen = new Set()) {
   return seen
 }
 
+const address = (page) => `${siteUrl}${page.path}`
+
 function render(page) {
-  const url = `${siteUrl}${page.path === '/' ? '/' : page.path}`
+  const url = address(page)
   const head = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
@@ -57,6 +60,18 @@ for (const page of pages) {
 }
 await writeFile(new URL('404.html', dist), render(notFound))
 console.log('prerender: 404.html')
+
+// `pages` does not include the not found page, so the sitemap leaves it out
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...pages.map((page) => `  <url><loc>${escape(address(page))}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\n')
+await writeFile(new URL('sitemap.xml', dist), sitemap)
+await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`)
+console.log('prerender: sitemap.xml, robots.txt')
 
 // The manifest is only for this script: it is not published
 await rm(new URL('.vite', dist), { recursive: true })
