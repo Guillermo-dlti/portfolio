@@ -62,10 +62,22 @@ export const projects: Project[] = [
     main: {
       kind: 'material',
       file: 'research-assistant/main',
-      alt: 'Recording of the assistant answering a question with citations',
+      alt: 'The assistant answering a question about NVIDIA revenue in fiscal 2025, with a citation',
     },
     code: 'https://github.com/Guillermo-dlti/investment-research-assistant',
     gallery: [
+      {
+        kind: 'material',
+        file: 'research-assistant/sources',
+        alt: 'The four passages from the NVIDIA filing given to the model, each with its score and a link to SEC.gov',
+        caption: 'The passages behind an answer, linked to the filing',
+      },
+      {
+        kind: 'material',
+        file: 'research-assistant/typo',
+        alt: 'The question "nvidea gaming revenue" answered from the NVIDIA filing',
+        caption: 'A misspelled name still finds the right company',
+      },
       {
         kind: 'image',
         src: ira1,
