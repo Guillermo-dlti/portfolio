@@ -41,7 +41,7 @@ A video needs a WebP still image with the same name, shown while it loads. Video
 - [x] Ruta Consciente (HackMTY 2025): `ruta-consciente/main`, `ruta-consciente/customer.webp`, `ruta-consciente/admin.webp`
 - [x] Certificates, in `awards/`, with birth dates and certificate numbers covered. The German one also has its four modules
 - [x] Resume without a phone number: `resume.pdf`, which shows the "Resume" button in About. A new version replaces that file
-- [ ] AUMOVIO: confirm what can be public, including the number of locations
+- [x] AUMOVIO: what the resume and the site say can be public, including the 30+ locations (confirmed by Guillermo)
 
 ## Scenes
 
