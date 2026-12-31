@@ -40,8 +40,8 @@ A video needs a WebP still image with the same name, shown while it loads. Video
 - [x] Intelligent Logistics System (HackMTY 2026): `logistics/main`, `logistics/routes.webp`, `logistics/decision.webp`
 - [x] Ruta Consciente (HackMTY 2025): `ruta-consciente/main`, `ruta-consciente/customer.webp`, `ruta-consciente/admin.webp`
 - [x] Certificates, in `awards/`, with birth dates and certificate numbers covered. The German one also has its four modules
-- [ ] Resume without a phone number: `resume.pdf`. With it, a "Resume" button appears in About
-- [ ] AUMOVIO: confirm what can be public, including the number of locations
+- [x] Resume without a phone number: `resume.pdf`, which shows the "Resume" button in About. A new version replaces that file
+- [x] AUMOVIO: what the resume and the site say can be public, including the 30+ locations (confirmed by Guillermo)
 
 ## Scenes
 

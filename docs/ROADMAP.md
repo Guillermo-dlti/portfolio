@@ -45,7 +45,7 @@ Done when yesterday's commit shows up without touching the code.
 - [ ] Videos compressed, with a still image while they load (the site supports them; no video yet)
 - [ ] Copy confirmed by Guillermo
 - [x] Remove the temporary `noindex` meta tag from `index.html` (only when Guillermo says so)
-- [ ] "Resume" button in About that opens the resume PDF (ready; it appears with `resume.pdf`)
+- [x] "Resume" button in About that opens the resume PDF
 
 > Vamos con la fase 4. Dime qué material falta y dónde ponerlo. Antes de publicar cada imagen, revisa que no muestre datos personales ni de AUMOVIO.
 
