@@ -20,12 +20,18 @@ export function About() {
           </a>
           <div className="row">
             {links.map((l, i) => (
-              <a key={l.href} className={i === 0 ? 'btn' : 'btn line'} href={l.href}>
+              <a
+                key={l.href}
+                className={i === 0 ? 'btn' : 'btn line'}
+                href={l.href}
+                target="_blank"
+                rel="noopener"
+              >
                 {l.label}
               </a>
             ))}
             {resume && (
-              <a className="btn line" href={resume}>
+              <a className="btn line" href={resume} target="_blank" rel="noopener">
                 {site.about.resume}
               </a>
             )}
