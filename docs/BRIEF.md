@@ -85,7 +85,7 @@ To render again, install `bpy` and OpenCV for Python 3.13 and run a script from 
 
 ## Pages and link previews
 
-`npm run build` writes one HTML file per page after the Vite build (`scripts/prerender.mjs`, reading `src/pages.ts`). Each has its own title, description and link preview image, and preloads its own code and largest image. The content is still drawn by the app in the browser.
+`npm run build` writes one HTML file per page after the Vite build (`scripts/prerender.mjs`, reading `src/pages.ts`). Each has its own title, description and link preview image, and preloads its own code and largest image. The content is still drawn by the app in the browser. The same page list makes `sitemap.xml` and `robots.txt`, so a new project is included on its own.
 
 - Any other address gets `404.html`, with a real 404 status, and the app shows "Page not found".
 - Preview images are in `public/og/`, 1200 by 630, taken from the site itself by `scripts/og-images.mjs`: the home's first screen, and the big screen showing each project. Take them again when a project's main image changes or a project is added.
