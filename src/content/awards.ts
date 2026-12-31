@@ -17,7 +17,7 @@ export const awards: Award[] = [
     id: 'third-semester',
     name: 'Highest GPA, third semester',
     by: 'Tecnológico de Monterrey, August to December 2025',
-    text: 'First in the program, with 99.16 out of 100. Overall GPA: 98.52 out of 100.',
+    text: 'First in the program, with 99.16 out of 100. Overall GPA: 98.72 out of 100.',
     image: materialImage('awards/third-semester', 'Recognition for a GPA of 99.16 in the third semester'),
     more: [
       {
