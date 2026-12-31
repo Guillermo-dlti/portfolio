@@ -44,7 +44,68 @@
   max-height: 62vh;
   max-height: 62dvh;
   margin-inline: auto;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.6);
+  /* Follows the paper: some certificates have cut corners */
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.6));
+}
+
+/* With several images the piece keeps its room, so nothing else moves between them */
+.layout[data-pages] {
+  gap: 18px;
+}
+
+.layout[data-pages] .piece {
+  display: grid;
+  place-items: center;
+  height: 52vh;
+  height: 52dvh;
+}
+
+.layout[data-pages] .piece img {
+  max-height: 52vh;
+  max-height: 52dvh;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+}
+
+.pages button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 5px;
+  min-width: 64px;
+  padding: 7px 6px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pages img {
+  width: auto;
+  height: 44px;
+  opacity: 0.55;
+}
+
+.pages button:hover,
+.pages [aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.pages button:hover img,
+.pages [aria-pressed='true'] img {
+  opacity: 1;
+}
+
+.pages [aria-pressed='true'] {
+  border-color: var(--brass);
 }
 
 /* The card of an award without an image, as in its case */
@@ -106,6 +167,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .piece img[data-turned] {
+    animation: appear 0.3s;
+  }
+
   .viewer[open]::backdrop,
   .viewer[open] .text,
   .viewer[open] .controls {
@@ -123,5 +188,32 @@
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+/* On a phone the small images stay in one row, and the buttons stay in view */
+@media (max-width: 600px) {
+  .layout[data-pages] {
+    gap: 14px;
+  }
+
+  .layout[data-pages] .piece {
+    height: 46vh;
+    height: 46dvh;
+  }
+
+  .layout[data-pages] .piece img {
+    max-height: 46vh;
+    max-height: 46dvh;
+  }
+
+  .pages {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .pages button {
+    min-width: 60px;
+    padding-inline: 4px;
   }
 }

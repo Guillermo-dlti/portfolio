@@ -70,6 +70,8 @@ export const site: Site = {
     next: 'Next case',
     hallLabel: 'Display cases',
     close: 'Close',
+    certificate: 'Certificate',
+    pagesLabel: 'Images of this award',
   },
   github: {
     heading: 'A year of commits, in the stands',

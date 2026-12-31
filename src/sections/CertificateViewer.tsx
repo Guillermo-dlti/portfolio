@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { site } from '../content/site'
 import type { Award } from '../content/types'
 import { prefersReducedMotion } from '../lib/gsap'
@@ -44,6 +44,10 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
   const dialog = useRef<HTMLDialogElement>(null)
   const piece = useRef<HTMLDivElement>(null)
   const closing = useRef(false)
+  const arrows = useRef<(HTMLButtonElement | null)[]>([])
+
+  // An award can have several images. Each one opens on its first.
+  const [page, setPage] = useState({ award: '', at: 0 })
 
   // Only opens here. Closing goes through the dialog, whose close event tells the parent.
   // The browser then returns focus to the case that opened it.
@@ -72,7 +76,10 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
     shown.current = award?.id ?? null
     if (!changed || prefersReducedMotion()) return
     piece.current?.animate(
-      [{ opacity: 0, transform: `translateX(${dir.current * 60}px)` }, { opacity: 1, transform: 'none' }],
+      [
+        { opacity: 0, transform: `translateX(${dir.current * 60}px)` },
+        { opacity: 1, transform: 'none' },
+      ],
       { duration: 300, easing: EASE },
     )
   }, [award])
@@ -80,6 +87,9 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
   const step = (d: number) => {
     if (d < 0 ? !before : !after) return
     dir.current = d
+    setPage({ award: '', at: 0 })
+    // The small images go away with their award: focus moves on, or the keys would stop working
+    if (document.activeElement?.closest('[role="group"]')) arrows.current[d < 0 ? 0 : 1]?.focus()
     onStep(d)
   }
 
@@ -120,14 +130,21 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
     if (Math.abs(moved) >= SWIPE) step(moved < 0 ? 1 : -1)
   }
 
-  const image = award?.large ?? award?.image
+  const pages = [{ label: t.certificate, image: award?.large ?? award?.image }, ...(award?.more ?? [])].filter(
+    (p) => p.image,
+  )
+  const at = page.award === award?.id ? page.at : 0
+  const image = pages[at]?.image
 
   return (
     <dialog
       ref={dialog}
       className={styles.viewer}
       aria-labelledby="certificate-title"
-      onClose={onClose}
+      onClose={() => {
+        setPage({ award: '', at: 0 })
+        onClose()
+      }}
       onCancel={(e) => {
         e.preventDefault()
         close()
@@ -142,10 +159,18 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
       }}
     >
       {award && (
-        <div className={styles.layout}>
+        <div className={styles.layout} data-pages={pages.length > 1 || undefined}>
           <div key={award.id} ref={piece} className={styles.piece}>
             {image ? (
-              <img data-inside src={image.src} alt={image.alt} width={image.width} height={image.height} />
+              <img
+                key={image.src}
+                data-inside
+                data-turned={page.award === award.id || undefined}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+              />
             ) : (
               <div data-inside className={styles.card}>
                 <h3 id="certificate-title">{award.name}</h3>
@@ -153,6 +178,21 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
               </div>
             )}
           </div>
+          {pages.length > 1 && (
+            <div data-inside className={styles.pages} role="group" aria-label={t.pagesLabel}>
+              {pages.map((p, i) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  aria-pressed={i === at}
+                  onClick={() => setPage({ award: award.id, at: i })}
+                >
+                  <img src={p.image!.src} alt="" width={p.image!.width} height={p.image!.height} />
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          )}
           <div data-inside className={styles.text} aria-live="polite">
             {image && (
               <>
@@ -165,13 +205,27 @@ export function CertificateViewer({ award, origin, onStep, before, after, onClos
         </div>
       )}
       <div data-inside className={styles.controls}>
-        <button type="button" className="btn line" aria-label={t.previous} aria-disabled={!before} onClick={() => step(-1)}>
+        <button
+          ref={(el) => void (arrows.current[0] = el)}
+          type="button"
+          className="btn line"
+          aria-label={t.previous}
+          aria-disabled={!before}
+          onClick={() => step(-1)}
+        >
           ‹
         </button>
         <button type="button" className="btn" onClick={close}>
           {t.close}
         </button>
-        <button type="button" className="btn line" aria-label={t.next} aria-disabled={!after} onClick={() => step(1)}>
+        <button
+          ref={(el) => void (arrows.current[1] = el)}
+          type="button"
+          className="btn line"
+          aria-label={t.next}
+          aria-disabled={!after}
+          onClick={() => step(1)}
+        >
           ›
         </button>
       </div>
